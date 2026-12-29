@@ -1,0 +1,20 @@
+﻿EN OCR
+you should use Spar* SQL component
+import org.apache.spark.sql.SparkSession
+Obioct AverageAgeByCity
+def mainlargs: Array[Str4ngl): unil • (
+= SparkSessio-n.bOi'der
+rCreate (J
+try
+Read the CSV file Into a DataFrame
+Va' rilePath •
+val df spark.tcad
+.opuontheader". •true")
+"Your code be here
+finally
+spark.stop()
+
+AR OCR
+ShOiAd *Spar SQL compon•nt
+the CSV lntoa OataFrame
+Yourcode//

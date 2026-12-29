@@ -1,0 +1,19 @@
+﻿EN OCR
+What is true about Resilient Distributed Datasets (RDDs) in Apache Spark?
+Select one:
+o
+o
+o
+o
+RDDs automatically cache their data in memory without the need to explicitly call a function for this purpose.
+RDD records are partitioned and stored into multiple nodes within the cluster
+None
+RDDs are immutable and can be modified in-place after creation.
+
+AR OCR
+What is true about Resilient Distributed Datasets (RDDs) in Apache Spark?
+Select :one
+RDDs automatically cache their data in memory without the need to explicitly call a function for this .purpose
+RDD records are partitioned and stored into multiple nodes within the cluster
+None
+RDDs are immutable and Can be modified in-place after .creation

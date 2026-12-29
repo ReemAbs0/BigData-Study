@@ -1,0 +1,13 @@
+﻿EN OCR
+In MongoDB. a collection can have documents with different structures. meaning that each document in a
+collection can have different fields.
+Select one:
+@ True
+O False
+
+AR OCR
+ln .MongoDB a collection Can have documentS with different .StructureS meaning that each document in a
+collection Can have d'tferent .S.
+Select :one
+٢
+O False

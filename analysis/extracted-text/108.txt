@@ -1,0 +1,20 @@
+﻿EN OCR
+Which of the following operations is NOT supported by Spark SQL?
+Select one:
+@ graph traversal
+O aggregation
+C) catatySt optimization
+C) coturnn Selection
+CW my
+tkys Corry retrieve all dongnents ftc:rn collection •items- where
+•status • held is set to • acti-.•e• and 'he •quantity- field is greater than 100?
+•xtive•. quantity. 100 ) l)
+Select one:
+O False
+
+AR OCR
+Which of the following operations is NOT supported by Spark SQL?
+Select :one
+.
+•status• 6eld •issetto••cti•.•e and he' •quantity• fieki is greateT than
+SeIect

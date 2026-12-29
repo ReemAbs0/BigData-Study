@@ -1,0 +1,17 @@
+﻿EN OCR
+To extract named entities from text using Spark NLP, one
+of the following classes can be used:
+Select one:
+SentenceDetector
+NerCrfModeI
+Tokenizer
+PerceptronModel
+
+AR OCR
+To extract named entities from text using Spark ,NLP one
+of the following ciasses Can be :used
+Select :one
+SentenceDetector
+NerCrfModeI
+Tokenizer
+PerceptronModel

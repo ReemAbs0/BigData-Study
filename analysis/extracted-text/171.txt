@@ -1,0 +1,29 @@
+﻿EN OCR
+Given the following documents inserted in MongoDB collection
+. posts. Insert-Yany [
+body :
+• post
+likes .
+•3,
+' usørl ' ,
+user :
+body :
+'Body of post throe' ,
+date :
+Date O
+body :
+likes .
+• 10,
+user : 'usørl' ,
+Write a mongoDB query (not scala code) that calculates the total sum of likes for user •userl".
+Note: Your query will be tested In another collection of documents to get your grade.
+Smatch:
+user: "userl"
+Sgroup:
+_id: nun.
+totatL[kes: ( Ssum: "Slikes" )
+
+AR OCR
+Given the following dOCumentS inserted in MongoDB colleetion
+Write d mongoDB query not) scala (code that catculates the total surn of likes for user user• "1
+:Note Your query will be tested ln another coilection of documents tO get your .grade

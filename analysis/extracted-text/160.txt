@@ -1,0 +1,26 @@
+﻿EN OCR
+Time left
+Question 4
+Assume a streaming pipeline is receiving a large number Of messages at a rate exceeding Consumer processing capacity, This
+Not yet
+will lead to an increasing delay until messages are processed. Your answer should be based on what you have learned from your
+project. Also, try to mention pipeline components and the role of each component.
+Marked out ot
+Flag
+question
+I-producer:send message Ito the brokers in the it send data too fast it overwhelm the pipeline
+2-broker:store the from the producer and send thim to the management high load but get overloaded if
+consumer slow
+3-consumer:processes message that come from the hroKAr if he can not keep up queue
+Next page
+
+AR OCR
+Quastion4
+Assume a streaming pipeline receiving large number 0f meSSageS at exceeding COnsumer processing ,capacity This
+will lead to an increasing detay until meSSageS are .processed Your anSVVer snould be based on what you have learned from your
+.project ,Also try to mention pipeline components and the role of each .component
+l-producer send: messageltothebrokersinthebAujitsenddata toofastit overwhelm the pipeline
+broker:store-2 the ]n.assge from the producer and send thim tO the C•nsu,mg.L managemgnt high load but get overloaded if
+ياوو
+consumer:processes-3 meSSage that COme from the iiوز he وإ he Can nOt keep up ز و queue
+Next

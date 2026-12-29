@@ -1,0 +1,18 @@
+﻿EN OCR
+The type of Spark APIs that are used to add a new feature (column) to an existing dataframe is:
+Select one:
+@ RamdomForestRegressor
+O
+Estimators
+C) VectorAssembler
+O Transformers
+Clear my choice
+
+AR OCR
+The type of Spark &(Mkl APIs that are used tO add a new feature (column) tO an existing dataframe :is
+SeIect :one
+ع) RamdomForestRegressor
+Estimators
+O VectorAssembler
+Transformers
+Clear my choice

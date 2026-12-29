@@ -1,0 +1,17 @@
+﻿EN OCR
+X a large number of tweets are stored in your system and you need to
+process them reliably and effiCientIy toextract useful insights, which
+of the following frameworks/components are you going to use?
+Select one:
+spark SQL
+RDDs
+MongoDB
+
+AR OCR
+X alarge number• of tweets are stored in _your system and YOLJ need tO
+process them reliably and effiCientIy tO extract useful ,insights which
+of the following frameworks/components are YOLJ going tO use?
+SeIect :one
+Spark SQL
+RDDs
+MongoDB

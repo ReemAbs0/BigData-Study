@@ -1,0 +1,83 @@
+Homework 2: Student Records with MongoDB and Spark SQL
+Big Data — BSc Program
+Introduction
+In this assignment you will build a small two-stage data pipeline over a set of student records. In the first stage you load the records into MongoDB, index them, and answer interactive queries. In the second stage you read the same collection into Apache Spark, register it as a table, and answer analytical questions with Spark SQL. Comparing the two stages shows the difference between an operational document store (fast lookups by key or field) and an analytical engine (joins and aggregations over the whole dataset).
+The data file students.csv has 100 records with the columns ID, FirstName, LastName, DateOfBirth, CourseIDs (an array of course IDs such as [101,102,103]) and GPA.
+Learning Objectives
+By the end of this assignment you should be able to:
+Parse a CSV file into JSON documents with correct data types and insert them into a MongoDB collection.
+Create single-field and multikey indexes in MongoDB and explain how they are used.
+Query documents by an array field and by a numeric range using user-supplied input.
+Load a MongoDB collection (or its JSON export) into a Spark DataFrame and register it as a temporary view.
+Write Spark SQL queries that filter, explode arrays, aggregate, and use window functions.
+Compare the results and the execution approach of MongoDB queries with those of Spark SQL.
+Requirements
+MongoDB (local install or a free MongoDB Atlas cluster) 
+Apache Spark (3.x or 4.x, local mode is enough) with Scala. Optional: the MongoDB Spark Connector 10.x.
+Basic understanding of MongoDB documents and of Spark DataFrames (Learning Spark 2.0, Chapters 3 and 4).
+Part 1: Importing and Indexing Student Data
+Read students.csv, convert every row into a JSON document, and insert the documents into a collection named students in a database named university.
+1.1 Parsing
+Be careful: the CourseIDs column contains commas inside square brackets and is not quoted, so a naive line.split(",") or a default CSV reader will split one record into too many fields. Handle this yourself (for example, by splitting off the first four fields and the last field, and treating everything in between as the course list).
+Each document must use proper types rather than strings:
+Field
+Type
+Notes
+_id
+integer
+Use the CSV ID as the document key.
+firstName, lastName
+string
+dateOfBirth
+date
+Store as a BSON date, not a string.
+courseIds
+array of integers
+e.g. [101, 102, 103]
+gpa
+double
+A correctly parsed document looks like this:
+{
+  "_id": 1,
+  "firstName": "Alice",
+  "lastName": "Johnson",
+  "dateOfBirth": ISODate("1998-03-15T00:00:00Z"),
+  "courseIds": [101, 102, 103],
+  "gpa": 3.8
+}
+1.2 Inserting and indexing
+Insert all documents with a single insert_many call. Make the script safe to re-run (for example, drop the collection first).
+Create a multikey index on courseIds and a single-field index on gpa.
+Also save the parsed documents to students.json (one JSON document per line); you will use it in Part 4 if you do not use the Spark connector.
+Print the number of inserted documents and the list of indexes (list_indexes()).
+Part 2: Retrieving Students by Course
+Write a MongoDB query that retrieves the students registered for a specific course.
+Accept the course ID as user input (validate that it is an integer).
+Display the ID, full name and GPA of each matching student, sorted by last name, followed by the number of matches.
+Run explain() on the query and report whether the courseIds index was used (look for IXSCAN in the winning plan).
+Part 3: Retrieving Students by GPA 
+Write a MongoDB query that retrieves the students whose GPA is strictly greater than a given value.
+Accept the GPA as user input (validate that it is a number between 0.0 and 4.0).
+Display the matching students sorted by GPA in descending order, followed by the number of matches.
+Combined query: extend the program so the user can optionally give both a course ID and a minimum GPA, and return the students that satisfy both conditions.
+Part 4: Analyzing the Data with Spark SQL
+In this part you analyze the same data in Spark. Create a SparkSession and load the data into a DataFrame using one of the following options:
+Option A (recommended): read the students collection directly with the MongoDB Spark Connector (spark.read.format("mongodb")).
+Option B: read the students.json file from Part 1 with spark.read.json(...).
+Print the schema with printSchema() and confirm that courseIds is an array of integers and dateOfBirth is a date or timestamp. Then register the DataFrame as a temporary view:
+df.createOrReplaceTempView("students")
+Answer each of the following questions with a single spark.sql(...) statement. Show the SQL and its output.
+4.1 Reproducing the MongoDB queries
+Students registered in course 103 (use array_contains). Check that the result matches Part 2.
+Students with GPA greater than 3.5, sorted by GPA descending. Check that the result matches Part 3.
+4.2 Working with the array column
+Use explode(courseIds) to produce one row per (student, course) pair and register it as a view named enrollments.
+For each course, report the number of enrolled students, the average GPA (rounded to two decimals), and the minimum and maximum GPA. Order by number of students descending.
+Report how many students are enrolled in exactly one, two and three courses (use size(courseIds)).
+4.3 Aggregations and window functions
+Count the students and compute the average GPA by birth year (use year(dateOfBirth)).
+For each course, list the top 3 students by GPA using a window function such as DENSE_RANK() OVER (PARTITION BY course ORDER BY gpa DESC). Explain how you handle ties.
+Find the pairs of students who share the same first and last name (the data contains several). Show both IDs and both dates of birth.
+Find the students whose GPA is above the average GPA of every course they are enrolled in. (Hint: join enrollments with the per-course averages from 4.2.)
+4.4 Writing results back 
+Save the per-course summary from 4.2 to a new MongoDB collection named course_stats using the Spark connector, or to a Parquet file if you used Option B. Then read it back in MongoDB (or Spark) to show that it was written correctly.

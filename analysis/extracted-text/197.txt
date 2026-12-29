@@ -1,0 +1,24 @@
+﻿EN OCR
+Does this MongoDB query retrieve all documents from collection "items- where the
+-status" field is set to -activel and the "quantity" field is greater than 100?
+status: "active". quantity. sgt: 100 j)
+Select one:
+O True
+@ False
+Which of the following is valid with respect to topics in Kafka framework:
+Select one:
+O One producer can write to multiple topics but a certain topic can be consumed only using one consumer
+O One producer can write data directly to a certain consumer process
+O A message in a topic is stored in at most one replica
+@ Each topic might consist of multiple partitions
+
+AR OCR
+Does this MongoDB quer•y retrieve all documents from collection -items" where the
+and the "quantity" field is greater than IOO?
+لعصعهعطك :status ."active" :quantity :Sgt{ IOO
+:Selectone
+Which of the follOwing is valid with respect t0 topics in Kafka :framework
+Select :one
+O One producer Can write tO multiple topics but a certain topic Can be consumed only using one COnsumer
+OAmessage in a topic is storéd in at most one replica
+@Eacn topic might consist of multiple partitions

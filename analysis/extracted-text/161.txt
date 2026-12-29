@@ -1,0 +1,25 @@
+﻿EN OCR
+023-2024
+Time left
+Does this MongoDB query retrieve all documents from collection *items" where the
+•status- field is set to -activeh and the "quantity" field is greater than 100?
+status: -active-r quantity. ( Sgt 100 ) D
+Select one:
+O True
+@ False
+Which of the following is valid with respect to topics in
+Kafka framework:
+Select one:
+
+AR OCR
+023-2024
+Time left 0:07:06
+Does this MongoDB query retrieve all documents from collection "items* where the
+-status• field is set tO activeh- and the •quantity" field is greater than IOO?
+امسهعسعن :status ,-active- .quantity :gt$) IOO
+Select :one
+True
+@ False
+Which of. the following is valid with respect to topics in
+Kafka :framework
+Select :one

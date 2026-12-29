@@ -1,0 +1,26 @@
+﻿EN OCR
+Which of the following statements regarding the Spark Catalyst optimizer is not correct?
+A) Catalyst optimizer will not contribute to optimizing the computation when used with Spark ML-lib.
+B) Predicate pushdown allows filtering data at the source before it is transferred to the Spark cluster.
+C) Catalyst is a module in Spark SQL used enhance the performance of query processing.
+D) Catalyst is primarily focused on managing data storage in Apache Spark.
+Select one:
+O
+Option D + B
+Option C
+Option A + D
+Option B
+Clear my choice
+
+AR OCR
+Which of the following statements regarding the Spark Catalyst optimizer is not correct?
+(A Catalyst optimizer will not contribute tO optimizing the computation when used with Spark .MLlib
+(B Predicate pushdown allOWS filtering data at the SOUTCe before it is transferred tO the Spark .ster.
+C١ Catalyst is a module in Spark SQL used enhance the performance of query .essing.
+(D Catalyst is primarily focused on managing data storage in Apache .park.
+Select :one
+Option D
+Option
+Option A
+Option B
+Ctear my choice

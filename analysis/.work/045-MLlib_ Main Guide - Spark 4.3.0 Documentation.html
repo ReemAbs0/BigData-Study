@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)https://spark.apache.org/docs/latest/ml-guide.html -->
+<html class=" js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>MLlib: Main Guide - Spark 4.3.0 Documentation</title>
+        
+
+        
+
+
+        <style class="anchorjs"></style><link rel="stylesheet" href="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/bootstrap.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com/">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+        <link href="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/css2" rel="stylesheet">
+        <link href="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/custom.css" rel="stylesheet">
+        <script async="" src="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/matomo.js.تنزيل"></script><script src="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/modernizr-2.6.1-respond-1.1.0.min.js.تنزيل"></script>
+
+        <link rel="stylesheet" href="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/pygments-default.css">
+        <link rel="stylesheet" href="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/docsearch.min.css">
+        <link rel="stylesheet" href="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/docsearch.css">
+
+        
+        <!-- Matomo -->
+        <script>
+            var _paq = window._paq = window._paq || [];
+            /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+            _paq.push(["disableCookies"]);
+            _paq.push(['trackPageView']);
+            _paq.push(['enableLinkTracking']);
+            (function() {
+              var u="https://analytics.apache.org/";
+              _paq.push(['setTrackerUrl', u+'matomo.php']);
+              _paq.push(['setSiteId', '40']);
+              var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+              g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+            })();
+        </script>
+        <!-- End Matomo Code -->
+        
+
+    <script type="text/javascript" async="" src="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/MathJax.js.تنزيل"></script></head>
+    <body class="global">
+        <!-- This code is taken from http://twitter.github.com/bootstrap/examples/hero.html -->
+        <nav class="navbar navbar-expand-lg navbar-dark p-0 px-4 fixed-top" style="background: #1d6890;" id="topbar">
+            <div class="navbar-brand"><a href="https://spark.apache.org/docs/latest/index.html">
+                <img src="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/spark-logo-rev.svg" width="141" height="72"></a><span class="version">4.3.0</span>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a href="https://spark.apache.org/docs/latest/index.html" class="nav-link">Overview</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a href="https://spark.apache.org/docs/latest/ml-guide.html#" class="nav-link dropdown-toggle" id="navbarQuickStart" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Programming Guides</a>
+                        <div class="dropdown-menu" aria-labelledby="navbarQuickStart">
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/quick-start.html">Quick Start</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/rdd-programming-guide.html">RDDs, Accumulators, Broadcasts Vars</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/sql-programming-guide.html">SQL, DataFrames, and Datasets</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/streaming/index.html">Structured Streaming</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/streaming-programming-guide.html">Spark Streaming (DStreams)</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/ml-guide.html">MLlib (Machine Learning)</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/graphx-programming-guide.html">GraphX (Graph Processing)</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/sparkr.html">SparkR (R on Spark)</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/api/python/getting_started/index.html">PySpark (Python on Spark)</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/declarative-pipelines-programming-guide.html">Declarative Pipelines</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a href="https://spark.apache.org/docs/latest/ml-guide.html#" class="nav-link dropdown-toggle" id="navbarAPIDocs" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">API Docs</a>
+                        <div class="dropdown-menu" aria-labelledby="navbarAPIDocs">
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/api/python/index.html">Python</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/api/scala/org/apache/spark/index.html">Scala</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/api/java/index.html">Java</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/api/R/index.html">R</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/api/sql/index.html">SQL, Built-in Functions</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a href="https://spark.apache.org/docs/latest/ml-guide.html#" class="nav-link dropdown-toggle" id="navbarDeploying" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Deploying</a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDeploying">
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/cluster-overview.html">Overview</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/submitting-applications.html">Submitting Applications</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/spark-standalone.html">Spark Standalone</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/running-on-yarn.html">YARN</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/running-on-kubernetes.html">Kubernetes</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a href="https://spark.apache.org/docs/latest/ml-guide.html#" class="nav-link dropdown-toggle" id="navbarMore" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">More</a>
+                        <div class="dropdown-menu" aria-labelledby="navbarMore">
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/configuration.html">Configuration</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/monitoring.html">Monitoring</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/tuning.html">Tuning Guide</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/job-scheduling.html">Job Scheduling</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/security.html">Security</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/hardware-provisioning.html">Hardware Provisioning</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/migration-guide.html">Migration Guide</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="https://spark.apache.org/docs/latest/building-spark.html">Building Spark</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/contributing.html">Contributing to Spark</a>
+                            <a class="dropdown-item" href="https://spark.apache.org/third-party-projects.html">Third Party Projects</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        
+  <form novalidate="novalidate" onsubmit="return false;" class="searchbox">
+    <div role="search" class="searchbox__wrapper">
+      <span class="algolia-autocomplete" style="position: relative; display: inline-block; direction: ltr;"><input id="docsearch" type="search" name="search" placeholder="Search the docs" autocomplete="off" required="required" class="searchbox__input ds-input" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-label="search input" aria-owns="algolia-autocomplete-listbox-0" dir="auto" style="position: relative; vertical-align: top;"><pre aria-hidden="true" style="position: absolute; visibility: hidden; white-space: pre; font-family: &quot;DM Sans&quot;, sans-serif; font-size: 12px; font-style: normal; font-variant: normal; font-weight: 400; word-spacing: 0px; letter-spacing: normal; text-indent: 0px; text-rendering: auto; text-transform: none;"></pre><span class="ds-dropdown-menu" role="listbox" id="algolia-autocomplete-listbox-0" style="position: absolute; top: 100%; z-index: 100; display: none; left: 0px; right: auto;"><div class="ds-dataset-1"></div></span></span>
+      <button type="submit" title="Submit your search query." class="searchbox__submit">
+        <svg width="12" height="12" role="img" aria-label="Search">
+          <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#sbx-icon-search-13"></use>
+        </svg>
+      </button>
+      <button type="reset" title="Clear the search query." class="searchbox__reset hide">
+        <svg width="12" height="12" role="img" aria-label="Reset">
+          <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#sbx-icon-clear-3"></use>
+        </svg>
+      </button>
+    </div>
+</form>
+
+<div class="svg-icons" style="height: 0; width: 0; position: absolute; visibility: hidden">
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sbx-icon-clear-3" viewBox="0 0 40 40"><path d="M16.228 20L1.886 5.657 0 3.772 3.772 0l1.885 1.886L20 16.228 34.343 1.886 36.228 0 40 3.772l-1.886 1.885L23.772 20l14.342 14.343L40 36.228 36.228 40l-1.885-1.886L20 23.772 5.657 38.114 3.772 40 0 36.228l1.886-1.885L16.228 20z" fill-rule="evenodd"></path></symbol>
+    <symbol id="sbx-icon-search-13" viewBox="0 0 40 40"><path d="M26.806 29.012a16.312 16.312 0 0 1-10.427 3.746C7.332 32.758 0 25.425 0 16.378 0 7.334 7.333 0 16.38 0c9.045 0 16.378 7.333 16.378 16.38 0 3.96-1.406 7.593-3.746 10.426L39.547 37.34c.607.608.61 1.59-.004 2.203a1.56 1.56 0 0 1-2.202.004L26.807 29.012zm-10.427.627c7.322 0 13.26-5.938 13.26-13.26 0-7.324-5.938-13.26-13.26-13.26-7.324 0-13.26 5.936-13.26 13.26 0 7.322 5.936 13.26 13.26 13.26z" fill-rule="evenodd"></path></symbol>
+  </svg>
+</div>
+  
+                    </li>
+                </ul>
+                <!--<span class="navbar-text navbar-right"><span class="version-text">v4.3.0</span></span>-->
+            </div>
+        </nav>
+
+        
+
+        <div class="container">
+            
+                
+                    <div class="left-menu-wrapper">
+    <div class="left-menu">
+        <h3 id="mllib-main-guide"><a href="https://spark.apache.org/docs/latest/ml-guide.html">MLlib: Main Guide</a><a class="anchorjs-link " href="https://spark.apache.org/docs/latest/ml-guide.html#mllib-main-guide" aria-label="Anchor link for: mllib main guide" data-anchorjs-icon="" style="font-family: anchorjs-icons; font-style: normal; font-variant: normal; font-weight: normal; padding-left: 0.375em;"></a></h3>
+        
+<ul>
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/ml-statistics.html">
+            
+                Basic statistics
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/ml-datasource.html">
+            
+                Data sources
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/ml-pipeline.html">
+            
+                Pipelines
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/ml-features.html">
+            
+                Extracting, transforming and selecting features
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/ml-classification-regression.html">
+            
+                Classification and Regression
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/ml-clustering.html">
+            
+                Clustering
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/ml-collaborative-filtering.html">
+            
+                Collaborative filtering
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/ml-frequent-pattern-mining.html">
+            
+                Frequent Pattern Mining
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/ml-tuning.html">
+            
+                Model selection and tuning
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/ml-advanced.html">
+            
+                Advanced topics
+            
+        </a>
+    </li>
+    
+    
+
+</ul>
+
+        <h3 id="mllib-rdd-based-api-guide"><a href="https://spark.apache.org/docs/latest/mllib-guide.html">MLlib: RDD-based API Guide</a><a class="anchorjs-link " href="https://spark.apache.org/docs/latest/ml-guide.html#mllib-rdd-based-api-guide" aria-label="Anchor link for: mllib rdd based api guide" data-anchorjs-icon="" style="font-family: anchorjs-icons; font-style: normal; font-variant: normal; font-weight: normal; padding-left: 0.375em;"></a></h3>
+        
+<ul>
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-data-types.html">
+            
+                Data types
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-statistics.html">
+            
+                Basic statistics
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-classification-regression.html">
+            
+                Classification and regression
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-collaborative-filtering.html">
+            
+                Collaborative filtering
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-clustering.html">
+            
+                Clustering
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-dimensionality-reduction.html">
+            
+                Dimensionality reduction
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-feature-extraction.html">
+            
+                Feature extraction and transformation
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-frequent-pattern-mining.html">
+            
+                Frequent pattern mining
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-evaluation-metrics.html">
+            
+                Evaluation metrics
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-pmml-model-export.html">
+            
+                PMML model export
+            
+        </a>
+    </li>
+    
+    
+
+    <li>
+        <a href="https://spark.apache.org/docs/latest/mllib-optimization.html">
+            
+                Optimization (developer)
+            
+        </a>
+    </li>
+    
+    
+
+</ul>
+
+        <h3 id="ml-model-security"><a href="https://spark.apache.org/docs/latest/ml-security.html">ML Model Security</a><a class="anchorjs-link " href="https://spark.apache.org/docs/latest/ml-guide.html#ml-model-security" aria-label="Anchor link for: ml model security" data-anchorjs-icon="" style="font-family: anchorjs-icons; font-style: normal; font-variant: normal; font-weight: normal; padding-left: 0.375em;"></a></h3>
+    </div>
+</div>
+                
+                <input id="nav-trigger" class="nav-trigger" checked="" type="checkbox">
+                <label for="nav-trigger"></label>
+                <div class="content-with-sidebar mr-3" id="content">
+                    
+                        <h1 class="title" id="machine-learning-library-mllib-guide">Machine Learning Library (MLlib) Guide<a class="anchorjs-link " href="https://spark.apache.org/docs/latest/ml-guide.html#machine-learning-library-mllib-guide" aria-label="Anchor link for: machine learning library mllib guide" data-anchorjs-icon="" style="font-family: anchorjs-icons; font-style: normal; font-variant: normal; font-weight: normal; padding-left: 0.375em;"></a></h1>
+                    
+
+                    <p>MLlib is Spark’s machine learning (ML) library.
+Its goal is to make practical machine learning scalable and easy.
+At a high level, it provides tools such as:</p>
+
+<ul>
+  <li>ML Algorithms: common learning algorithms such as classification, regression, clustering, and collaborative filtering</li>
+  <li>Featurization: feature extraction, transformation, dimensionality reduction, and selection</li>
+  <li>Pipelines: tools for constructing, evaluating, and tuning ML Pipelines</li>
+  <li>Persistence: saving and load algorithms, models, and Pipelines</li>
+  <li>Utilities: linear algebra, statistics, data handling, etc.</li>
+</ul>
+
+<h1 id="announcement-dataframe-based-api-is-primary-api">Announcement: DataFrame-based API is primary API<a class="anchorjs-link " href="https://spark.apache.org/docs/latest/ml-guide.html#announcement-dataframe-based-api-is-primary-api" aria-label="Anchor link for: announcement dataframe based api is primary api" data-anchorjs-icon="" style="font-family: anchorjs-icons; font-style: normal; font-variant: normal; font-weight: normal; padding-left: 0.375em;"></a></h1>
+
+<p><strong>The MLlib RDD-based API is now in maintenance mode.</strong></p>
+
+<p>As of Spark 2.0, the <a href="https://spark.apache.org/docs/latest/rdd-programming-guide.html#resilient-distributed-datasets-rdds">RDD</a>-based APIs in the <code class="language-plaintext highlighter-rouge">spark.mllib</code> package have entered maintenance mode.
+The primary Machine Learning API for Spark is now the <a href="https://spark.apache.org/docs/latest/sql-programming-guide.html">DataFrame</a>-based API in the <code class="language-plaintext highlighter-rouge">spark.ml</code> package.</p>
+
+<p><em>What are the implications?</em></p>
+
+<ul>
+  <li>MLlib will still support the RDD-based API in <code class="language-plaintext highlighter-rouge">spark.mllib</code> with bug fixes.</li>
+  <li>MLlib will not add new features to the RDD-based API.</li>
+  <li>MLlib added features to the DataFrame-based API in the Spark 2.x releases, reaching feature parity with the RDD-based API.</li>
+</ul>
+
+<p><em>Why is MLlib switching to the DataFrame-based API?</em></p>
+
+<ul>
+  <li>DataFrames provide a more user-friendly API than RDDs.  The many benefits of DataFrames include Spark Datasources, SQL/DataFrame queries, Tungsten and Catalyst optimizations, and uniform APIs across languages.</li>
+  <li>The DataFrame-based API for MLlib provides a uniform API across ML algorithms and across multiple languages.</li>
+  <li>DataFrames facilitate practical ML Pipelines, particularly feature transformations.  See the <a href="https://spark.apache.org/docs/latest/ml-pipeline.html">Pipelines guide</a> for details.</li>
+</ul>
+
+<p><em>What is “Spark ML”?</em></p>
+
+<ul>
+  <li>“Spark ML” is not an official name but occasionally used to refer to the MLlib DataFrame-based API.
+This is majorly due to the <code class="language-plaintext highlighter-rouge">org.apache.spark.ml</code> Scala package name used by the DataFrame-based API, 
+and the “Spark ML Pipelines” term we used initially to emphasize the pipeline concept.</li>
+</ul>
+
+<p><em>Is MLlib deprecated?</em></p>
+
+<ul>
+  <li>No. MLlib includes both the RDD-based API and the DataFrame-based API.
+The RDD-based API is now in maintenance mode.
+But neither API is deprecated, nor MLlib as a whole.</li>
+</ul>
+
+<h1 id="dependencies">Dependencies<a class="anchorjs-link " href="https://spark.apache.org/docs/latest/ml-guide.html#dependencies" aria-label="Anchor link for: dependencies" data-anchorjs-icon="" style="font-family: anchorjs-icons; font-style: normal; font-variant: normal; font-weight: normal; padding-left: 0.375em;"></a></h1>
+
+<p>MLlib uses linear algebra packages <a href="http://www.scalanlp.org/">Breeze</a> and <a href="https://github.com/luhenry/netlib">dev.ludovic.netlib</a> for optimised numerical processing<sup id="fnref:1"><a href="https://spark.apache.org/docs/latest/ml-guide.html#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>. Those packages may call native acceleration libraries such as <a href="https://software.intel.com/content/www/us/en/develop/tools/math-kernel-library.html">Intel MKL</a> or <a href="http://www.openblas.net/">OpenBLAS</a> if they are available as system libraries or in runtime library paths.</p>
+
+<p>However, native acceleration libraries can’t be distributed with Spark. See <a href="https://spark.apache.org/docs/latest/ml-linalg-guide.html">MLlib Linear Algebra Acceleration Guide</a> for how to enable accelerated linear algebra processing. If accelerated native libraries are not enabled, you will see a warning message like below and a pure JVM implementation will be used instead:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>WARNING: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS
+</code></pre></div></div>
+
+<p>To use MLlib in Python, you will need <a href="http://www.numpy.org/">NumPy</a> version 1.23.2 or newer.</p>
+
+<h1 id="migration-guide">Migration Guide<a class="anchorjs-link " href="https://spark.apache.org/docs/latest/ml-guide.html#migration-guide" aria-label="Anchor link for: migration guide" data-anchorjs-icon="" style="font-family: anchorjs-icons; font-style: normal; font-variant: normal; font-weight: normal; padding-left: 0.375em;"></a></h1>
+
+<p>The migration guide is now archived <a href="https://spark.apache.org/docs/latest/ml-migration-guide.html">on this page</a>.</p>
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:1">
+      <p>To learn more about the benefits and background of system optimised natives, you may wish to
+watch Sam Halliday’s ScalaX talk on <a href="http://fommil.github.io/scalax14/">High Performance Linear Algebra in Scala</a>.&nbsp;<a href="https://spark.apache.org/docs/latest/ml-guide.html#fnref:1" class="reversefootnote" role="doc-backlink">↩</a></p>
+    </li>
+  </ol>
+</div>
+
+
+                </div>
+            
+             <!-- /container -->
+        </div>
+
+        <script src="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/jquery.min.js.تنزيل"></script>
+        <script src="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/bootstrap.bundle.min.js.تنزيل"></script>
+
+        <script src="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/anchor.min.js.تنزيل"></script>
+        <script src="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/main.js.تنزيل"></script>
+
+        <script type="text/javascript" src="./MLlib_ Main Guide - Spark 4.3.0 Documentation_files/docsearch.min.js.تنزيل"></script>
+        <script type="text/javascript">
+            // DocSearch is entirely free and automated. DocSearch is built in two parts:
+            // 1. a crawler which we run on our own infrastructure every 24 hours. It follows every link
+            //    in your website and extract content from every page it traverses. It then pushes this
+            //    content to an Algolia index.
+            // 2. a JavaScript snippet to be inserted in your website that will bind this Algolia index
+            //    to your search input and display its results in a dropdown UI. If you want to find more
+            //    details on how works DocSearch, check the docs of DocSearch.
+            docsearch({
+    apiKey: 'd62f962a82bc9abb53471cb7b89da35e',
+    appId: 'RAI69RXRSK',
+    indexName: 'apache_spark',
+    inputSelector: '#docsearch-input',
+    enhancedSearchInput: true,
+    algoliaOptions: {
+      'facetFilters': ["version:latest"]
+    },
+    debug: false // Set debug to true if you want to inspect the dropdown
+});
+
+        </script>
+
+        <!-- MathJax Section -->
+        <script type="text/x-mathjax-config">
+            MathJax.Hub.Config({
+                TeX: { equationNumbers: { autoNumber: "AMS" } }
+            });
+        </script>
+        <script>
+            // Note that we load MathJax this way to work with local file (file://), HTTP and HTTPS.
+            // We could use "//cdn.mathjax...", but that won't support "file://".
+            (function(d, script) {
+                script = d.createElement('script');
+                script.type = 'text/javascript';
+                script.async = true;
+                script.onload = function(){
+                    MathJax.Hub.Config({
+                        tex2jax: {
+                            inlineMath: [ ["$", "$"], ["\\\\(","\\\\)"] ],
+                            displayMath: [ ["$$","$$"], ["\\[", "\\]"] ],
+                            processEscapes: true,
+                            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+                        }
+                    });
+                };
+                script.src = ('https:' == document.location.protocol ? 'https://' : 'http://') +
+                    'cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js' +
+                    '?config=TeX-AMS-MML_HTMLorMML';
+                d.getElementsByTagName('head')[0].appendChild(script);
+            }(document));
+        </script>
+    
+
+</body></html>

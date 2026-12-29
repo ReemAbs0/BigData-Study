@@ -1,0 +1,35 @@
+﻿EN OCR
+v.
+QI) [2 points] BigPata.Framewprks such as Hadoop and Spark help iO boosting fault tolerance.
+ßecause vocQmt0 ace
+Explain how.
+cwLer(ÄÖ
+cÄ_-AZ -J!
+Q2) [9 points] Given the following CSV data organized as follows:
+ld, Name, city, age, salary
+Assume the data is loaded into "PersonsRDD" rdd, start from that object to do the following:
+I. create a new RDD(processedRDD) with the same content of (PersonsRDD) byt having all the
+words composing "Nne capitalized. For example, if Name is "hamed abdelhaq", it becomes
+"Hamed Abdelhaq"
+Jal ssJ(DD :
+2
+
+AR OCR
+(QI ]2 pointsJ Big Data. Framewprks. such aS Hadoop and Spark help in boosting fault .tolerance
+ExpIain .OW.
+وو
+١ ا ل g•, لإملكمهناo٤
+لل، انرط ي ١ بول يا مسمر رمت ال الأصوره اطرب مهلضالي ازا
+ال ١.
+هه لد طي ضا ستت ع الرطام كامل عده زمر ر لا
+(Q2 ]9 pointsJ Given the following CSV data organized aS :follows
+الن هاعا
+,Id ,Name ,city ,age salary
+Assume the data is loaded intO "PersonsRDD" ,rdd Start from that object tO do the :following
+1. create a neW RDD (qprocessedRDD with the same content of (PersonsRDD) b_ut having all the
+words composing Nn<" .capitalized For ,example if Name is hamed" ,"abdelhaq it becomes
+8//ا٥Sا٠
+Hamed" "Abdelhaq
+(A$J)DD:pefSÖRDDspli )/())
+r e"
+2

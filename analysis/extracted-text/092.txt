@@ -1,0 +1,35 @@
+﻿EN OCR
+of
+Time left
+Which of the following is not correct with respect to
+"DStream" in Spark:
+Select onei
+O DStream represents a continuous stream of data.
+DStream operations are executed in a batch-wise
+fashion.
+O Each DStream•object consists of one resilient
+distributed dataset (RDD) object in Spark.
+O Various sources like Kafka or HDFS can be
+considered producers that lead to generate
+"DStream•• when Spark streaming application is
+employed.
+Clear my choice
+A large number of tweets are arriving to your system
+
+AR OCR
+of
+Time left 0:49:05
+Which of the following is not correct with respect tO
+"DStream" in :Spark
+Select onei
+O DStream represents a continuous stream of .data
+. DStream operations are executed in a batch-wise
+.ashion.
+Each •DStream object consists of one resilient
+distributed dataset (RDD) object in .park.
+O Various sources like Kafka or HDFS can be
+considered producers that lead tO generate
+••DStream" when Spark streaming application is
+.mployed.
+CIear my choice
+A large nurnber of twcetS are arriving t0 •your system

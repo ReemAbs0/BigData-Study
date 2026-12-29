@@ -1,0 +1,20 @@
+﻿EN OCR
+Assume having a bloom filter with an array of 1000000 entries (bits).
+I. What is the maximum number of elements that you are allowed to insert in order to have a bloom fitter
+system with the minimum false positive rate, knowing that the number Of used hash functions is 4.
+2. Calcutate the probability ot false positive in this case
+1
+m-173286.79514
+false positive
+
+AR OCR
+Assume having a bloom filter with an array of IOOOOOO entries .(bits)
+What.1 is the maximum number of elements that you are altowed tO insert in order tO have a bloom fitter
+system with the minimum talse POS1tive ,rate knowing that the number Of used hash functions .is4
+.2 Calcutate the probability Ot false positive in this Case
+n/m•(2)k=ln
+lOOOOOO/m•(2)4=ln
+1OOOOOO•(2)4m=ln
+m=173286.79514
+false positive mk/ىؤ-e-1»
+.173286/1OOOOOO•4)eA-1) 4'((9514.

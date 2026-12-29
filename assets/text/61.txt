@@ -1,0 +1,105 @@
+MongoDB
+Modernization and MongoDB
+
+ ● MongoDB is the premier NoSQL database, specifically a popular provider of
+      Document databases.
+
+ ● While ACID compliance is often associated with SQL, MongoDB is a leading
+      example of an ACID-compliant NoSQL database.
+
+ ● MongoDB offers an AI-powered Application Modernization Platform (AMP)
+      designed to help applications modernize up to 3x faster.
+What is MongoDB?
+
+What is MongoDB?
+
+ ● MongoDB is defined as a document-oriented NoSQL database designed for
+      high volume data storage.
+
+ ● Unlike traditional relational databases (RDBMS) that use tables and rows,
+      MongoDB utilizes collections and documents.
+
+ ● The basic unit of data in MongoDB is the document, which consists of
+      key-value pairs.
+
+ ● Collections contain sets of documents and are the equivalent of relational
+      database tables.
+Key Architectural Components
+
+RDBMS Term   MongoDB Term Description
+Table
+Row          Collection  A grouping of MongoDB documents, existing within a single
+Column                   database. Collections do not enforce structure
+Primary Key
+             Document    A record in a collection, consisting of field names and values
+Database
+             Field       A name-value pair within a document, analogous to a column
+                         in RDBMS
+
+             _id         A required field in every document that represents a unique
+
+                         value. MongoDB automatically creates this field if it is not
+
+                         supplied when a document is created
+
+             Database    A container for collections, storing its own set of files. A server
+             Cursor      can hold multiple databases
+
+                         A pointer to the result set of a query, which clients can iterate
+                         through to retrieve results
+MongoDB Features & Performance
+
+ ● Schema Flexibility: Documents do not require a schema defined
+      beforehand; fields can be created on the fly. Each document within a
+      collection can have a varying number of fields, size, and content.
+
+ ● Developer Alignment: The document structure, utilizing key-value pairs, is
+      closely aligned with how developers construct classes and objects in
+      programming languages
+MongoDB Features & Performance
+
+ ● Horizontal Scalability: MongoDB environments are highly scalable,
+      supporting clusters with potentially hundreds of nodes and millions of
+      documents. (via sharding)
+
+ ● High Availability (Replication): High availability is provided via replica sets
+      (two or more MongoDB instances). If the primary server fails, the set
+      automatically switches over to a secondary replica, which then becomes the
+      primary.
+
+ ● Querying and Indexing: MongoDB supports Ad hoc queries (searching by
+      field, range queries, and regular expression searches). Performance can be
+      improved through indexing, as any field in a document can be indexed.
+Data Modeling Concepts
+
+Documents, Flexibility, and Embedded Data
+
+ ● Flexible Schema: Data in MongoDB has a flexible schema, contrasting with
+      SQL databases where table schema must be declared prior to data insertion.
+      This flexibility is considered one of its strengths.
+
+ ● Embedded Documents: Data that would typically be spread across various
+      tables and retrieved using joins in RDBMS is often stored using Embedded
+      documents within a single collection in MongoDB.
+
+         ○ Example: Order Data (OrderID, Product, Quantity) can be stored as an embedded document
+               within a customer collection.
+Example: Order Data (OrderID, Product, Quantity)
+Advantages of Document-Oriented Storage
+
+ ● Document Orientation: MongoDB stores data in documents, which offers
+      great flexibility and adaptability to meet real business requirements.
+
+ ● No Normalization Required:
+
+         ○ Unlike RDBMS, MongoDB does not have an explicit requirement for data normalization.
+         ○ No table joins
+
+ ● Support for Complex Data: The architecture supports more complex data
+      models, including hierarchical relationships and arrays, more easily than
+      relational models.
+
+ ● Resilience and Reliability: Replication through replica sets ensures high
+      availability, and load balancing via sharding maintains system operation even
+      during hardware failure.
+

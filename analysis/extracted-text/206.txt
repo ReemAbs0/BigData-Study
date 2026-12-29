@@ -1,0 +1,61 @@
+﻿EN OCR
+2) (6 points] Given the following data samples stored in a csv file (data.csv),
+presenting a list of Employees where each record consists of: Employee ID, Name,
+Department, and Salary
+id , name , department, salary
+1, John Doe; Engineering,
+2, Jane Smith,Marketing, 7500
+3, Bob Brown, Engineering, 5800
+4, Alice Johnson, Marketing, 7200
+5, Charlie Black, Sales,
+6, Diana White; Engineering 16500
+7 'George Green, Sales, 500
+8, Eve Blue, R}52eoo
+Assume you have a SparkSessio object already itialized and called "spark". Complete
+the code below by filling in th lank spaces t chiev the following:
+1. read the data.csv file nd return da ram Iled "dfSamples"
+= spark .
+. option ( "header" ,
+. option ( "infersch
+2. calculate the average salary for each departmen The new "average salary"
+column should be renamed to ' otal_salary". en, show 3 records from the
+resulting dataframe.
+val departmentSa1a Sum dfSa Ies
+. agg ( V
+("salary") . r e h
+departmentSa1arySum.
+3
+9)
+3
+
+AR OCR
+(2 t6 pointsl Given the following data samples stored in a CSV file ,(data.csv)
+presenting a list of Employees where each record consists :of Employee ,ID ,Name
+,Department and Salary
+id,name,department,salary
+John,1 øøøø6,Doe,Engineering
+Jane,2 eeø75,Smith,Marketing
+Bob,3 0ØØ58,Brown,Engineering
+A1ice,4 ø72ee,Johnson,Marketing
+Char1ie,5 ØØØØ4,B1ack,Sa1es
+Diana,6 ø65ee,White,Engineering
+7iGeorge 500,Green,Sa1es ø
+Eve,8 ,B1ue RI52eoo
+Assume you have a SparkSessio object already itialized and called ."spark" CompIete
+the code below by filling in th lank spacest chiev the :following
+1. read the data.csv file nd return da ram lled "dfSamples"
+.
+"option)"header.
+option)"infersch.
+4"اسلفع، ١"vفe.٩
+2. calculate the average salary for each departmen The new average" "alary.
+column should be renamed to ."tal_salary. ,en show 3 records from the
+resulting .ataframe.
+va1 departmentSa1a Sum dfSa les
+0 نه ي
+)agg. ا
+.("salary")
+3.
+هط ز
+.departmentSa1arySum
+3

@@ -1,0 +1,138 @@
+Big Data Engineering — Course Project
+Course 10672333 · Fall 2026 · Dr. Hamed Abdelhaq · An-Najah National University
+The project is worth 20% of the final grade. Teams have 3–4 students. The final submission is due on Monday, 14 December 2026, 23:59.
+1. Overview
+Each team designs and implements an end-to-end big data system on a problem of its choice. Any domain is acceptable, provided the project meets two conditions. First, it must answer a question that matters to someone: an operator who needs an alert, an analyst who needs a trend, or a user who needs a recommendation. Second, it must be a complete pipeline in which data is ingested, moved through a message broker, processed by Spark in streaming and batch modes, stored, and finally queried and visualised.
+A good project is judged less by the size of its dataset than by how clearly the team can show that each component is necessary, works at scale, and produces a measurable result.
+2. Team formation
+A team has at least 3 and at most 4 members. Teams of 2 or 5 are not accepted without prior approval.
+A team may include members from both lecture sections (Sunday and Wednesday).
+Register your team in the shared Excel sheet by Thursday, 19 November 2026. Enter each member’s student ID; the sheet fills in the names and flags problems such as a duplicated member or a team that is too small.
+Choose a team leader who is the contact person for the instructor. The leader enters the team’s contact e-mail in the sheet.
+Students who are not in a team by the registration date will be assigned to a team by the instructor.
+3. Technical requirements
+Every project must use the following components. The pipeline must show clearly where each one sits and what it contributes.
+3.1 Apache Spark (mandatory)
+Spark SQL / DataFrames for structured processing: cleaning, joins, aggregations and analytical queries over the stored data.
+Structured Streaming for real-time or near-real-time processing. At least one streaming query must read from Kafka and perform a stateful operation, for example a windowed aggregation with a watermark (Learning Spark 2.0, Ch. 8).
+3.2 Apache Kafka (mandatory)
+Kafka is the message broker between the data source and Spark.
+3.3 Probabilistic data structure (mandatory)
+Apply at least one of the probabilistic data structures studied in the course where it solves a real scalability problem in your pipeline:
+Bloom filter: set membership with no false negatives, e.g. “have we seen this event ID before?” or “is this IP on a blocklist?”
+Locality-Sensitive Hashing (MinHash / random projections): finding near-duplicate or similar items without comparing every pair.
+Count-Min Sketch: approximate frequencies and heavy hitters, e.g. the most frequent hashtags or URLs in a window.
+HyperLogLog: approximate count of distinct elements, e.g. unique visitors per hour.
+Spark’s built-in versions may be used, such as approx_count_distinct (HyperLogLog++), df.stat.bloomFilter, df.stat.countMinSketch, or MinHashLSH in Spark ML, or the team may implement its own. In either case the report must justify the parameters (e.g. number of hash functions, sketch width, target error) and compare the approximate result with the exact one, reporting the error, the memory used and the running time.
+3.4 Storage and output
+Store processed data in MongoDB, and query it for insights and visualised results.
+Present the results as a dashboard, a set of charts, or a notebook of analytical queries that answers the question stated in the proposal.
+4. Reference architecture
+A typical pipeline has the shape below. Teams may extend it, but every stage must be present.
+Source: a live API, or a static dataset replayed at a controlled rate to imitate a stream.
+Producer → Kafka topic: a script serialises each record (JSON or Avro) and publishes it with a timestamp.
+Spark Structured Streaming: parses the records, applies transformations, windowed aggregations and the probabilistic data structure.
+Sink: results are written to MongoDB.
+Insight extraction and visualisation: batch queries over the stored data produce the final insights.
+5. Example project ideas
+The ideas below show the expected scope and, for each one, a natural place for the probabilistic data structure. They are examples only; original proposals are encouraged.
+Project idea
+Possible data source
+Role of the probabilistic data structure
+Live Wikipedia edit monitor
+Wikimedia EventStreams (recent changes)
+HyperLogLog for distinct editors per window; Count-Min Sketch for the most-edited pages.
+Near-duplicate news detector
+News RSS feeds or GDELT
+MinHash LSH to group articles that report the same story.
+Web-server log anomaly detection
+Loghub datasets or generated Apache logs
+Count-Min Sketch for heavy-hitter IPs; Bloom filter for a blocklist of known bad IPs.
+Air-quality / IoT sensor monitoring
+OpenAQ, or a simulated sensor network
+Bloom filter to drop duplicate readings; HyperLogLog for active sensors per area.
+Card-transaction fraud signals
+Public synthetic fraud dataset replayed into Kafka
+Bloom filter for blocked cards; Count-Min Sketch for transaction frequency per card.
+Trending hashtags in Arabic social media
+Public tweet dataset replayed into Kafka
+Count-Min Sketch for top-k hashtags per hour.
+Taxi demand by zone
+NYC TLC trip records replayed with original timestamps
+HyperLogLog for distinct vehicles per zone; windowed demand forecasting.
+Movie-rating stream with recommendations
+MovieLens ratings replayed as events
+LSH to find similar users or items for fast candidate generation.
+Source-code plagiarism checker
+Public code corpus, or course submissions with consent
+MinHash LSH over token shingles to flag similar files.
+Live APIs can be slow, rate-limited or unavailable. Replaying a static dataset into Kafka at a controlled rate is fully acceptable, as long as the streaming part of the pipeline is real.
+6. Timeline and deliverables
+Milestone
+Date
+What to submit
+Team registration
+Thu 19 Nov 2026
+Team members and contact e-mail in the shared Excel sheet.
+One-page proposal
+Sun 22 Nov 2026
+Title, problem statement and proposal link added to the sheet.
+Proposal feedback
+by Thu 26 Nov 2026
+Instructor marks each proposal Approved or Revise in the sheet.
+Progress check
+Week 13 (6–10 Dec)
+In class, about 5 minutes per team: data flowing from Kafka into Spark.
+Final submission
+Mon 14 Dec 2026, 23:59
+Public code repository (link in the sheet), final report (PDF), and a demo video of at most 5 minutes.
+Presentation and live demo
+Weeks 14 and 15 (13–24 Dec)
+15-minute presentation and 10 minutes of questions; every member presents.
+7. One-page proposal
+The proposal is limited to one page (A4, 11 pt font). It should contain the following parts, in this order:
+Title and team: project title, and member names with student IDs and sections.
+Problem and motivation: the question the system answers and who would use the answer.
+Data: source, format, approximate size and arrival rate, and how it will be streamed into Kafka.
+Pipeline: the Kafka topics, the streaming queries, the storage layer and the final output.
+Probabilistic data structure: which one, why it is needed here, and how its error will be measured against the exact result.
+Expected results: two or three concrete outputs, e.g. “top-10 pages per 5-minute window” or “alert when distinct IPs per minute exceed a threshold”.
+Division of work: the main responsibility of each member.
+8. Final submission
+8.1 Code repository
+A public Git repository (GitHub or GitLab) with commits from every member. Add its link to the shared sheet.
+A README with the steps needed to run the system, e.g. a docker-compose.yml for Kafka and the commands that start the producer and the Spark jobs.
+A small sample of the data, or a script that downloads it.
+8.2 Final report (6–10 pages)
+Introduction: the problem, the data, and the questions answered.
+System architecture: a diagram of the pipeline and a description of each component.
+Implementation: the Kafka setup, the streaming and batch Spark jobs, and the storage design.
+Probabilistic data structure: parameters, and a comparison with the exact computation (error, memory, time).
+Results: the insights obtained, with charts or tables.
+Challenges and limitations, and what the team would do with more time.
+Contribution statement: the work done by each member.
+9. Grading
+Criterion
+Points (out of 100)
+One-page proposal: clarity and feasibility
+5
+Complete end-to-end pipeline and Kafka integration
+15
+Spark SQL processing and analytical queries
+10
+Structured Streaming: correct windowing, watermarking and sinks
+15
+Probabilistic data structure: meaningful use and evaluation against the exact result
+15
+Results, visualisation and insight
+10
+Final report and code quality
+10
+Presentation, live demo and answers to questions
+20
+Grades are given per team and may be adjusted for individual members according to the contribution statement, the commit history, and each member’s answers during the presentation.
+10. Rules
+Every member must be able to explain any part of the code and design.
+Code, text or data taken from other sources must be cited. AI assistants may be used, but their use must be acknowledged in the report.
+Late submissions are not accepted unless agreed with the instructor before the deadline.
+Questions about the project can be raised during the lectures.

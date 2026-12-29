@@ -1,0 +1,360 @@
+Introduction Apache Spark
+
+Why large-scale data needs a cluster — and how Spark answers with one unified engine
+
+Big Data Engineering · 10672333
+Dr. Hamed Abdelhaq · An-Najah National University · Fall 2026, weeks 1–2
+ROADMAP                                              Where the data comes from, and where Spark sits beside Hadoop
+                                                     Driver, SparkContext, cluster managers, executors, languages
+Outline                                              Spark's core abstraction: transformations, actions, lazy evaluation
+                                                     spark-shell and Scala, word count, retail revenue
+1. Big data and Hadoop
+2. Architecture and APIs
+3. RDDs
+4. Environment and practice
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                       2
+BIG DATA TOOLS
+
+Two engines, one ecosystem
+
+Hadoop                                                            Spark
+
+Distributed storage (HDFS) together with MapReduce. Built for     A unified engine for real-time and batch processing. Keeps
+batch processing: read from disk, compute, write back to disk at  working data in memory between stages, and runs on top of
+every stage.                                                      Hadoop's storage and cluster manager.
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                           6
+DEFINITION
+
+What is Apache Spark?
+
+“A unified platform for cluster computing and distributed big data processing,
+enabling efficient big data management and analytics.”
+
+Born in 2009                                         A Hadoop sub-project out of UC Berkeley's AMPLab
+Fast and general                                     Designed for speed and for general-purpose workloads
+Parallel and resilient                               Data parallelism with built-in fault tolerance
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                        7
+HISTORY
+
+From a research project to a standard engine
+
+2009                                                 2010                      2013–14                    Spark 3.x
+
+Started at UC Berkeley's AMPLab                      Open-sourced under a BSD  Donated to Apache, then a  The generation we use in this
+                                                     licence                   top-level project          course
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                                      8
+AUDIENCE
+
+Who benefits from Spark
+
+Data scientists                                      Tools for problems that no longer fit on a single machine
+Engineers                                            One platform instead of several special-purpose systems
+Students                                             A rich API reachable from Java, Scala or Python
+Researchers                                          A platform for designing and testing distributed algorithms
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                               9
+FEATURES
+
+What makes Spark fast and flexible
+
+Feature                                              What it means in practice
+In-memory computation                                Intermediate results stay in RAM — low latency, near real-time work
+Speed                                                Up to 100× faster than MapReduce on large-scale processing
+Polyglot                                             The same engine from Scala, Python, Java or R
+Caching                                              Reuse a dataset across many operations without re-reading it
+Deployment modes                                     Standalone, Apache Mesos, Hadoop YARN or Kubernetes
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                       10
+100×
+
+faster than Hadoop MapReduce on large-scale processing — because
+the data never has to return to disk between stages
+
+The gap narrows for simple one-pass batch jobs, and widens for iterative work such as machine learning.
+PART 2
+
+Architecture, APIs and components
+
+How a Spark application is laid out across a cluster, which languages drive it, and what ships in the box.
+ARCHITECTURE
+
+A master–worker architecture
+
+Driver program (master)                              Cluster manager              Worker node 1
+
+Your application code or the interactive shell.      Standalone · Mesos · YARN ·  Executor — runs tasks, returns results
+Creates the SparkContext, splits jobs into           Kubernetes
+tasks.                                                                            Worker node 2
+
+                                                                                  Executor — runs tasks, returns results
+
+                                                                                  Worker node 3
+
+                                                                                  Executor — runs tasks, returns results
+
+The driver asks the cluster manager for resources; the manager starts executors on the workers; the driver then sends tasks to those
+executors directly and collects the results.
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                                   13
+MASTER NODE
+
+The driver program and SparkContext
+
+The driver                                              The SparkContext
+
+• Runs your application code, or the interactive shell  • The entry gateway to all Spark functionality
+• Creates the SparkContext                              • Requests resources from the cluster manager
+• Breaks each job into tasks                            • Manages job execution across the cluster
+• Schedules those tasks onto the workers                • Built from a SparkConf of configuration parameters
+
+In spark-shell a SparkContext named sc is created for you, with default configuration.
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                           14
+WORKER NODES
+
+Where the work actually happens
+
+Executors                                            The distributed engines that live on each worker for the life of the application
+Tasks
+Results                                              The SparkContext splits a job into tasks — one per data partition — and spreads them across the
+                                                     workers
+                                                     Each executor computes its own partitions and returns the results to the driver
+
+More partitions means more parallelism — up to the number of cores the cluster actually has.
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                                                   15
+APIS
+
+Four languages, one engine
+
+Language  Shell                                      Why you might choose it
+
+Scala     spark-shell                                Spark's own language — the default in this course
+
+Python    pyspark                                    The widest data-science ecosystem
+
+Java      —                                          The same APIs, considerably more typing
+
+R         sparkR                                     Familiar ground for statisticians
+
+The concepts transfer: an RDD, a transformation and an action mean the same thing in all four.
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                     16
+WHY SCALA
+
+Why we write Spark in Scala
+
+Statically typed                                     Many errors are caught at compile time, not after an hour on the cluster
+Fast                                                 Often around 10× faster than Python for the same job
+Concise                                              One line of Scala can replace 20–25 lines of Java
+Concurrent by design                                 Excellent built-in support for parallelism
+Well supplied                                        Standard libraries for database and system integration
+
+Comparison: kdnuggets.com/2018/05/apache-spark-python-scala.html
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                            17
+INTERACTIVE SPARK
+
+The shell is a driver you can type into
+
+    # open a terminal and start the Scala shell
+    spark-shell
+    Spark context available as 'sc' (master = local[*])
+    Spark session available as 'spark'
+
+A shell starts a SparkContext and keeps it alive while you experiment, so every line you type is executed on the cluster
+immediately — the fastest way to learn the API and to check a dataset before writing an application.
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                       18
+PART 3
+
+RDDs: Spark's core abstraction
+
+Resilient Distributed Datasets — what they are, how you build them, and the difference between asking and doing.
+DEFINITION
+
+Resilient Distributed Dataset
+
+Distributed                                          A collection of items partitioned across the machines of the cluster
+
+Read-only                                            Immutable — an operation produces a new RDD instead of changing this one
+
+In memory                                            Shared across machines in RAM, so repeated passes stay cheap
+
+Resilient                                            A lost partition is rebuilt from the lineage of operations that produced it
+
+The fundamental Spark data structure — DataFrames and Datasets are built on top of it.
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                               20
+WORKFLOW
+
+Every Spark program, in three moves
+
+1. Create                                            2. Transform                                 3. Act
+
+Load a file, or parallelize a collection you         map, filter, join — each returns a new RDD.  count, collect, save — the job runs now.
+already hold.
+
+Steps 1 and 2 only build a plan. Step 3 is what makes the cluster work.
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                                         21
+STEP 1 · CREATE
+
+Three ways to obtain an RDD
+
+    // 1 — load an existing object, such as a text file
+    val localRDD = sc.textFile("localfile.txt")
+
+    // 2 — parallelize a collection you already hold
+    val listRDD = sc.parallelize(myList)
+    val listRDD = sc.parallelize(List("Java", "Scala", "R"))
+
+    // 3 — transform an RDD you already have
+    val resultRDD = listRDD.filter(x => x.contains("R"))
+
+sc is the SparkContext — at the shell it is already there.
+
+Topic-1 · Introduction to Big Data and Apache Spark           22
+STEP 2 · TRANSFORM
+
+Transformations build new RDDs
+
+map · filter · groupBy · reduceByKey · partitionBy · sortByKey ·
+join
+
+    // pair every word with the count 1
+    val resultRDD = listRDD.map(x => (x, 1))
+
+    // keep only the even numbers
+    sc.parallelize(List(1,2,3,4,5)).filter(_ % 2 == 0)
+
+Nothing has been computed yet — both lines returned a new RDD, not a result.
+
+Topic-1 · Introduction to Big Data and Apache Spark                           23
+STEP 3 · ACT
+
+Actions return values — and start the job
+
+ reduce · collect · take · count · saveAsTextFile
+
+    // sum of 1..100 — returns 5050
+    val result = sc.parallelize(1 to 100).reduce(_ + _)
+    // reduce works on any type, not only numbers
+    val result = sc.parallelize(List("Hamed", "Abdelhaq"))
+
+                                 .reduce((x1, x2) => x1 + " " + x2)
+
+Careful with collect: it pulls the entire dataset into the driver's memory.
+
+Topic-1 · Introduction to Big Data and Apache Spark                          24
+LAZY EVALUATION
+
+Computation takes place only on actions — never
+on transformations.
+
+Spark collects your transformations into a plan and optimises the whole chain before a single byte moves. That is why a
+long pipeline can still make one pass over the data.
+COMPONENTS
+
+One core, four libraries
+
+Spark SQL                                            Spark Streaming                      MLlib                          GraphX
+
+Query structured and distributed                     Streaming applications over sources  Scalable machine learning:     Graph processing and parallel graph
+data with SQL, HiveQL or Scala                       such as Kafka and Kinesis            pipelines, models, evaluation  algorithms
+
+  Spark Core — RDDs, scheduling, memory management, fault recovery
+
+The libraries are not separate products: they share the core, so a streaming job can call MLlib and query its output with SQL.
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                                                                           26
+PART 4
+
+Environment and practices
+
+Set up the toolchain, then three demos: the Scala shell, word count, and revenue from a retail dataset.
+LAB SETUP
+
+Configuring the development environment
+
+1. Java                                              A JDK installed, with JAVA_HOME set
+2. IntelliJ IDEA                                     With the Scala plugin included
+3. Spark binaries                                    Downloaded, unpacked and added to your PATH
+
+Step-by-step guide (Windows, PowerShell): medium.com/@ligz — installing standalone Spark on Windows
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                  28
+PRACTICE 1
+
+spark-shell and the Scala APIs
+
+In the session                                       Further reading
+
+• Scala warm-up: SearchInList.scala                  • Functional programming, what and why — bit.ly/2RIKGtN
+• Values, collections and higher-order functions     • Basics of Scala — allaboutscala.com
+• Create an RDD, transform it, run an action         • Higher-order functions in Scala — DZone
+• Read the job in the Spark Web UI                   • SparkContext explained — data-flair.training
+
+Topic-1 · Introduction to Big Data and Apache Spark                   29
+PRACTICE 2 · WORDCOUNTSPARK.SCALA
+
+Hello world: counting words
+
+    val lines = sc.textFile("input.txt")
+    val counts = lines
+
+       .flatMap(line => line.split(" "))
+       .map(word => (word, 1))
+       .reduceByKey(_ + _)
+    counts.saveAsTextFile("output")
+
+Three transformations build the plan; saveAsTextFile is the action that runs it. The same six lines process one file on a laptop or a
+terabyte on a cluster.
+
+Topic-1 · Introduction to Big Data and Apache Spark  30
+PRACTICE 3 · REVENUERETRIEVAL.SCALA
+
+A real dataset: retail revenue
+
+The task                                             What it teaches
+
+• Read the retail order and order-item files         • Key–value RDDs and reduceByKey
+• Parse each line into typed fields                  • join across two datasets
+• Key by order, aggregate revenue per key            • Why parsing belongs in a named function
+• Sort, then take the top results                    • The cost of collect on a large result
+
+This is the pattern every later topic builds on — and the reason Spark SQL exists.
+
+Topic-1 · Introduction to Big Data and Apache Spark                                             31
+GO FURTHER
+
+Resources for Topic-1
+
+Subject                                              Where to look
+Demo code                                            github.com/hamed-abdelhaq/spark-demos
+Big data applications                                ubuntupit.com/best-big-data-applications-in-todays-world
+Scala versus Python                                  kdnuggets.com/2018/05/apache-spark-python-scala.html
+SparkContext                                         data-flair.training/blogs/learn-apache-spark-sparkcontext
+Scala basics                                         allaboutscala.com · higher-order functions on DZone
+Environment setup                                    medium.com/@ligz — standalone Spark on Windows
+Overview video                                       youtube.com/watch?v=QaoJNXW6SQo
+
+Topic-1 · Introduction to Big Data and Apache Spark                                                             32
+RECAP
+
+Four things to take away
+
+Scale out, not up      Big data is defined by what one machine cannot do
+
+Driver and executors   One SparkContext plans; many executors do the work
+
+RDDs are immutable     Partitioned, in memory, rebuilt from lineage after a failure
+
+Actions start the job  Transformations only describe it — lazy evaluation
+
+Next — Topic-2: Spark SQL, DataFrames and Datasets, and information retrieval with Elasticsearch.
+

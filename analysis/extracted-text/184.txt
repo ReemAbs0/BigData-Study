@@ -1,0 +1,15 @@
+﻿EN OCR
+Does this MongoDB query retrieve all documents from collection "items" where the
+"status" field is set to "active" and the "quantity" field is greater than 100?
+status: "active", quantity: { $gt: 100 } })
+Select one:
+@ True
+C) False
+
+AR OCR
+Does this MongoDB query retrieve all documents from collection "items" where the
+"status" field is set tO "active" and the "quantity" field is greater than IOO?
+:status ,"active" :quantity :gt${ IOO
+Select :One
+@True
+OFalse

@@ -1,0 +1,26 @@
+﻿EN OCR
+Which of the following operations is NOT supported by Spark SQL?i
+Select one:
+@ graph traversal
+C) aggregation
+O catalyst optimization
+C) column selection
+Clear my choice
+Does this MongoDB query retrieve all documents from collection "items" where the
+"status" field is set to -active" and the "quantity"' field is greater than 100?
+"active", quantity. { Sgt: 100 } l)
+Select one:
+@ True
+O False
+
+AR OCR
+Which of the following operations is NOT supported by Spark SQL?i
+@ graph traversal
+O anو،ووa
+Ocatalyst optimization
+column selection
+Clear my choice
+Does this MongoDB query retrieve all documents from collection "items" where the
+"status" field is set to -active- and the •"quantity" field is greater than IOO?
+:dh;ggwfind){status ,-active" :quantity :Sgt{ IOO
+Select :one

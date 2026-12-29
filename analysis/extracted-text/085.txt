@@ -1,0 +1,52 @@
+﻿EN OCR
+Q3) (6 points) Given the following data samples stored in a csv file (data.csv):
+idi name , department, salary
+1, John Doe, Engineering, 6øøøø
+2, Jane Smith, Marketing, 75øøø
+3, Bob Brown, Engineering, 5800
+4, Alice Johnson, Marketing, 7200
+5, Charlie Black, Sales,4ØØØØ
+6, Diana White, Engineering, 6500
+7, George Green, Sales,
+8, Eve
+Write a Spark application using Scala to accomplish the following:
+1. read the data.csv file and return a data me called "dfSampIes"
+Vd AOTks
+a .Csvv
+2. calculate the sum of salaries for each department and show 3 records from the
+resulted dataframe
+J, A ktl)
+3. filter out the dfSamples and print the information of em loyees who have a salary
+greater than 60,000. The output should display thee loyee's name
+heir
+department.
+> CDOO )
+/ ere/ )
+3
+
+AR OCR
+3) 6) (points Given the following data samples stored in a CSV file :(data.csv.
+,id name ,department, salary
+John,1 øøøø6,Doe,Engineering
+Jane,2 øøø75,Smith,Marketing
+Bob,3 OØØ58,Brown,Engineering
+A1ice,4 72eee,Johnson,Marketing
+Char1ie,5 ØØØØ4,B1ack,Sa1es
+Diana,6 65eee,White,Engineering
+George,7 ØØØØ5,Green,Sa1es
+Eve,8 520ee,B1ue,HR
+Write a Spark application using ScaIa to accomplish the :following
+1. read the data.csv file and return a data me called "dfSampIes"
+(لطسه"
+2. calculate the sum of salaries for each department and show 3 records from the
+resulted dataframe
+/USv 5V0 )٠4)بما
+(
+دم لي ().لط. )-نلا (
+3. filter out the dfSamples and print the information of em loyees who have a salary
+greater than .O,OOO. The output should display the e loyee's name
+heir
+.epartment.
+،
+"
+3

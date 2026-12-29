@@ -1,0 +1,18 @@
+﻿EN OCR
+Select one:
+O
+O
+O
+parallelization
+cluster partitioning
+Horizontal scaling
+Vertical scaling
+Clear my choice
+
+AR OCR
+Select :one
+parallelization
+cluster partitioning
+Horizontal scaling
+VerticaI scaling
+Clear my choice

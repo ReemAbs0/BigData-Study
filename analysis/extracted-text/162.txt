@@ -1,0 +1,22 @@
+﻿EN OCR
+Given the following documents inserted in MongoDB collection "posts":
+. posts . InsertXany [
+likes .
+•3,
+' userl ' ,
+user :
+body :
+'Body of post throe' ,
+date :
+Date (J
+• Body ot post •
+likes .
+• 10,
+user: 'userl' ,
+Write a mongoDB query (not scala code) that calculates the total sum of likes for user •userl".
+Note: Your query will be tested in another collection of documents to get your grade.
+
+AR OCR
+Given tne following dOCumentS inserted in MongoOB coltection :"posts"
+Write a mongoDB query not) scala (code thdt catculates the total Sum of likes for user user* ."1
+Note:Your query will be tested in another coilectlon of documents tO get your .grade

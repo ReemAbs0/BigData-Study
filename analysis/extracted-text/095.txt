@@ -1,0 +1,47 @@
+﻿EN OCR
+You •
+Z Edit PDF
+Tod...
+• ui 'at' ages ustng >parx. DO not use any existing
+library to calculate SD
+v . 5 u-CO)
+use Spark SQL and dataframes to implement Point 3 in this question
+.suo-.J C i.)
+(suas
+Q3) (3 points) Assume having a bloom filter with an array of 1000000 entries (bits).
+I. What is the maximum number of elements that you are allowed to insert in order to
+have a bloom filter system with the minimum false positive rate, knowing that the
+number of used hash functions is 3.
+ooo
+ooo
+
+AR OCR
+•YOU
+•ZEditPDF
+...Tod.
+-..... -.. ب........ مم.. yc «u"٥ Vi " dBeS ustng .>parx DO not use any existing
+library tO calculate SD
+ا، 1١-:٣ وو-. مe)٢٠٣١) -- مم) )١ء) ١"٥٥ د٠»- زج.
+١مه . -C )١- ٠٤٠( (٠٠١) ٣٠٩٢٤٤١) (نهو.
+ي اع-:) . كده -ك) ) (،وه ١»-// ()-.). . (١٠٤٣٠٠٣
+5.(٢٢،) ه (-)
+xeV?tUseSparkSQLand dataframes toimplementPoint 3 in this question
+يه، إنو - ع4 سمه. «خ ) "٤٣٦" ( هم.
+ن
+م ن Åqeم ح٣رC دباء. زءا)
+1،لـ ٣٣ : Cse»v.»-eA ٦ ٣-)-- ) ت (٠
+Lكرt،3) -هه
+. ١ ٠١ «مح) دهو ٣ (3
+٣١٠؟ ٠٢٩١ اهى) وب- ١١١٢٦)
+دى
+oهءمم«م٢ هدمو رج ٣٣)
+ا-ـ ٥ -
+(Q3 3) pointsJ Assume having a bloom filter with an array of IOOOOOO entries .(bits.
+1. What is the maximum number of elements that you are allowed to insert in order tO
+have a bloom filter system with the minimum false positive ,rate knowing that the
+number of used hash functions is 3.
+م٨-.٨
+(2)»١ءk وه
+3Szo,c
+35 -
+يلى

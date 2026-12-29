@@ -1,0 +1,26 @@
+﻿EN OCR
+John
+3. Bob Brown. Engineerirt9.58000
+O. Alice
+6.Ch.r1ie
+6. Diana .65000
+. George
+e. Eve
+•oooe•tion using to ecomp0sh
+, the •nd return -
+2. calculate the sum of
+resulted dataframe
+Iter.utthedfsamptes d print the information of employees a
+greater than The output should display the employee'* name and
+3.
+department.
+lei
+
+AR OCR
+Bob.3 nro»n.Engineer in9.58OOO
+Alice." ohn•on' øgao. tirtq 0"72.
+S•ies,t.O@OO.
+•Oian.6 Whfte,Enqineer inq 65000.
+Georgo.7 •d Ø9OØSaieg.S.
+calculate the Sum 0f salar•ies tor e.ch d•paømont and SVVOW 'roco»i trom
+greater than .ooo,60 The output snould dispuay the ernployee•s •nam and ti••.eir

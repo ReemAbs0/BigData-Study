@@ -1,0 +1,14 @@
+﻿EN OCR
+Time left
+Calling the 'tache()' function on an RDD Will materialize (save) this ROD in the memory of a cluster node only after calling an action
+operation.
+Select one:
+o True
+@ False
+
+AR OCR
+Time left 0:19:06
+Calling the '()tache' funCtion RDD Will malerialize (save) thiS RDD in the memory Of a ClLL5tet node only afl&r ca'lino action
+Select :one
+OTrue
+@False

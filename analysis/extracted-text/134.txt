@@ -1,0 +1,41 @@
+﻿EN OCR
+Q4) (3 points) Given the following documents inserted in a MoneoDB collection •
+db. posts .
+'Body of post two',
+body :
+'user 1 '
+user:
+date:
+Date ( )
+body: •Body of post three' ,
+'user2%
+user:
+date:
+Date ( )
+body :
+'Body of post three',
+10,
+'userl'
+date:
+Date ( )
+Write a mongoD aggregateque not scala code) that calculates he total sum of likes for each user
+5
+
+AR OCR
+(Q4 3) pointsl Given the following documentS inserted in a MonEODB •COlQOOn
+db ))posts.lnsertuany.
+Body' 0f post
+:body
+,3:<CbD I:
+:date
+:body
+:date
+.body
+:date
+'userl'
+Body• of POSt ,'three
+()Date
+Body' of post ,'three
+'userl'
+()Date
+Write a mongoD aggregate que not scala (code that calculates he total Sum of likes for each t.J*r

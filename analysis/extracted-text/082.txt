@@ -1,0 +1,57 @@
+﻿EN OCR
+QI) [4 points) Find the output of each of the following scala code segments:
+val Lista, 5, 3, 10, 1)
+def f(m: Int Int, 1st: List[lnt]):
+List[lnt] = 1st.filter(_>2).map(m)
+K), 6,219
+val r = x. • 2, l)
+r.foreach(result=>print(s"${result}"))
+val m 1 to 4
+m.map(x=>(l ,2)).foreach(x=>print(x._1 *2))
+20
+2
+2
+2
+2
+2
+6)
+def fun(numbers: List[lnt]): Int = {
+numbers
+.filter(num => num % 2 --
+val numbers = List(l, 2, 3, 4, 5, 6)
+println(fun(numbers))
+Q2) [2 points] Give two reasons why it is preferable to use Spark SQL rathe
+RDDs.
+an ative
+Rcessy
+2
+
+AR OCR
+(QI ]4 pointsl Find the output of each of the following scala :cod,eo :gments.
+١اa ,Lista .5 .3 ,10 (1
+def (f(m: lnt ,lnt :lst :(ist]lnt[.
+List]lnt[ (nap)m(=IstfIterC>2
+ف6،1.
+val m =1 to 4
+m ((2*Øforeach)x=>print)x((2,map)F>)l.
+١2)
+def :fun)numbers :(List]lnt[ {lnt=
+numbers
+filter)num. 2%num —=
+(—+reduce)_. 2f4t6
+val numbers ,1)=List ,2 ,3 ,4 ,5 6)
+((println)fun)numbers
+Ö2
+2
+2
+ه
+؟
+an ative
+(Q2 ]2 pointsJ Give two reasons why it is preferable to USe Spark SQL rathe
+.DDs.
+،
+مدة مهكت ثن
+نسصدجك ر ٩" س 7-
+اى
+.
+،

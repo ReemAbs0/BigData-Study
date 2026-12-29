@@ -1,0 +1,24 @@
+﻿EN OCR
+Is the exam difficult so far?
+Select one:
+@ It is easy
+C) difficult
+O intermediate
+Clear my choice
+A key advantage of using a columnar data format, such as Apache Parquet compared to row-based formats like CSV or JSON is
+having a faster query performance for analytical workloads and improving the utilization of data compression algorithms
+Select one:
+@ True
+C) False
+
+AR OCR
+ls the exam difficult SO far?
+Select :one
+(ى lt iS easy
+Odifficult
+Ointermediate
+Clear my choice
+A key advantage of using a columnar data ,format such aS Apache Parquet compared to row-based formats like CSV or JSON is
+having a faster query performance for analytical workloads and improving the utilization of data compression algorithms
+Select :one
+@rrue

@@ -1,0 +1,11 @@
+﻿EN OCR
+Time left O: 1906
+Select one:
+O True
+False
+
+AR OCR
+Time left 0:19:06
+Select :one
+C(True
+@False

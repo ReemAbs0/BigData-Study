@@ -1,0 +1,19 @@
+﻿EN OCR
+Q6) [4 points) Answer the following True/False questions
+1. In Scala, "val" defines a Immutable variable, while "var" defines a mutable one.
+2. In Apache Spark, transformations uch as "map" and "filter" are executed immediately
+upon calling them.
+3. MongoDB uses a%lational mo l, requiring all fields to be defined in advance, similar to
+SQL databases.
+4. In MongoDB, indexes are automatically created for all fields in a collection to improve
+query performance.
+
+AR OCR
+(Q6 ]4 pointsl Answer the following True/False questions
+1. ln ,Scala "val" defines a tmmutable ,variable while "var" defines a mutable .ne.
+.2 lnApache ,Spark transformations uch as "map" and "filter" are executed
+upon calling .hem.
+3. MongoDB uses Yélationalå mo ,l requiring all fields tO be defined in ,advance similar to
+SQL .atabases.
+4. ln ,MongoDB indexes are automatically created for all fields in a collection tO improve
+query .erformance.

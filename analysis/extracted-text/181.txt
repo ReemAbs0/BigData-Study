@@ -1,0 +1,41 @@
+﻿EN OCR
+Which of the following is correct with respect to "DStream" in Spark:
+Select one:
+O Each DStream object consists of one resilient distributed dataset (RDD) object in Spark.
+@ Various sources like Kafka or HDFS can be considered producers that lead to generate "DStream" when Spark streaming
+application is employed.
+O None
+O DStream operations are not executed in a batch-wise fashion.
+Clear my choice
+A large number of tweets are stored in your System and you need to process them reliably and efficiently to extract useful
+insights, which of the follmving frameworks/components are you going to use?
+Select one:
+O MongoDB
+@ Spark SQL
+O Kafka
+O OStream
+Clear my choice
+To split text into words using Spark NLP, one of the following classes can be used:
+Select one:
+SentenceDetector
+PerceptronModel
+Tokenizer
+NerCrfModel
+
+AR OCR
+Which of the following is correct with respect tO "DStream" in :Spark
+:SeIectone
+oEach DStream object consists of one resilient distributed dataset (RDD) obiect in .Spark
+@Various SOUrCES like Kafka or HDFS Can be considered producers that lead tO generate "DStream" when Spark streaming
+application is .employed
+DStream operations are not executed in a batch-wise .fashion
+A large number of tweets are stored in your System and you need t0 prOCéSS them reliably and efficiently t0 extract
+insights; which of the follmvingframeworks/components are you going touse?
+OMongoDB
+@Spark SQL
+OOStream
+CIearmy chgice
+To split teXt into words using Spark ,NLP one of the following CIäSSes Canbe :used
+:Selectone
+SentenceDetector
+PerceptronModel

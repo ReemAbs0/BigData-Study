@@ -1,0 +1,52 @@
+﻿EN OCR
+Clear my choice
+Time left 0:46:12
+estion 2
+yéÜ
+lswéted
+narked out of
+i.so
+question
+Question 3
+Not yet
+answered.
+A large number of tweets are arriving to your system
+(8000 tweets/sec) and youneed to store them reliably
+•and efficiently for 'later use, which of the following
+frameworks/components are you going touse?
+—Select one:
+-O Spark Streaming
+@ Kafka
+O Spark MLIib
+O Spark NLP
+Clear my choice
+To split text into words using Spark NLP, one of the
+following classes can be used:
+Marked out of
+Select one:
+1.00
+O PerceptronModel
+
+AR OCR
+Clear my ch@ice
+Time left 0:46:12
+lswéted_
+lårkéd out ot
+„SO..
+F(ag
+questlö$i
+A large number of tweets are arriving tO your system
+8000) (tweets/sec and YOIJ need tO store them reliably
+and efficiently for later ,use which of the following
+frameworks/components are you going tO use?
+Select— .•one
+O- Spark Streaming
+(ع Kafka
+O Spark MLlib
+O Spark NLP
+Clear my choice
+To split text into words using Spark ,NLP one of the
+following classes can be :used
+Matked Out of
+Seiect :one
+PerceptronModel

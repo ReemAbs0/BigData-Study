@@ -1,0 +1,69 @@
+Assignment-1: Document Similarity with Spark RDDs (Scala)
+Overview
+You will write a Spark application in Scala that finds the 20 most similar pairs of documents in a folder, using only the low-level RDD API. Similarity is measured with the Jaccard coefficient over each document's set of preprocessed tokens.
+By the end of this assignment you should be able to:
+Load many small files as a pair RDD with SparkContext.wholeTextFiles and keep the file name as the key.
+Chain narrow transformations (map, mapValues, flatMap, filter) to clean text.
+Share a small lookup table (the stop-word list) with all executors through a broadcast variable.
+Build all document pairs with cartesian and explain why it is expensive (n² records).
+Use actions such as takeOrdered / top and write results with saveAsTextFile.
+Package and run the job with spark-submit.
+The DataFrame and Dataset APIs and Spark SQL are not allowed in this assignment. Learning Spark 2.0, chapter 1 ("Spark's Low-Level RDD Abstraction") and the RDD Programming Guide are the main references.
+Background: the Jaccard coefficient
+The Jaccard coefficient of two documents is the size of the intersection of their token sets divided by the size of their union. It ranges from 0 (no shared tokens) to 1 (identical token sets).
+J(A, B) = |A ∩ B| / |A ∪ B|
+Jaccard works on sets, so repeated tokens count once. If both documents have no tokens left after preprocessing, define the score as 0.
+Worked example. Suppose a.txt contains "The cat sat on the mat" and b.txt contains "A cat lay on a mat". After preprocessing, A = {cat, sat, mat} and B = {cat, lay, mat}. The intersection {cat, mat} has 2 tokens and the union {cat, sat, mat, lay} has 4, so J(A, B) = 2 / 4 = 0.5.
+Tasks
+Complete the four tasks below in one application, DocSimilarity.scala. Every step must be an RDD transformation or action.
+Task 1 — Read the corpus
+Read every text file in the input folder into an RDD[(String, String)] of (file name, file content) with sc.wholeTextFiles. Keep only the file name (for example doc07.txt), not the full path.
+Task 2 — Preprocess each document
+Turn each document into a list of tokens, giving an RDD[(String, List[String])]. Apply these steps in this order:
+Tokenize by whitespace (split on \\s+) and drop empty strings.
+Convert every token to lowercase.
+Remove stop words, using the provided stopwords.txt (one word per line). Load it once and share it with a broadcast variable.
+Remove tokens that are a single character long.
+Only whitespace splitting is required; punctuation stays attached to words (mat. and mat are different tokens). Print the token list of two documents of your choice in your report.
+Task 3 — Compute pairwise Jaccard similarity
+Compute the Jaccard coefficient for every pair of distinct documents, giving an RDD[(String, String, Double)] of (d1, d2, score), where d1 and d2 are file names.
+Convert each token list to a set before comparing.
+Build pairs with cartesian.
+Ignore pairs where d1 = d2.
+Keep each unordered pair only once by requiring d1 < d2 (string order). Without this, (a, b) and (b, a) would both appear in the top 20.
+For n documents this yields n(n − 1) / 2 pairs. With 100 documents that is 4,950 pairs.
+Task 4 — Select and save the top 20 pairs
+Return the 20 pairs with the highest score and save them to the output folder. Order them by score descending, then by d1 and d2 ascending to break ties. Use takeOrdered (or top) rather than sorting the whole RDD and calling collect. Write the result as a single part file, one pair per line:
+doc03.txt,doc17.txt,0.8125doc11.txt,doc42.txt,0.7333
+Do not write a header line. Print scores with 4 decimal places, and also print the 20 lines to the console.
+Input, output and how to run
+The program takes exactly three command-line arguments, in this order:
+Argument
+Meaning
+Example
+inputDir
+Folder of .txt documents
+data/corpus
+stopwordsFile
+Stop-word list, one word per line
+data/stopwords.txt
+outputDir
+Folder to create for the result (must not exist yet)
+out
+The output folder must contain a _SUCCESS marker and exactly one file, part-00000, with 20 lines. On the provided 30-file sample corpus, the first three lines must be:
+doc10.txt,doc22.txt,0.7500doc01.txt,doc25.txt,0.7407doc19.txt,doc25.txt,0.7143
+The full expected file is included in the starter kit as expected_top20.txt. We will also run your jar on a hidden corpus of about 200 documents.
+Rules:
+Use SparkContext and RDDs only. No DataFrame, Dataset, SparkSession.sql or spark.read.
+Do not collect() the document or pair RDDs to the driver. The only allowed collect() is on the stop-word list.
+Do not hard-code paths; read them from args.
+Deliverables and grading
+Submit one zip file named <studentID>_hw_rdd.zip containing:
+src/main/scala/DocSimilarity.scala and build.sbt.
+out/part-00000 produced from the sample corpus.
+A report (PDF, at most 2 pages) with the token lists of two documents, your top-20 output, and short answers to the questions below.
+Report questions:
+How many records does cartesian produce for n documents, and how many survive your filter? Why does this approach not scale to millions of documents?
+Why is the stop-word list broadcast instead of being referenced directly inside the closure?
+Which of your transformations are narrow and which are wide? Where does a shuffle happen?
+Why is takeOrdered(20) preferred over sortBy(...).collect().take(20)?

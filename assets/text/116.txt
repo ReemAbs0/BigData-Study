@@ -1,0 +1,139 @@
+SQL vs NoSQL DBMSs
+Structured Query Language (SQL) Defined
+
+ ● SQL stands for Structured Query Language.
+
+         ○ It is a domain-specific programming language focused on specific tasks or problems within a
+               database.
+
+         ○ commonly used for tasks such as inserting, updating, querying, and deleting data.
+         ○ utilized to create and modify database schemas, as well as define database access and
+
+               administration parameters.
+
+ ● SQL databases are databases where SQL is the primary programming
+      language used for creation and management.
+SQL Databases and Structured Data
+
+ ● SQL databases fall under the category of relational databases (RDBMSs).
+ ● Relational databases store data within rows and columns, which are used to
+
+      form tables.
+ ● Relationships between tables are maintained using foreign keys (unique
+
+      identifiers).
+ ● SQL databases are designed to store structured data.
+ ● Structured data is organized in a consistent, predefined format, such as
+
+      financial transactions, customer lists, or inventory records.
+SQL Database Schema and Fixed Structure
+
+ ● SQL databases rely on a fixed schema (a strict, predefined data schema).
+ ● All data ingested into the database must precisely align with these
+
+      predefined formatting standards.
+ ● Due to this fixed schema, SQL databases are not able to process
+
+      unstructured data (information inconsistent in format or unaligned to a preset
+      data model).
+ ● Examples of SQL databases include Oracle, MySQL, PostgreSQL, MSSQL,
+      and SQLite
+Not only Structured Query Language (NoSQL) Defined
+
+ ● NoSQL stands for Not only SQL.
+ ● It is a database management system (DBMS) approach used to ingest, store,
+
+      and retrieve unstructured data and semi-structured data.
+ ● NoSQL databases are named such to emphasize that they can handle
+
+      non-tabular, non-relational data models and support SQL-like query
+      languages.
+ ● Unstructured data, such as pictures, audio files, videos, maps, and social
+      media posts, lacks a predefined data model or consistent organization.
+NoSQL Databases and Flexible Schemas
+
+ ● NoSQL databases utilize a flexible schema.
+ ● This flexible schema accommodates unstructured and semi-structured
+
+      data while employing a non-tabular data storage method.
+ ● The flexible schema allows NoSQL databases to ingest unstructured data in
+
+      its native format (e.g., .txt), which is not possible with SQL databases.
+ ● Flexible data models allow unstructured data files with different structures to
+
+      be stored within the same collection.
+Types of NoSQL Databases
+
+The most common types of NoSQL databases include:
+
+1. Document databases: Store data in documents similar to JSON objects; a
+      popular provider is MongoDB.
+
+2. Key-value databases: Collect, retrieve, and store data as groupings of
+      unique key-value pairs.
+
+3. Column-family stores: Organize data into columns rather than rows, suitable
+      for wide, sparse datasets.
+
+4. Graph databases: Store data in nodes (people, places, things) and edges
+      (relationships between nodes), excellent for querying social networks or
+      hierarchies.
+Key Differences: Data Storage Model and Data Type
+
+Feature        SQL Databases (Relational)       NoSQL Databases (Non-Relational)
+Storage Model  Store data in fixed tables
+               consisting of rows and columns   Store data using various methods,
+Schema                                          such as JSON documents, key-value
+Data Type      Use a strict, predefined schema  pairing, or graph nodes/edges.
+               Only able to ingest, store, and
+               retrieve structured data         Use flexible schemas
+
+                                                Able to ingest, store, and retrieve
+                                                unstructured data and
+                                                semi-structured data.
+Key Differences: Scalability
+
+ ● SQL Databases (Vertical Scaling):
+
+         ○ Traditionally scaled vertically by adding resources (CPUs, storage, memory) to a single server.
+         ○ helps maintain ACID compliance (guaranteeing reliability and data integrity), which is difficult
+
+               across distributed systems.
+
+ ● NoSQL Databases (Horizontal Scaling):
+
+         ○ Often configured as a distributed system (independent computers linked via a network).
+         ○ Utilize horizontal scaling by adding more nodes/servers to the system.
+         ○ Horizontal scaling offers virtually no limit to how large the database can grow from a capacity
+
+               perspective
+SQL Database Use Cases
+
+SQL databases excel at managing structured, relational data while maintaining
+transactional integrity and executing complex queries. Their structure supports
+regulatory compliance and ACID properties.
+
+Key Use Cases:
+ ● Transactional Databases: Storing data resulting from interactions between two or more
+       parties.
+       Examples: Retailer point-of-sale (PoS) databases and commercial banking records.
+ ● Enterprise Resource Planning (ERP) Systems: Managing core business processes.
+       Examples: Human resources databases and supply chain management systems.
+NoSQL Database Use Cases
+
+NoSQL databases are unsurpassed in querying and storing unstructured or
+semi-structured data while providing unlimited scalability and flexibility.
+
+Key Use Cases:
+
+ ● Document Databases and Digital Asset Management (DAM): Storing and managing
+       multimedia content and documents.
+
+       Examples: Media streaming services (Netflix/Hulu) and online photo-sharing platforms
+       (Instagram/Meta).
+
+ ● Graph and Network Analysis: Analyzing non-intuitive relationships within interconnected data
+       elements.
+
+       Examples: Social network analysis and fraud detection.
+

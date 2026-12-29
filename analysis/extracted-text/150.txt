@@ -1,0 +1,17 @@
+﻿EN OCR
+Which of the following operations is NOT supported by Spark SQL?I
+Select one:
+Joins
+Grouping and aggregation
+Sorting
+Machine learning algorithms
+Clear my choice
+
+AR OCR
+Which of the following operations is NOT supported by Spark SQL?I
+Select :one
+Joins
+Grouping and aggregation
+Sorting
+Machine learning algorithms
+Clear my choice

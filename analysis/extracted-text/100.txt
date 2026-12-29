@@ -1,0 +1,34 @@
+﻿EN OCR
+9
+Not
+out o'
+too
+Not
+out o'
+Time
+thes this query retrieve all docurnents from collection •items- where the
+•status- Keki is set to md ttr •quantity- is grater
+status: •actwe•, quanuty: { •sot: too )
+Select one:
+@ True
+O False
+Which Of the following is invalid with respect to topics in Kafka framework?
+Select one:
+The messages Of each topic might be distributed among multiple partitions
+One producer can write data directly to a certain consumer process
+A message in a is stored in multiple replica within the cluster
+One producer can write to multiple topics and a certain topic can be consumed using multiple consumers
+my choQ
+
+AR OCR
+Ou..t.on1O
+left
+gteatet ttun
+س :m•ant'ty ٤ tOO ((
+Select OrW
+Which of the f0lJowing is invalid With respect tO topics in Kafka framework?
+Select :O•ne
+The meSSageS of each topic might be distributed among multiple partitions
+One producer Can write data directty tO a certain COnSumer process
+Amessage in a is StO.red in multiple replica within the clustet
+One producer Can write tO multiple topics and a certain tOPiC Can be consumed using muttiple COtISumetS

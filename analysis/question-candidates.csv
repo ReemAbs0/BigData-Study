@@ -1,0 +1,67 @@
+﻿image_id,source,line,ocr_candidate,verified
+82,big data/سنوات/IMG-20261116-WA0045.jpg,22,Q2) [2 points] Give two reasons why it is preferable to use Spark SQL rathe RDDs. an ative,no
+83,big data/سنوات/IMG-20261118-WA0049.jpg,4,Assume • is receiving Orge number 0' messages at rate esceaing consumer processing capacity. This wa to an delay unta processed. Yout answ•t should on what you have *atned from yout pt*ct. Also. try to mentøn components ana the rote Of each component.,no
+85,big data/سنوات/IMG-20261116-WA0047.jpg,1,"Q3) (6 points) Given the following data samples stored in a csv file (data.csv): idi name , department, salary 1, John Doe, Engineering, 6øøøø",no
+85,big data/سنوات/IMG-20261116-WA0047.jpg,11,"Write a Spark application using Scala to accomplish the following: 1. read the data.csv file and return a data me called ""dfSampIes"" Vd AOTks",no
+86,big data/سنوات/IMG-20261118-WA0139.jpg,5,Q3) [1 point)whatisthepurpose cata in spark,no
+88,big data/سنوات/IMG-20261118-WA0108.jpg,5,Why the size Of the Oit array decreases the Of positives. 2) the best number Of hash functons when the positive rate is p •0.01 3) the false negative tate,no
+92,big data/سنوات/IMG-20261118-WA0063.jpg,3,"Which of the following is not correct with respect to ""DStream"" in Spark: Select onei",no
+95,big data/سنوات/IMG-20261118-WA0140.jpg,10,"Q3) (3 points) Assume having a bloom filter with an array of 1000000 entries (bits). I. What is the maximum number of elements that you are allowed to insert in order to have a bloom filter system with the minimum false positive rate, knowing that the",no
+97,big data/سنوات/IMG-20261118-WA0105.jpg,1,Assume having a csv file tdata.csv) that contains the tonowing information: 572255 Answer the following questions:,no
+100,big data/سنوات/IMG-20261118-WA0099.jpg,14,Which Of the following is invalid with respect to topics in Kafka framework? Select one: The messages Of each topic might be distributed among multiple partitions,no
+101,big data/سنوات/IMG-20261118-WA0093.jpg,3,Does this MongoDB query retrieve ati documents frorn collection •items- where the •status- field is set to -actit.• and tie -quantity • field is greater than 100? status quantity: '00 ) l),no
+101,big data/سنوات/IMG-20261118-WA0093.jpg,9,Which of the following is valid with respect to topics in Kafka framework: Select one:,no
+104,big data/سنوات/IMG-20261118-WA0056.jpg,1,"Assume having a bloom filter with an array of 1000000 entries (bits). I. What is the maximum number of elements that you are allowed to insert in order to have a bloom fitter system with the minimum false positive rate, knowing that the number Of used hash functions is 4.",no
+108,big data/سنوات/IMG-20261118-WA0109.jpg,1,Which of the following operations is NOT supported by Spark SQL? Select one: @ graph traversal,no
+118,big data/سنوات/IMG-20261118-WA0077.jpg,1,What is true about Resilient Distributed Datasets (RDDs) in Apache Spark? Select one: O,no
+124,big data/سنوات/IMG-20261118-WA0086.jpg,4,Explain how. cwLer(ÄÖ cÄ_-AZ -J!,no
+124,big data/سنوات/IMG-20261118-WA0086.jpg,7,"Q2) [9 points] Given the following CSV data organized as follows: ld, Name, city, age, salary Assume the data is loaded into ""PersonsRDD"" rdd, start from that object to do the following:",no
+124,big data/سنوات/IMG-20261118-WA0086.jpg,9,"Assume the data is loaded into ""PersonsRDD"" rdd, start from that object to do the following: I. create a new RDD(processedRDD) with the same content of (PersonsRDD) byt having all the words composing ""Nne capitalized. For example, if Name is ""hamed abdelhaq"", it becomes",no
+125,big data/سنوات/IMG-20261118-WA0124.jpg,1,Which of the following statements regarding the Spark Catalyst optimizer is not correct? A) Catalyst optimizer will not contribute to optimizing the computation when used with Spark ML-lib. B) Predicate pushdown allows filtering data at the source before it is transferred to the Spark cluster.,no
+127,big data/سنوات/IMG-20261118-WA0101.jpg,3,"Q3) [3 points] Assume having a bloom filter with an array of 1000000 entries (bits). I. What is the maximum number of elements that you are allowed to insert in order to have a bloom filter system with the minimum false positive rate, knowing that the",no
+129,big data/سنوات/IMG-20261118-WA0116.jpg,1,Which ot the following statements regarding the Spark Catalyst optimizer is correct? A) Catalyst is a resource manager at Apache Spark. which is used to split tasks among executors. B) Catalyst is responsible for caching data frames in Apache Spark SOL.,no
+131,big data/سنوات/IMG-20261118-WA0103.jpg,7,Q3) [I point] what is the purpose f catalyst optimizer nS Irk SQL? Lb JicsJJ2' 4,no
+132,big data/سنوات/IMG-20261118-WA0125.jpg,1,What is true about Resilient Distributed Datasets (RDDs) in Apache Spark? Select one: o,no
+134,big data/سنوات/IMG-20261118-WA0090.jpg,1,"Q4) (3 points) Given the following documents inserted in a MoneoDB collection • db. posts . 'Body of post two',",no
+134,big data/سنوات/IMG-20261118-WA0090.jpg,20,Write a mongoD aggregateque not scala code) that calculates he total sum of likes for each user 5,no
+135,big data/سنوات/IMG-20261118-WA0097.jpg,1,Q5) (3 points) find the output of the following: sc . parallelize ( List I 3 ) . t liter t x' ) . zeduce( • ) sc.parailelize(l to 1000) . reduce (,no
+135,big data/سنوات/IMG-20261118-WA0097.jpg,5,Q6) [2 points) Transformation operations in Spark can be split in two categories: Narrow and Wide transformation. Give one example of wide transformations functions and another one on Narrow transformation.,no
+135,big data/سنوات/IMG-20261118-WA0097.jpg,8,Q7) [I point) why do not we have false negatives in bloom filters? Q-2DJ 6,no
+136,big data/سنوات/IMG-20261118-WA0107.jpg,3,"Q4) (3 points] Given the following documents inserted in MongoDB collection ""posts""; db. posts . insertMany ( body: ' Body of post two' ,",no
+137,big data/سنوات/IMG-20261118-WA0084.jpg,1,What is a key characteristic of lazy evaluation in Apache Spark? Select one: Q,no
+139,big data/سنوات/IMG-20261118-WA0129.jpg,1,What is a key characteristic of lazy evaluation in Apache Spark? Select one: o,no
+147,big data/سنوات/IMG-20261118-WA0091.jpg,1,Given VOSt_S a (not scaG code) that tt» sum use' •use t • . Query brother Ot to get,no
+150,big data/سنوات/IMG-20261118-WA0128.jpg,1,Which of the following operations is NOT supported by Spark SQL?I Select one: Joins,no
+151,big data/سنوات/IMG-20261118-WA0115.jpg,1,"Which of the following statements regarding the Spark Catalyst optimizer is correct? A) Catalyst is a resource manager at Apache Spark, which is used to split tasks among executors. B) Catalyst is responsible for caching data frames in Apache Spark SQL.",no
+157,big data/سنوات/IMG-20261118-WA0095.jpg,6,Q6) [3 points] True/False: Ce-g I. Higher order functions are those functions that deive array of functions and only,no
+159,big data/سنوات/IMG-20261118-WA0088.jpg,1,Which of the following statements regarding the Spark Catalyst optimizer is not correct? A) Catalyst optimizer will not contribute to optimizing the computation when used with Spark MLIib. B) Predicate pushdown allows filtering data at the source before it is transferred to the Spark cluster.,no
+160,big data/سنوات/IMG-20261118-WA0050.jpg,3,"Assume a streaming pipeline is receiving a large number Of messages at a rate exceeding Consumer processing capacity, This Not yet will lead to an increasing delay until messages are processed. Your answer should be based on what you have learned from your",no
+161,big data/سنوات/IMG-20261118-WA0009.jpg,3,"Does this MongoDB query retrieve all documents from collection *items"" where the •status- field is set to -activeh and the ""quantity"" field is greater than 100? status: -active-r quantity. ( Sgt 100 ) D",no
+161,big data/سنوات/IMG-20261118-WA0009.jpg,9,Which of the following is valid with respect to topics in Kafka framework: Select one:,no
+162,big data/سنوات/IMG-20261118-WA0007.jpg,1,"Given the following documents inserted in MongoDB collection ""posts"": . posts . InsertXany [ likes .",no
+162,big data/سنوات/IMG-20261118-WA0007.jpg,15,"Write a mongoDB query (not scala code) that calculates the total sum of likes for user •userl"". Note: Your query will be tested in another collection of documents to get your grade.",no
+165,big data/سنوات/IMG-20261118-WA0066.jpg,5,Q3) [1 point) what is the purpose 0 catal st optimizer in spark S 4,no
+166,big data/سنوات/IMG-20261118-WA0080.jpg,1,Which of the following operations is NOT supported by Spark SQL?I Select one: @ graph traversal,no
+171,big data/سنوات/IMG-20261118-WA0044.jpg,1,Given the following documents inserted in MongoDB collection . posts. Insert-Yany [ body :,no
+171,big data/سنوات/IMG-20261118-WA0044.jpg,17,"Write a mongoDB query (not scala code) that calculates the total sum of likes for user •userl"". Note: Your query will be tested In another collection of documents to get your grade. Smatch:",no
+181,big data/سنوات/IMG-20261118-WA0089.jpg,1,"Which of the following is correct with respect to ""DStream"" in Spark: Select one: O Each DStream object consists of one resilient distributed dataset (RDD) object in Spark.",no
+184,big data/سنوات/IMG-20261118-WA0078.jpg,1,"Does this MongoDB query retrieve all documents from collection ""items"" where the ""status"" field is set to ""active"" and the ""quantity"" field is greater than 100? status: ""active"", quantity: { $gt: 100 } })",no
+189,big data/سنوات/IMG-20261118-WA0072.jpg,16,"Does this MongoDB query retrieve all documents from collection ""items- where the ""status"" field is set to -active- and the ""quantity"" field is greater than 100? db.items.hlter({ status: ""active"", quantity: { $gt: 100 } })",no
+189,big data/سنوات/IMG-20261118-WA0072.jpg,22,Which of the following is invalid with respect to topics in Kafka framework? Select one: The messages Of each topic might be distributed among multiple partitions,no
+190,big data/سنوات/IMG-20261118-WA0008.jpg,1,The type of Spark APIs that are used to add a new feature (column) to an existing dataframe is: Select one: @ RamdomForestRegressor,no
+196,big data/سنوات/IMG-20261118-WA0003.jpg,3,Which of the I owing best describes the role of YARN in the Hadoop ecosystem? a. YA manages distributed storage and ensures data redundancy using HDFS. ARN provides a framework for job scheduling and cluster resource,no
+196,big data/سنوات/IMG-20261118-WA0003.jpg,9,Which of the following Spark RDD operations create a new RDD ? @ map() c. count(),no
+197,big data/سنوات/IMG-20261118-WA0047.jpg,1,"Does this MongoDB query retrieve all documents from collection ""items- where the -status"" field is set to -activel and the ""quantity"" field is greater than 100? status: ""active"". quantity. sgt: 100 j)",no
+197,big data/سنوات/IMG-20261118-WA0047.jpg,7,Which of the following is valid with respect to topics in Kafka framework: Select one: O One producer can write to multiple topics but a certain topic can be consumed only using one consumer,no
+198,big data/سنوات/IMG-20261116-WA0048.jpg,1,"Q6) [4 points) Answer the following True/False questions 1. In Scala, ""val"" defines a Immutable variable, while ""var"" defines a mutable one. 2. In Apache Spark, transformations uch as ""map"" and ""filter"" are executed immediately",no
+199,big data/سنوات/IMG-20261118-WA0104.jpg,1,Assume having a csv file (data.csv) that contains the following information: omerSatisfact Answer the following questions:,no
+200,big data/سنوات/IMG-20261118-WA0041.jpg,1,Which of the foliowing is valid Willi respectln topics in Kafka framework: Select one: O,no
+203,big data/سنوات/IMG-20261118-WA0131.jpg,17,Q5) [5 points] Answer the following True/False questions 1. Y-2.,no
+205,big data/سنوات/IMG-20261118-WA0110.jpg,1,Which of the following operations is NOT supported by Spark SQL?i Select one: @ graph traversal,no
+205,big data/سنوات/IMG-20261118-WA0110.jpg,8,"Does this MongoDB query retrieve all documents from collection ""items"" where the ""status"" field is set to -active"" and the ""quantity""' field is greater than 100? ""active"", quantity. { Sgt: 100 } l)",no
+206,big data/سنوات/IMG-20261118-WA0076.jpg,13,"Assume you have a SparkSessio object already itialized and called ""spark"". Complete the code below by filling in th lank spaces t chiev the following: 1. read the data.csv file nd return da ram Iled ""dfSamples""",no
+208,big data/سنوات/IMG-20261118-WA0130.jpg,10,Q3) [7 points) Choose the most correct answer from each of the following: 1. $2.,no
+208,big data/سنوات/IMG-20261118-WA0130.jpg,26,What is the best Spark component that can be used to implement the logistic regression classification Algorithm a. Spark GraphX,no
+208,big data/سنوات/IMG-20261118-WA0130.jpg,32,What is the primary role of partitioning in RDDs (Resilient Distributed Datasets) in Apache Spark? crease the speed of computations by storing data in multiple nodes for,no
+212,big data/سنوات/IMG-20261118-WA0112.jpg,1,"Assume having a bloom filter with an array of 1000000 entries (bits). I. What is the maximum number of elements that you are allowed to insert in order to have a bloom filter system with the minimum false positive rate, knowing that the number of used hash functions is 4.",no
+219,big data/سنوات/IMG-20261118-WA0114.jpg,1,Which '0 n C.'.•tfnin Ooe a,no

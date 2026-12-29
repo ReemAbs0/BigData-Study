@@ -1,0 +1,11 @@
+﻿EN OCR
+When running spark on single machine, We can utilize multiple cores for each spark job.
+Select one:
+@ True
+O False
+
+AR OCR
+When running spark on single ,machine We Can utilize multiple COreS for each spark .iob.
+Select :one
+@True
+O False

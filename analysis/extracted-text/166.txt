@@ -1,0 +1,16 @@
+﻿EN OCR
+Which of the following operations is NOT supported by Spark SQL?I
+Select one:
+@ graph traversal
+C) aggregation
+C) catalyst optimization
+O column selection
+Clear my choice
+
+AR OCR
+Which of the following operations is NOT supported by Spark SQL?I
+Select •.one
+ى graph traversal
+Ocatalyst optimization
+O column selection
+Clear my choice

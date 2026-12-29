@@ -1,0 +1,261 @@
+BIG DATA ENGINEERING · 10672333
+
+Introduction to Big Data
+
+What big data is, how much of it there now is, and why it needs a different kind of
+engineering.
+
+Dr. Hamed Abdelhaq · An-Najah National University · Fall 2026
+LECTURE 1
+
+What we will cover
+
+  1 What big data is                           2 The five Vs                               3 By the numbers
+
+A working definition, and where the data     Volume, velocity, variety, veracity, value  How much data exists today, and how fast it is
+comes from                                                                               growing
+
+  4 The hard problems                          5 The toolbox                               6 Applications
+
+Management, storage and processing at scale  Hadoop, Spark, Kafka, NoSQL — and what      Nine industries already running on it
+                                             each is for
+
+                                                                                                                                         2
+DEFINITION
+
+What is big data?
+
+Extremely large data sets — structured and unstructured — that may be analysed computationally to reveal
+patterns, trends and associations, especially relating to human behaviour and interactions.
+
+In practice the label means something simpler: the data no longer fits, or no longer finishes, on one machine.
+
+          Machine generated                                                            Human generated
+
+• Application and server logs                                               • Posts, microblogs and comments
+• Sensor, IoT and telemetry streams                                         • Reviews and ratings
+• Surveillance video and imagery                                            • Photos, video and voice notes
+• Transaction and clickstream records                                       • Documents, email and chat
+
+21.1 billion connected IoT devices at the end of 2025 — up 14 % in a year.  Most of it is unstructured text, image and video — the hardest kind to query.
+
+                                                                                                                                                           3
+FRAMEWORK
+
+The five Vs
+
+V                         V                     V                         V                          V
+
+Volume                    Velocity              Variety                   Veracity                   Value
+
+Terabytes to zettabytes.  Data arrives          Tables, JSON, log lines,  Missing, duplicated, late  None of the above
+Too much for one disk,    continuously. Some    text, images, audio,      and simply wrong           matters unless the
+one machine, one          questions must be     video — in the same       records. Scale multiplies  analysis changes a
+process.                  answered in seconds,  pipeline.                 the mess.                  decision.
+                          not overnight.
+
+Volume alone is not big data.
+
+A 50 TB archive that nobody queries is a storage bill. A 200 GB stream that has to be joined, cleaned and scored before the next request arrives is an
+engineering problem — and that is what the rest of this course is about.
+
+                                                                                                                                                                                                                                                                   4
+SCALE
+
+Big data by the numbers
+
+394 ZB                     24.4 %                     92.9 %                                                                                              21.1 bn
+
+of data created, captured  compound annual growth     of all that data was                                                                                connected IoT devices
+and consumed in 2028       in data volume, 2023–2028  unstructured in 2023                                                                                at the end of 2025
+
+IDC Global DataSphere      IDC Global DataSphere      IDC Global DataSphere                                                                               IoT Analytics, Oct 2025
+
+Roughly 1.1 zettabytes a day by 2028 — about 130 gigabytes for every person alive.                                                                                                                                5
+
+A zettabyte is 10²¹ bytes: a billion terabytes, or about 250 billion DVDs.
+
+Sources: IDC Worldwide Global DataSphere Structured and Unstructured Data Forecast (US52554824e, Sep 2024); IoT Analytics, State of IoT 2025 (Oct 2025).
+GROWTH
+
+The datasphere triples in five years
+
+                                      ×3
+
+                                      More data will be created in 2028 alone
+                                      than in the whole of 2023 — three times
+                                      over.
+
+                                      What is driving it
+                                      • Sensors and IoT telemetry
+                                      • Video and imagery everywhere
+                                      • Machine-generated logs
+                                      • AI systems that both consume and
+
+                                            produce data
+
+IDC Worldwide Global DataSphere Structured and Unstructured Data Forecast, 2024–2028 (US52554824e, Sep 2024): 132 ZB in 2023, 394 ZB in 2028, 24.4 % CAGR. Intermediate years follow that CAGR.  6
+COMPOSITION                                                                                                    92.9 %
+
+Most of it has no schema                                                                                       of the 2023 datasphere was unstructured — text, log lines,
+                                                                                                               audio, images, video.
+ Zettabytes
+IDC Worldwide Global DataSphere Structured and Unstructured Data Forecast, 2024–2028 (US52554824e, Sep 2024).  82.3 %
+
+                                                                                                               still unstructured in 2028, even though structured data
+                                                                                                               grows faster (49 % CAGR vs 21 %).
+
+                                                                                                               So what?
+
+                                                                                                               Relational tools assume a schema. Unstructured data needs
+                                                                                                               distributed file systems, document stores and text-aware
+                                                                                                               processing — HDFS, MongoDB, Spark NLP.
+
+                                                                                                                                                                                                                 7
+INDUSTRY
+
+A market growing as fast as the data
+
+                                      $447.7 bn
+
+                                      big data analytics market in 2026, growing at 12.8 %
+                                      a year to $1.18 trillion by 2034.
+
+                                      9 in 10
+
+                                      organisations now report regular use of AI in at least
+                                      one business function — and every one of them runs
+                                      on data.
+
+                                      44 %
+
+                                      say AI is now scaling across the enterprise, up from
+                                      38 % a year earlier.
+
+US$ billion
+
+Market: Fortune Business Insights, Big Data Analytics Market (Aug 2026) — $394.7 bn 2025, $447.7 bn 2026, $1,176.6 bn 2034, 12.8 % CAGR; intermediate years follow that CAGR. Adoption: McKinsey, The State of AI (survey of 8
+1,719 organisations, 2026).
+WHY IT IS HARD
+
+Three problems that appear at scale
+
+  1                                   2                                    3
+
+Management                          Storage                              Processing
+
+• Massive, diverse, fast-changing   • Exponential growth in volume       • Heavy CPU, memory and GPU demand
+      datasets                      • Infrastructure and cloud cost      • Real-time versus batch latency
+                                    • Distributed storage (HDFS, object  • Specialised engines — Spark, Kafka
+• Security, privacy and compliance                                       • Failure is normal, not exceptional
+• Governance and data quality             stores)
+• Nobody owns the schema            • Replication and durability
+
+Hadoop and object storage answer the second, Spark answers the third, and governance — the least glamorous — decides whether either was worth it.
+
+                                                                                                                                                                                                                                                                         9
+THE TOOLBOX
+
+What we will actually use
+
+STORAGE                                          PROCESSING                                         STREAMING
+
+HDFS · object storage                            Apache Spark                                       Apache Kafka
+
+Split a file across many machines and keep       One engine for batch, SQL, machine learning        A durable log that decouples producers from
+replicas, so a lost disk is not a lost dataset.  and streaming — the spine of this course.          consumers and feeds near-real-time pipelines.
+
+NOSQL                                            QUERY                                              LEARNING
+
+MongoDB                                          Spark SQL                                          Spark ML · NLP
+
+Document storage for data with no fixed          Familiar SQL over DataFrames and columnar          Transformers, estimators and pipelines that
+schema, with fast reads, writes and geospatial   files, planned and optimised for a cluster.        train on data too large for one machine.
+indexes.
+                                                                                                                                                                                 10
+Rule of thumb: storage makes the data reachable, Spark makes it computable, Kafka makes it timely.
+APPLICATIONS · COMMERCE
+
+Where big data already pays for itself
+
+              Fast food                                  Banking                               E-commerce
+
+• Demographic, interest and behaviour     • Predicts how much cash a branch        • Identifies the most viewed and most
+      data shapes the menu                      needs on a given day                     abandoned products
+
+• Forecasts how many customers arrive     • Machine learning flags fraudulent      • Recommends items from behaviour,
+      at each hour                              activity as it happens                   not guesswork
+
+• Picks where to open the next branch     • Credit and risk scoring on far richer  • Triggers an offer automatically when a
+• Image analysis finds the busiest seats        signals                                  cart is abandoned
+
+      — then sells them to marketing
+
+The same pattern each time: collect behaviour, predict demand, act before the customer has to ask.
+
+                                                                                                                                                                                                                                                                       11
+APPLICATIONS · SERVICES
+
+From audiences to airports
+
+    Media & entertainment                              Tourism                                     Healthcare
+
+• Explains why viewers subscribe — and  • Reads public demand from what               • Evaluates symptoms and catches
+      why they leave                          travellers post                               disease earlier
+
+• Tells an artist where their audience  • Combines geolocation, traffic and           • Forecasts where an outbreak is likely to
+      actually is                             weather                                       spread
+
+• Schedules releases and promotion      • Sends offers that fit a specific traveller  • Finds patterns across populations no
+      around demand                           at a specific moment                          clinician could read by hand
+
+In each case the data already existed — the engineering is in joining it fast enough to still be useful.
+
+                                                                                                                                                                                                                                                                       12
+APPLICATIONS · PUBLIC GOOD
+
+Where the stakes are highest
+
+     Disaster management                            Agriculture                              Education
+
+• Watches temperature, water level and  • Automates irrigation from soil and    • Protects exam material from leaking
+      wind pressure together                  weather data                            ahead of the paper
+
+• Flags a likely flood or earthquake    • Recommends treatments from years of   • Tracks engagement from video and
+      before it arrives                       past seasons                            attendance data
+
+• Buys the hours that evacuation and    • Yield forecasting per field, not per  • Flags students who are drifting early
+      excavation need                         region                                  enough to help
+
+Here the return is not revenue: it is warning time, crop yield, and a student who does not quietly fall behind.
+
+                                                                                                                                                                                                                                                                       13
+YOUR TURN
+
+Can you give more applications?
+
+Pick a field you know. What data does it already produce, who would pay to understand it, and what
+decision would change if someone did?
+
+Next: Hadoop, and where Spark fits in its ecosystem.
+
+                                                                                                                                                                                                                                                        14
+REFERENCES
+
+Where these numbers come from
+
+Global data volume, structured vs  IDC, Worldwide Global DataSphere Structured and Unstructured Data Forecast, 2024–2028 (doc US52554824e, September
+unstructured                       2024). 132 ZB in 2023 rising to 394 ZB in 2028, a 24.4 % CAGR; unstructured data 92.9 % of the total in 2023 and 82.3 % in
+                                   2028.
+Connected devices
+                                   IoT Analytics, State of IoT — number of connected IoT devices (October 2025). 21.1 billion at the end of 2025, up 14 % year
+                                   on year, forecast 39 billion by 2030.
+
+Market size                        Fortune Business Insights, Big Data Analytics Market (August 2026). US$394.7 bn in 2025, US$447.7 bn in 2026 and
+                                   US$1,176.6 bn by 2034, a 12.8 % CAGR.
+
+AI adoption                        McKinsey & Company, The State of AI (2026), survey of 1,719 organisations across 97 countries. Nearly nine in ten report
+                                   regular AI use in at least one business function; 44 % report AI scaling across the enterprise, up from 38 %.
+
+Where a chart shows years between two published figures, those years follow the compound growth rate stated in the same source.                                 15
+

@@ -1,0 +1,31 @@
+﻿EN OCR
+@ Kafka
+O Spark MLIib
+O spark NLP
+Clear my choice
+Time left 0:44:
+To split text into words using Spark NLP, one of the
+following classes can be used:
+Select one:
+O PerceptronModel
+O NerCrfModel
+@ Tokenizer
+O SentenceDetector
+Clear my choice
+Next page
+
+AR OCR
+Kafka
+Spark MLlib
+Spark NLP
+Clear my choice
+Time left :0:44
+To split text into words using Spark ,NLP one of the
+following classes can be :used
+Select .•one
+O PerceptronModel
+O NerCrfModel
+(@)) Tokenizer
+) SentenceDetector
+Clear my choice
+Next page

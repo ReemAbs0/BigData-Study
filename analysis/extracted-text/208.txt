@@ -1,0 +1,96 @@
+﻿EN OCR
+3. filter out the dfSamples and print the information of employees who have a salary
+between 50,000 and 60,000. The output should display the employee's name and
+their department.
+dfS mples
+val highSa1aryEmpIoyees =
+. filter
+e cf
+"department")
+name" ,
+Q3) [7 points) Choose the most correct answer from each of the following:
+1.
+$2.
+3.
+4.
+5.
+Calling the "cache()" function on an RDD will only materialize (save) this RDD in the
+memory of a cluster node, only after calling an action operation.
+@ True
+b.
+ary abstraction used for distributed data processing?
+In Spark, what is the
+@ RDD (Re • ent Distributed Dataset)
+b. Map educe Job
+mc. HDFS Block
+d. DataFrame
+What is the best Spark component that can be used to implement the logistic regression
+classification Algorithm
+a. Spark GraphX
+c. Spark SQL
+ark MLIib
+d. None of the above
+What is the primary role of partitioning in RDDs (Resilient Distributed Datasets) in
+Apache Spark?
+crease the speed of computations by storing data in multiple nodes for
+parallel processing
+@ To ensure data availability and fault tolerance in case of node failures
+c. To optimize memory usage by storing only distinct data partitions across nodes
+d. To enhance the accuracy of results by duplicating computations on different
+nodes
+W ich oft ollowing statements about RDDs in Apache Spark is correct?
+DDs are immutable distributed collections of objects.
+b. RDD transformations are executed immediately, while actions are lazily
+evaluated.
+Nc. An RDD cannot be created by parallelizing an existing collection.
+d. Transformations on RDDs modify the original RDD and create a new one in place.
+4
+
+AR OCR
+3. filter out the dfSamples and print the information of employees who have a salary
+between 50,000 and .0,000. The output should display the employee's name and
+their .epartment.
+dfS mples
+رمب
+vaI highSa1aryEmp1oyees
+/ تحم «اد .
+")filter.
+("department"
+,"name
+(Q3 ]7 pointsl Choose the most correct answer from each of the :following
+1.
+.2$
+.3
+.4
+.5
+Calling the "()cache" function on an RDD will only materialize (save) this RDD in the
+memory of a cluster ,node only after calling an action .peration.
+(م True
+b.
+ary abstraction used for distributed data processing?
+ln ,Spark what is the
+a) RDD Re) ent• Distributed (Dataset
+b. Map educe Job
+.C. HDFS Block
+d. DataFrame
+What is the best Spark component that can be used tO implement the logistic regression
+classification Algorithm
+a. Spark GraphX
+c. Spark SQL
+ark MLlib
+d. None of the above
+What is the primary role of partitioning in RDDs Resilient) Distributed (Datasets in
+Apache Spark?
+crease the speed of computations by storing data in multiple nodes for
+parallel processing
+(f)) To ensure data availability and fault tolerance in case of node failures
+c. Tooptimize memory usage by storing only distinct data partitions across nodes
+d. Toenhance the accuracy of results by duplicating computations on different
+nodes
+W ichoft ollowing statements about RDDs in Apache Spark is correct?
+DDs are immutable distributed collections of .bjects.
+b. RDD transformations are executed ,immediately while actions are lazily
+.valuated.
+c. An RDD cannot be created by parallelizing an existing .ollection.
+d. Transformations on RDDs modify the original RDD and create a new one in .lace.
+4

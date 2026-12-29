@@ -1,0 +1,32 @@
+﻿EN OCR
+Q5) (3 points) find the output of the following:
+sc . parallelize ( List I 3 ) . t liter t x' ) . zeduce( • )
+sc.parailelize(l to 1000) . reduce (
+— \ OOO
+Q6) [2 points) Transformation operations in Spark can be split in two categories: Narrow and Wide
+transformation. Give one example of wide transformations functions and another one on Narrow
+transformation.
+Q7) [I point) why do not we have false negatives in bloom filters?
+Q-2DJ
+6
+
+AR OCR
+(Q5 3) (points find the output ot the :following
+sc.para1ie1ize)LIst l (ق، 3 ٤auc.((If0إ0»١3«»١.٤11t٣
+sc.parailelize)l to (IOOO 0'reduce)!._"f.
+- الرزاو ي
+سارت الر
+د
+.eoDJ
+6) ]2 pointsJ Transformation operations in Spark Can be split in two :categories Narrow and Wide
+.transformation Give one example of wide transformations functions and another one on Narrow
+.ransformation.
+اراالاوليدييل
+٨٥ واح/٢
+٥٥أاع- ر مثا من
+rvtccC امه.
+ادا ع
+7) ]I (point why do not We have false negatives in bloom fiiters?
+هطن رسس ديرهه اه عي (لنيامه النتجه مي اجهلا صمدسبة "يمق
+نزاو! ظطة دسر هناى اهتجون مرة ددع
+6

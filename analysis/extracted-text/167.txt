@@ -1,0 +1,15 @@
+﻿EN OCR
+A key advantage of using a columnar data format, such as Apache Parquet compared to row-based
+formats like CSV or JSON is having a faster query performance for analytical workloads and improving the
+utilization of data compression algorithms
+Select one:
+@ True
+C) False
+
+AR OCR
+A key advantage of using a columnar data ,format such aS Apache Parquet compared tO row-based
+formats like CSV or JSON is having a faster query performance for analytical workloads and improving the
+utilization of data compression algorithms
+Select :one
+@True
+OFalse

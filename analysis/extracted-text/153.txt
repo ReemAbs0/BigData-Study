@@ -1,0 +1,24 @@
+﻿EN OCR
+Adding new commodity nodes to a computing cluster to cope with the constant increase in the needed amount of data and computation
+is called:
+Select one:
+O
+O
+o
+Horizontal scaling
+Vertical scaling
+cluster partitioning
+parallelization
+Clear my choice
+Next page
+
+AR OCR
+Adding neW commodity nodes tO a computing cluster tO COpe with the constant increase in the needed amount of data and computation
+is :called
+Select :one
+Horizontal scaling
+Vertical scaling
+cluster partitioning
+parallelization
+Clear my choice
+Next €pag

@@ -1,0 +1,64 @@
+﻿EN OCR
+Question I
+Not yet
+a nsværed
+Marked out of
+1.50
+e nag
+Question 2
+Not yet
+answered
+Marked out Ot
+Flag
+Question 3
+Not yot
+answered
+Marked out ot
+1.00
+V nag
+Time left 0:48:05
+The "DStream" data structure in Spark streaming consists of a number of:
+Select one:
+O Data Frames
+@ RDDs
+O Files
+O Datasets
+Clear my choice
+A large number of tweets are stored in your system and you need to process them reliably and efficiently to extract useful
+insights, which of the following frameworks/components are you going to use?
+Select one:
+O MongoDB
+@ Spark SOL
+O DStream
+O Kafka
+Clear my choice
+To extract named entities from text using Spark NLP, one of the following classes can be used:
+Select one:
+o
+NerCrfModel
+SentenceDetector
+Tokenizer
+PerceptronModel
+Clear my choice
+
+AR OCR
+Question1
+Quostion2
+4B:O5:TimeleftO
+"The"DStream data structure in Spark streaming consists of a number :of
+:Selectone
+ODataFrames
+@RDDs
+ODatasets
+Clear my choice
+A large number of tweets are stored in yOur System and YOu need tO prOCeSS them reliably and efficiently tO extractuseful
+,insights which of the following frameworks/components are YOU going tO
+:Selectone
+MongoDB
+Clear my choice
+To extract named entities from text using Spark ,NLP one of the foliowing classes Can be :used
+:Selectone
+NerCrfModel
+SentenceDetector
+PerceptronModel
+Clear my choice

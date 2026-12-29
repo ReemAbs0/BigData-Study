@@ -1,0 +1,88 @@
+﻿EN OCR
+6.
+7.
+Which of the I owing best describes the role of YARN in the Hadoop ecosystem?
+a. YA manages distributed storage and ensures data redundancy using HDFS.
+ARN provides a framework for job scheduling and cluster resource
+management.
+c. YARN is responsible for handling SQL-like queries on large datasets using Hive.
+d. YARN optimizes and compiles MapReduce jobs to improve performance.
+Which of the following Spark RDD operations create a new RDD ?
+@ map()
+c. count()
+b. filter()
+4) (3 points) Given a sample set of documents to be inserted into a MongoDB collection
+"orders", build a mongoDB query for each of the following:
+orders . insertMany ( C {
+"order ld": 1,
+"order date":
+"product" : "Laptop" ,
+"quantity" : I,
+"price": 1200,
+"status " : "Delivered"
+"order ld": 2
+"2024-10-26T09 : 00 : OOZ" ,
+"order date" :
+"product" : "Keyboard" ,
+"quantity": I,
+"price": 50
+" Shipped" }
+"status " :
+"order ld": 3
+"2024-10-27T16: 45 : ooz"
+"order date" :
+"product": "Desk Chair" ,
+"quantity": I,
+"price": 150 ,
+"status n: "Delivere
+1) [2 points] comp te th following o retrieve all orders that have the" rice" equals 150
+and sort the in as nding ord by order_date.
+find(
+n;
+({ order_date:
+5
+
+AR OCR
+6.
+7.
+Which of the lowing best describes the role of YARN in the Hadoop ecosystem?
+a. YA manages distributed storage and ensures data redundancy using .HDFS
+ARN provides a framework for job scheduling and cluster resource
+.anagement.
+c. YARN is responsible for handling SQL-like queries on large datasets using .ive.
+d. YARN optimizes and compiles MapReduce jobs tO improve .erformance.
+Which of the following Spark RDD operations create a new RDD
+a) ()map
+.b ()filter
+4) 3) pointsl Given a sample set of documents tO be inserted into a MongoDB collection
+,"orders" build a mongoDB query for each of the :following
+db.orders.insertMany)C
+:"order_id" ,1
+:"order_date" "25T14:3O:OOZ-2O24-1O"
+:"product" ,"Laptop"
+:"quantity" ,I
+:"price" 1200
+:"status" }"De1ivered"
+:"order_id"• 2
+oo:2024-10-26T09" "OOZ:
+:"order_date"
+:"product" ,"Keyboard"
+:"quantity" ,I
+:"price" 50
+}"Shipped"
+:"status"
+order" "id: 3
+"27T16:45:00Z-2024-1o"
+order" :"date
+:"product" Desk" "Chair
+:"quantity" ,I
+:"price" ,150
+(1
+:statusn" De1ivere"
+(1 ]2 points[ comp te th following O retrieve all orders that have the "rice equals 150
+and sort the inas nding ord by .order_date
+/ امماء
+fl<
+١S
+) :order_date
+5

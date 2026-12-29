@@ -1,0 +1,25 @@
+﻿EN OCR
+Which of the following statements regarding the Spark Catalyst optimizer is correct?
+A) Catalyst is a resource manager at Apache Spark, which is used to split tasks among executors.
+B) Catalyst is responsible for caching data frames in Apache Spark SQL.
+C) Catalyst is a module in Spark SQL used enhance the performance of query processing.
+D) Catalyst is primarily focused on managing data storage in Apache Spark.
+Select one:
+O option D + C
+C) Option B
+O Option A + D
+@ Option C
+Clear my choice
+
+AR OCR
+Which Of the following statementS regarding the Spark Catalyst optimizer is correct?
+(A Catalyst is a resource manager at Apache ,Spark which is used tO split tasks among .ecutors.
+(8 Catalyst is responsible for caching data frames in Apache Spark .SQL
+(C Catalyst is a module in Spark SQL used enhance the performance of query .rocessing.
+(D Catalyst is primarily focused on managing data storage in Apache .park.
+Select :one
+O Option D C+
+) Option B
+O Option A D+
+ى Option C
+Clear my choice

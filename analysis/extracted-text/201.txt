@@ -1,0 +1,79 @@
+﻿EN OCR
+04) (8 points) Choose t most correct answer from each of the following:
+modity nodes to a computing cluster to cope with the constant increase
+in en ded amount of data and computation is called:
+1. Adding new
+Horizontal scaling
+b. cluster partitioning
+c. Vertical scaling
+2. Calling the "ca e()" function on an RDD will immediately materialize (save) this RDD in
+f a cluster node, even before calling an action operation.
+the memo
+3. on: aspectc sidered as a big advantage of using hadoop is that it supports batch
+processin ut Spark does not.
+a.
+4. What is the best ark component that can be used to implement the logistic regression
+False
+classification gorithm
+a. Spa GraphX
+rk MLIib
+c. Spark SQL
+d. None of th above
+5. What is the prim ry role of replication in RDDs (Resilient Distributed Datasets) in
+Apac e Spark?
+To in rease the speed of computations by storing data in multiple nodes for
+pa Ilel processing
+ensure data availability and fault tolerance in case of node failures
+b
+c. To optimize mem ry usage by storing only distinct data partitions across nodes
+d. To enhance th accuracy of results by duplicating computations on different
+nodes
+6. Which of the foll
+ing statements about RDDs in Apache Spark is correct?
+a. RDDs ar immutable distributed collections of objects that allow data
+transf rmations but not actions.m
+RD transformations are executed immediately, while actions are lazily
+aluatedJk
+c. An RDD can be created by parallelizing an existing collectiony
+d. Transformations on RDDs modify the original RDD and create a new one in placek
+
+AR OCR
+-h
+(Q4 8) (points Choose t most correct answer from each of the :following
+modity nodes to a computing cluster tO cope with the constant increase
+in e n ded amount of data and computation is :called
+.1 Adding neW
+Horizontal scaling
+.b cluster partitioning
+.C vertical scaling
+.2 Calling the ca" ((e) function on an RDD will immediately materialize (save) this RDD
+f a cluster ,node even before calling an action .peration.
+the memo
+.a
+.3 One aspectc sidered as a big advantage of using hadoop is that it supports batch
+processin ut spark does .Ot.
+.a
+Whatis.4 the best ark component that can be used tO implement the logistic regression
+False
+classification gorithm
+.a Spa GraphX
+(b) MLlib
+c. SparkSQL
+d. None of th above
+5. What is the prim ry role of replication in RDDs Resilient) Distributed (Datasets in
+Apac e Spark?
+To in rease the speed of computations by storing data in multiple nodes for
+pa llel processing
+ensure data availability and fault tolerance in case of node failures
+b
+c. Tooptimize mem ry usage by storing only distinct data partitions across nodes
+d. To enhance th accuracy of results by duplicating computations on different
+nodes
+6. Which of the foll
+ing statements about RDDs in Apache Spark is correct?
+a. RDDs ar immutable distributed collections of objects that allow data
+transf rmations but not ctions.m.
+RD transformations are executed ,immediately while actions are lazily
+luatedJk.
+c. An RDD can be created by parallelizing an existing ollectiony.
+d. Transformations on RDDs modify the original RDD and create a new one in {placeo

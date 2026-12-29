@@ -1,0 +1,127 @@
+--- ppt/notesSlides/notesSlide1.xml ---
+Week 5 of the syllabus: intro to Spark SQL; RDDs, DataFrames, Datasets. Content follows Learning Spark 2nd ed., chapter 3.
+1
+
+--- ppt/notesSlides/notesSlide2.xml ---
+
+2
+
+--- ppt/notesSlides/notesSlide3.xml ---
+Resilient Distributed Dataset. The compute function is the key limitation: Spark just calls it.
+3
+
+--- ppt/notesSlides/notesSlide4.xml ---
+collect() order is not guaranteed. Integer division: (20+25)/2 = 22.
+4
+
+--- ppt/notesSlides/notesSlide5.xml ---
+
+5
+
+--- ppt/notesSlides/notesSlide6.xml ---
+
+6
+
+--- ppt/notesSlides/notesSlide7.xml ---
+
+7
+
+--- ppt/notesSlides/notesSlide8.xml ---
+
+8
+
+--- ppt/notesSlides/notesSlide9.xml ---
+
+9
+
+--- ppt/notesSlides/notesSlide10.xml ---
+
+10
+
+--- ppt/notesSlides/notesSlide11.xml ---
+
+11
+
+--- ppt/notesSlides/notesSlide12.xml ---
+
+12
+
+--- ppt/notesSlides/notesSlide13.xml ---
+Default JSON reader = JSON Lines. A pretty-printed array needs multiLine=true.
+13
+
+--- ppt/notesSlides/notesSlide14.xml ---
+
+14
+
+--- ppt/notesSlides/notesSlide15.xml ---
+
+15
+
+--- ppt/notesSlides/notesSlide16.xml ---
+
+16
+
+--- ppt/notesSlides/notesSlide17.xml ---
+
+17
+
+--- ppt/notesSlides/notesSlide18.xml ---
+
+18
+
+--- ppt/notesSlides/notesSlide19.xml ---
+
+19
+
+--- ppt/notesSlides/notesSlide20.xml ---
+
+20
+
+--- ppt/notesSlides/notesSlide21.xml ---
+
+21
+
+--- ppt/notesSlides/notesSlide22.xml ---
+
+22
+
+--- ppt/notesSlides/notesSlide23.xml ---
+
+23
+
+--- ppt/notesSlides/notesSlide24.xml ---
+
+24
+
+--- ppt/notesSlides/notesSlide25.xml ---
+
+25
+
+--- ppt/notesSlides/notesSlide26.xml ---
+
+26
+
+--- ppt/notesSlides/notesSlide27.xml ---
+
+27
+
+--- ppt/notesSlides/notesSlide28.xml ---
+
+28
+
+--- ppt/notesSlides/notesSlide29.xml ---
+The plan shown is simplified; real output includes attribute ids (title#12) and scan metadata.
+29
+
+--- ppt/notesSlides/notesSlide30.xml ---
+
+30
+
+--- ppt/notesSlides/notesSlide31.xml ---
+
+31
+
+--- ppt/notesSlides/notesSlide32.xml ---
+
+32

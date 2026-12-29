@@ -1,0 +1,117 @@
+Document Similarity with Spark RDDs
+
+Assignment 1 | Student ID 12323203
+
+This application finds the 20 document pairs with the highest Jaccard similarity using Scala and Spark RDDs.
+The sample run processes 30 documents and matches all 20 lines of the supplied expected output.
+
+Preprocessing and similarity
+
+Each file is read with wholeTextFiles and keyed by its file name. Tokens are split on whitespace, empty
+tokens are removed, letters are lowercased, broadcast stop words are removed, and one-character tokens are
+removed, in that order. Punctuation stays attached. Token lists become sets only for comparison.
+
+J(A, B) = |A intersection B| / |A union B|. Repeated tokens count once. If both sets are empty, the score is 0.
+The cached sets are paired with cartesian; the condition d1 < d2 removes self-pairs and reversed
+duplicates.
+
+Token lists from the sample run
+
+doc01.txt
+
+List(action, cache, yarn, catalyst, cluster, driver, key, tungsten, hadoop, schema, vector,
+map, task, scala, executor, spark, kafka, feature, vector, parquet, value, tungsten, dataframe,
+shuffle, stage)
+
+doc02.txt
+
+List(vector, test, hadoop, stage, pair, label, yarn, cluster, stage, scala, node, lineage,
+accumulator, kafka, cache, task, shuffle, vector, transformation, query, disk, partition, node,
+hadoop, train)
+
+Top 20 pairs
+
+Order: score descending, then d1 and d2 ascending. Scores use four decimal places.
+
+doc10.txt,doc22.txt,0.7500
+doc01.txt,doc25.txt,0.7407
+doc19.txt,doc25.txt,0.7143
+doc01.txt,doc19.txt,0.6786
+doc07.txt,doc25.txt,0.6786
+doc04.txt,doc10.txt,0.6429
+doc24.txt,doc30.txt,0.6333
+doc04.txt,doc22.txt,0.6207
+doc13.txt,doc25.txt,0.6207
+doc03.txt,doc15.txt,0.6071
+doc01.txt,doc13.txt,0.5862
+doc18.txt,doc30.txt,0.5862
+doc02.txt,doc20.txt,0.5769
+doc06.txt,doc30.txt,0.5667
+doc17.txt,doc23.txt,0.5667
+doc18.txt,doc24.txt,0.5667
+doc14.txt,doc20.txt,0.5556
+doc20.txt,doc26.txt,0.5556
+doc06.txt,doc18.txt,0.5517
+doc10.txt,doc28.txt,0.5517
+
+12323203 | Document Similarity  1 / 2
+Report Questions and Validation
+
+1 Cartesian size and scalability
+
+For n documents, cartesian produces n squared records, including self-pairs and both directions. Filtering on
+d1 < d2 leaves n(n - 1)/2 pairs: 900 becomes 435 for the 30-file sample; 40,000 becomes 19,900 for 200 files.
+One million files would generate 1,000,000,000,000 records before filtering and leave 499,999,500,000 pairs.
+Comparing token sets for so many pairs is prohibitively expensive. With P input partitions, the self-product also
+has P squared output partitions. Caching avoids repeated tokenization, but cannot remove the quadratic pair
+count.
+
+2 Why broadcast the stop words
+
+The stop-word set is small, read-only, and reused by every document-processing task. A broadcast variable
+distributes it efficiently and lets tasks reuse the executor-local value. Capturing an ordinary driver-side set in
+the closure can serialize and send redundant copies with tasks. Only the stop-word RDD is collected;
+document and pair RDDs are never collected in full.
+
+3 Narrow transformations and shuffles
+
+The RDD map, mapValues, and filter operations are narrow: an output partition can be computed from its
+corresponding parent partition. The List map/filter operations inside mapValues are local Scala operations, not
+extra RDD stages. Spark 3.5.3 CartesianRDD also uses NarrowDependency: each output partition reads one
+partition from each parent. It can read cached blocks remotely, but does not repartition records through a
+shuffle. Thus this implementation has no wide transformation and no shuffle dependency. cache only marks
+data for reuse; it is not a shuffle.
+
+takeOrdered is an action that selects bounded candidates per partition and merges them at the driver.
+parallelize creates one output partition; formatting it with map and saving it does not introduce a shuffle. A
+distributed sortBy, or a typical reduceByKey as shown in the course walkthrough, would introduce a shuffle.
+The Spark event logs for the sample and test runs record zero shuffle bytes read and written.
+
+4 Why takeOrdered instead of sorting and collecting
+
+takeOrdered(20) scans the scores while keeping at most 20 candidates per partition, then merges these
+candidates to return only 20 pairs. For P pair partitions, at most 20P candidates are returned across tasks. By
+contrast, sortBy(...).collect().take(20) globally sorts and shuffles the pair RDD, then transfers every pair to the
+driver before discarding all but 20. The chosen ordering is (-score, d1, d2), applied before rounding the scores.
+
+Build and verification
+
+Built with Scala 2.12.18 and Spark Core 3.5.3, using JDK 17 and sbt. Executed locally through SparkSubmit with local[2]. The
+sample produced one part-00000 containing exactly 20 lines plus a _SUCCESS marker. All lines match expected_top20.txt.
+Additional runs passed an independent reference check for six edge-case documents and 200 generated documents. Edge cases
+cover empty sets, repeated tokens, mixed case, punctuation, whitespace, ties, and fewer than 20 available pairs. These generated
+files are separate from the instructor's hidden corpus.
+
+sbt package
+spark-submit --class DocSimilarity --master "local[2]" \
+
+   target/scala-2.12/docsim_2.12-1.0.jar \
+   data/corpus data/stopwords.txt out
+
+Use Spark 3.5.3 with Scala 2.12. The output directory must not already exist.
+
+References: course rdd_walkthrough.scala (Parts 2-5); Topic 1 Introduction to Big Data and Apache Spark (RDD workflow and
+actions); Apache Spark 3.5.3 sources, CartesianRDD.getDependencies and RDD.takeOrdered.
+
+12323203 | Document Similarity  2 / 2
+

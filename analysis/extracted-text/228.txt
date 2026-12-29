@@ -1,0 +1,594 @@
+--- ppt/slides/slide1.xml ---
+Introduction to Structured Spark APIs
+RDDs, DataFrames, Datasets and the Spark SQL engine
+Big Data Engineering (10672333) · Fall 2026 · Week 5
+Dr. Hamed Abdelhaq · An-Najah National University
+
+--- ppt/slides/slide2.xml ---
+Roadmap
+Why structure? RDDs and their limits
+DataFrames: schemas, types, columns, rows
+Operations: transformations, actions, aggregation
+Datasets: typed objects and compile-time safety
+Under the hood: Spark SQL, Catalyst, Tungsten
+By the end you can
+Explain why structured APIs beat raw RDDs
+Declare a schema and read a file with it
+Write DataFrame queries and tell when they run
+Read a query plan produced by explain()
+All examples run in spark-shell (Scala). Python equivalents are shown where they differ.
+2
+
+--- ppt/slides/slide3.xml ---
+RDDs: the foundational abstraction
+The Resilient Distributed Dataset is the most basic abstraction in Spark. It is characterized by three elements:
+Element
+What it holds
+Example
+Dependencies
+The parent RDDs it was derived from (the lineage)
+rdd2 = rdd1.map(f)
+Partitions
+Chunks of data, with locality information (preferred hosts)
+4 partitions on 4 executors
+Compute function
+Partition => Iterator[T]
+x => x * 2
+Resiliency: the lineage lets Spark recreate a lost partition. Limitation: the compute function is opaque. Spark cannot tell whether it is a filter, a join, or an aggregation.
+3
+
+--- ppt/slides/slide4.xml ---
+Opaque computation: an RDD example
+val dataRDD = sc.parallelize(Seq(
+  ("Brooke", 20), ("Denny", 31), ("Jules", 30),
+  ("TD", 35), ("Brooke", 25)))
+val agesRDD = dataRDD
+  .map(x => (x._1, (x._2, 1)))
+  .reduceByKey((x, y) => (x._1 + y._1, x._2 + y._2))
+  .map(x => (x._1, x._2._1 / x._2._2))
+agesRDD.collect().foreach(println)
+(Brooke,22)
+(Denny,31)
+(Jules,30)
+(TD,35)
+Task: the average age for each name
+Spark sees only lambdas. It cannot tell this is an average
+So it cannot reorder, merge or optimize the steps
+Integer division: Brooke is 22, not 22.5
+4
+
+--- ppt/slides/slide5.xml ---
+The same query with DataFrames
+val dataDF = spark.createDataFrame(Seq(
+  ("Brooke", 20), ("Denny", 31), ("Jules", 30),
+  ("TD", 35), ("Brooke", 25))).toDF("name", "age")
+dataDF.groupBy("name")
+  .agg(avg("age"))
+  .orderBy("name")
+  .show()
++------+--------+
+|  name|avg(age)|
++------+--------+
+|Brooke|    22.5|
+| Denny|    31.0|
+| Jules|    30.0|
+|    TD|    35.0|
++------+--------+
+The intent is explicit: group by name, then average
+Spark can build and optimize a plan, and the code is shorter
+avg returns a double, so Brooke is 22.5 here
+5
+
+--- ppt/slides/slide6.xml ---
+Key merits of structure
+Spark 2.x expresses common patterns (filtering, selecting, aggregating, grouping) as a DSL of operators available in Java, Python, Scala, R and SQL.
+Merit
+What it gives you
+Expressivity
+Say what to compute, not how; queries stay concise
+Composability
+Chain select, filter and groupBy into one query
+Performance
+Spark sees the intent, so Catalyst can optimize the plan
+Uniformity
+One engine for SQL, Streaming, MLlib and every language
+6
+
+--- ppt/slides/slide7.xml ---
+Same query, any language
+Python
+from pyspark.sql.functions import avg
+data_df = spark.createDataFrame(
+    [("Brooke", 20), ("Denny", 31),
+     ("Jules", 30), ("TD", 35)],
+    ["name", "age"])
+(data_df.groupBy("name")
+        .agg(avg("age")).show())
+SQL
+data_df.createOrReplaceTempView(
+    "people")
+spark.sql(
+  "SELECT name, AVG(age) "
+  "FROM people GROUP BY name"
+).show()
+Scala
+dataDF.groupBy("name")
+  .agg(avg("age")).show()
+All three are translated into the same logical plan. The language you choose does not change the speed.
+7
+
+--- ppt/slides/slide8.xml ---
+The DataFrame API
+Inspired by pandas DataFrames in structure and format
+Conceptually a distributed in-memory table with named columns and a schema
+Immutable: select() or filter() returns a new DataFrame and keeps the original
+The lineage of transformations provides fault tolerance
+author
+title
+pages
+Alice
+Introduction to Spark
+120
+Bob
+Deep Dive into DataFrames
+250
+Charlie
+Optimizing Spark Jobs
+180
+Logical view: one table with the schema author STRING, title STRING, pages INT. Physical view: its rows are split into partitions on many executors.
+8
+
+--- ppt/slides/slide9.xml ---
+Spark's basic data types
+Spark type
+Scala type
+Python type
+ByteType
+Byte
+int
+ShortType
+Short
+int
+IntegerType
+Int
+int
+LongType
+Long
+int
+FloatType
+Float
+float
+DoubleType
+Double
+float
+StringType
+String
+str
+BooleanType
+Boolean
+bool
+DecimalType
+java.math.BigDecimal
+decimal.Decimal
+Each Spark type maps to a native type of the host language
+You use them when you declare a schema
+9
+
+--- ppt/slides/slide10.xml ---
+Structured and complex data types
+Spark type
+Meaning
+DDL form
+ArrayType
+Ordered list, one element type
+ARRAY<INT>
+MapType
+Key-value pairs
+MAP<STRING, INT>
+StructType
+Record of named fields
+STRUCT<city: STRING, zip: INT>
+DateType
+Calendar date
+DATE
+TimestampType
+Instant in time
+TIMESTAMP
+A schema that mixes simple and complex types
+"id INT, tags ARRAY<STRING>, address STRUCT<city: STRING, zip: INT>"
+10
+
+--- ppt/slides/slide11.xml ---
+Schemas: define them up front
+A schema gives each column a name and a data type. Spark can infer one, but for large files you should declare it.
+Schema inferred
+Schema declared up front
+Extra work
+A job reads the data just to infer types
+None: Spark starts the real query
+Column types
+Guessed by Spark
+Exactly what you declared
+Bad input
+Found late, or silently mis-typed
+Detected at read time
+A DataFrame is created either by reading files or from local data with createDataFrame and a schema.
+11
+
+--- ppt/slides/slide12.xml ---
+Two ways to define a schema
+Programmatic API (StructType)
+import org.apache.spark.sql.types._
+val schema = StructType(Array(
+  StructField("author", StringType, false),
+  StructField("title",  StringType, false),
+  StructField("pages",  IntegerType, false)))
+Verbose but explicit: name, type and nullability
+Types come from the sql.types package
+DDL string (same schema, one line)
+val schema = "author STRING, title STRING, pages INT"
+The DDL string works the same way in Scala, Python and Java. Pass it to spark.read.schema(...).
+12
+
+--- ppt/slides/slide13.xml ---
+Creating a DataFrame from a file
+books.json (one JSON object per line)
+{"author":"Alice","title":"Introduction to Spark","pages":120}
+{"author":"Bob","title":"Deep Dive into DataFrames","pages":250}
+{"author":"Charlie","title":"Optimizing Spark Jobs","pages":180}
+Read it with the schema
+val booksDF = spark.read
+  .schema(schema)
+  .json("books.json")
+booksDF.show()
+Result
++-------+-------------------------+-----+
+| author|                    title|pages|
++-------+-------------------------+-----+
+|  Alice|    Introduction to Spark|  120|
+|    Bob|Deep Dive into DataFrames|  250|
+|Charlie|    Optimizing Spark Jobs|  180|
++-------+-------------------------+-----+
+A pretty-printed JSON array needs .option("multiLine", "true").
+13
+
+--- ppt/slides/slide14.xml ---
+Columns and expressions
+Column objects represent fields and carry methods for operations on them
+Build them with col("pages") or expr("pages * 5")
+In Scala, $"pages" is shorthand for col("pages")
+import org.apache.spark.sql.functions._
+booksDF.columns  // Array(author, title, pages)
+booksDF.select(expr("pages * 2")).show()
+booksDF.select(col("pages") + 10).show()
+booksDF.sort($"pages".desc).show()
++-----------+
+|(pages * 2)|
++-----------+
+|        240|
+|        500|
+|        360|
++-----------+
+Output of the first select
+14
+
+--- ppt/slides/slide15.xml ---
+Rows in Spark
+A Row is a generic object for one record, holding one or more columns
+A Row is an ordered collection of fields, so you access elements by index, from 0
+Rows are handy for quick exploration: df.show() below prints Alice 120 and Bob 250
+Scala
+import org.apache.spark.sql.Row
+val row = Row("Alice", "Spark 101", 120)
+row(0)   // Alice
+row(2)   // 120
+Python
+from pyspark.sql import Row
+rows = [Row("Alice", 120),
+        Row("Bob", 250)]
+df = spark.createDataFrame(
+    rows, ["author", "pages"])
+df.show()
+15
+
+--- ppt/slides/slide16.xml ---
+Transformations and actions
+Transformations (select, filter, orderBy) define the logic
+Lazy evaluation: Spark records them as a lineage and runs nothing yet
+The lineage lets Spark optimize or reorder steps first
+An action (count, show, save) triggers the whole computation
+Transformations
+Actions
+select
+show
+filter / where
+count
+groupBy
+collect
+orderBy
+take
+withColumn
+first
+drop
+write
+Transformations are immutable: each one returns a new DataFrame and leaves the original unchanged.
+16
+
+--- ppt/slides/slide17.xml ---
+Lazy evaluation in action
+val big    = booksDF.filter($"pages" > 150)   // no job runs
+val sorted = big.orderBy($"pages".desc)       // no job runs
+sorted.show()                                 // action: job runs
+booksDF
+filter
+orderBy
+show()
+transformations: recorded, not run
+action: runs the job
+Lines 1 and 2 only extend the plan. Nothing is read, filtered or sorted yet
+Line 3 is the action: Spark optimizes the whole plan, then runs one job
+17
+
+--- ppt/slides/slide18.xml ---
+Narrow and wide transformations
+Narrow: filter()
+input
+output
+P1
+P1
+P2
+P2
+P3
+P3
+Each output partition needs one input partition. No data moves, and steps are pipelined in memory.
+Wide: groupBy(), orderBy()
+input
+output
+P1
+P1
+P2
+P2
+P3
+P3
+Each output partition needs data from many input partitions. This shuffle crosses the network and ends a stage.
+18
+
+--- ppt/slides/slide19.xml ---
+Projections and filters
+Projection: select()
+booksDF.select("author", "pages")
++-------+-----+
+| author|pages|
++-------+-----+
+|  Alice|  120|
+|    Bob|  250|
+|Charlie|  180|
++-------+-----+
+Selection: filter() or where()
+booksDF.filter($"pages" > 150)
+       .select("author", "pages")
++-------+-----+
+| author|pages|
++-------+-----+
+|    Bob|  250|
+|Charlie|  180|
++-------+-----+
+Combine conditions with && and ||; where() is a synonym of filter()
+Scala uses === and =!= for column equality (plain == is object equality)
+19
+
+--- ppt/slides/slide20.xml ---
+Changing the structure
+withColumn(name, expr) adds a column, or replaces one with the same name
+withColumnRenamed(old, new) renames a column; drop(col) removes one
+Each call returns a new DataFrame; booksDF itself never changes
+booksDF
+  .withColumn("long_book",
+              expr("pages > 150"))
+  .withColumnRenamed("pages",
+                     "page_count")
+  .drop("title").show()
++-------+----------+---------+
+| author|page_count|long_book|
++-------+----------+---------+
+|  Alice|       120|    false|
+|    Bob|       250|     true|
+|Charlie|       180|     true|
++-------+----------+---------+
+20
+
+--- ppt/slides/slide21.xml ---
+Aggregations
+groupBy() with aggregate functions: count, min, max, sum, avg
+import org.apache.spark.sql.functions._
+dataDF.groupBy("name")
+  .agg(count("age"),
+       avg("age"),
+       max("age"))
+  .orderBy("name").show()
++------+----------+--------+--------+
+|  name|count(age)|avg(age)|max(age)|
++------+----------+--------+--------+
+|Brooke|         2|    22.5|      25|
+| Denny|         1|    31.0|      31|
+| Jules|         1|    30.0|      30|
+|    TD|         1|    35.0|      35|
++------+----------+--------+--------+
+booksDF.agg(min("pages"), max("pages"),
+            sum("pages")).show()
++----------+----------+----------+
+|min(pages)|max(pages)|sum(pages)|
++----------+----------+----------+
+|       120|       250|       550|
++----------+----------+----------+
+21
+
+--- ppt/slides/slide22.xml ---
+The Dataset API
+Spark 2.0 unified the DataFrame and Dataset APIs as the Structured APIs
+A Dataset is a collection of strongly typed JVM objects (a Scala case class, a Java class)
+In Scala, a DataFrame is an alias for Dataset[Row], an untyped collection of generic rows
+Language
+Typed API
+Untyped API
+Scala
+Dataset[T]
+DataFrame
+Java
+Dataset<T>
+none
+Python
+none
+DataFrame
+R
+none
+DataFrame
+22
+
+--- ppt/slides/slide23.xml ---
+Creating and using a Dataset
+case class Reading(device: String, temp: Long)
+val ds = Seq(Reading("a", 25), Reading("b", 35),
+             Reading("c", 31)).toDS()
+ds.filter(d => d.temp > 30).show()
++------+----+
+|device|temp|
++------+----+
+|     b|  35|
+|     c|  31|
++------+----+
+The case class defines the object type. toDS() needs import spark.implicits._ (automatic in spark-shell)
+Operations take lambdas and use dot notation: d.temp > 30
+The compiler checks field names: d.tmep would not compile
+23
+
+--- ppt/slides/slide24.xml ---
+From DataFrame to Dataset
+case class Book(author: String,
+                title: String,
+                pages: Int)
+val booksDS = booksDF.as[Book]
+booksDS.filter(_.pages > 150)
+       .map(_.title)
+       .show(false)
++-------------------------+
+|value                    |
++-------------------------+
+|Deep Dive into DataFrames|
+|Optimizing Spark Jobs    |
++-------------------------+
+map returns a Dataset[String] whose one column is named value.
+as[Book] turns each row into a Book; column names and types must match the case class
+toDF() returns to untyped rows when you need column expressions
+24
+
+--- ppt/slides/slide25.xml ---
+When does Spark report errors?
+Kind of error
+SQL
+DataFrame
+Dataset
+Syntax error (typo in a keyword or method)
+Runtime
+Compile time
+Compile time
+Analysis error (unknown column name)
+Runtime
+Runtime
+Compile time
+df.filter($"tmep" > 30)       // compiles; AnalysisException at runtime
+ds.filter(d => d.tmep > 30)   // compile error: tmep is not a member
+Datasets catch the most mistakes early, at the price of working only in Scala and Java. A runtime error can arrive after a long job has already run.
+25
+
+--- ppt/slides/slide26.xml ---
+Choosing between the APIs
+You need
+Use
+Rich semantics and high-level DSL operators
+DataFrame or Dataset
+Compile-time type safety with typed JVM objects
+Dataset (Scala, Java)
+Catalyst optimization and space efficiency
+DataFrame or Dataset
+To work in Python or R
+DataFrame
+A third-party package written against RDDs
+RDD
+Precise control over how a query runs
+RDD
+Switching is cheap: booksDF.rdd gives an RDD[Row], and booksDS.toDF() goes back to a DataFrame. New development focuses on DataFrames and Datasets.
+26
+
+--- ppt/slides/slide27.xml ---
+Spark SQL: the engine underneath
+Unifies the Spark components and the DataFrame and Dataset abstractions
+Reads and writes JSON, CSV, Parquet, Avro, ORC and Hive tables
+Connects to the Apache Hive metastore and exposes temporary views
+Serves external tools through JDBC/ODBC, and offers an interactive SQL shell
+Generates optimized query plans and compact JVM code: Catalyst and Tungsten
+Python · Scala · Java · R · SQL
+DataFrame · Dataset · SQL query
+Catalyst optimizer + Tungsten
+RDDs executed on the cluster
+27
+
+--- ppt/slides/slide28.xml ---
+Catalyst: four phases
+1. Analysis
+Resolve column and table names against the catalog. The result is a logical plan.
+2. Logical optimization
+Rewrite the plan: push filters down, prune unused columns, fold constants.
+3. Physical planning
+Turn the logical plan into candidate physical plans; a cost model picks one.
+4. Code generation
+Generate compact Java bytecode for a whole stage (Project Tungsten).
+Example: a filter written after a join is pushed below it, so fewer rows are shuffled
+Your query never changes; only the plan does, in SQL, DataFrame and Dataset code alike
+28
+
+--- ppt/slides/slide29.xml ---
+Reading a query plan with explain()
+booksDF
+  .filter($"pages" > 150)
+  .select("title")
+  .explain(true)
+It prints four plans
+== Parsed Logical Plan ==
+== Analyzed Logical Plan ==
+== Optimized Logical Plan ==
+== Physical Plan ==
+Physical plan (simplified), read bottom-up
+Project [title]
++- Filter (pages > 150)
+   +- FileScan json [title, pages]
+The scan reads only title and pages: column pruning
+The filter can move into the scan; with Parquet, whole chunks are skipped
+On a groupBy, look for Exchange: that is the shuffle
+29
+
+--- ppt/slides/slide30.xml ---
+Hands-on exercises
+Declare the schema of books.json as a DDL string with an extra column year INT. Read the file and call printSchema().
+Add a column short (pages < 200) and show only the short books.
+Rewrite the RDD average-age example with DataFrames. Why is Brooke 22 in one and 22.5 in the other?
+Mistype a column name in a DataFrame filter and in a Dataset lambda. Which one fails first?
+Call explain(true) on a groupBy query. Which operator is the shuffle?
+30
+
+--- ppt/slides/slide31.xml ---
+Summary
+RDDs are resilient but opaque: Spark cannot see the intent of a lambda
+DataFrames add named columns and a schema; Datasets add compile-time types
+Transformations are lazy; an action runs the plan; wide ones shuffle
+Declare schemas up front for faster reads and earlier errors
+Catalyst optimizes the plan and Tungsten generates compact code, in every language
+Next: basic Spark SQL operations: groupBy, filtering and sorting (week 6).
+31
+
+--- ppt/slides/slide32.xml ---
+References
+Damji, J. S., Wenig, B., Das, T., Lee, D. (2020). Learning Spark: Lightning-Fast Data Analytics, 2nd ed. O’Reilly Media. Chapter 3: Apache Spark’s Structured APIs.
+Apache Spark documentation: Spark SQL, DataFrames and Datasets Guide. spark.apache.org/docs/latest/sql-programming-guide.html
+Spark Scala API: org.apache.spark.sql.functions for column and aggregate functions.
+32

@@ -1,0 +1,20 @@
+﻿EN OCR
+What is a key characteristic of lazy evaluation in Apache Spark?
+Select one:
+o
+o
+o
+The execution of transformation operations is performed before action operations
+It executes transformations immediately upon their invocation.
+lazy evaluation is applied when using Spark SQL APIs
+It only supports actions and does not involve transformations.
+Clear my choice
+
+AR OCR
+What is a key characteristic of lazy evaluation in Apache Spark?
+Select :one
+The execution of transformation operations is performed before action operations
+lt eXecutes transformations immediately upon their .invocation
+lazy evaluation is applied When using Spark SQL APls
+lt only supports actions and does not involve .transformations
+Clear my choice

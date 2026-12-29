@@ -1,0 +1,55 @@
+﻿EN OCR
+w: the total number Of possible values obtained from these hash functions.
+need more reserved space (higher values Of both d and if we aim for a system With
+Vue
+scyo
+Xa-9s . e
+Q6) [3 points] True/False:
+Ce-g
+I. Higher order functions are those functions that deive array of functions and only
+return a single value.
+2. When runnin spark on a single machine, we can only use one of its cores for each spark
+job.
+not with structured
+3. Lazy evaluation in Spark is only plied when RDD APIs are used,
+Spark APIs, i.e., cannot be used with Spark SQL. case
+5
+
+AR OCR
+/١1 ١د٠ ;.e tOIail1 lumber iOfh allr p:ssiabbleil iValtues :obutainerdr OfrrOmi ltlheset hash .functiOns سhn؟
+.
+Å+QCOA د ا
+، ه
+5" ٥ ١
+١-
+4؟،ا
+e٢٢٠
+إهمم
+ه
+0V 5-
+سا ٢
+ب؟ دردرة -
+٨» —cr'Tor 6-
+٨
+(6. ]3 pointsJ :True/False \-»v•*
+٣
+"ع
+امم» ٧2
+م
+.
+٢٢٢
+1. Higher order functions are those functions that eeive array of functions and only
+Q\Se
+return a single .alue.
+2. When runnin spark on a single ,machine we can only use one of its COreS for each spark
+.job
+not with structured
+3. Lazy evaluation in Spark is only plied when RDD APls are ,used
+Spark ,APls .i.e cannot be used with Spark .SQL \Se»
+/لرج ٣،
+ن ١ ما٤، عا امم
+٥ ١ seu'?öC
+هلا» co•q es•c
+٢٧ 1) 1» (١١
+٥
+5

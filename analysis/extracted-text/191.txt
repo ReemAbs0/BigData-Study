@@ -1,0 +1,19 @@
+﻿EN OCR
+The false positive rate in Bloom Filter can be approximated using the following formula:
+where:
+• kis the number of hash functions,
+• m is the size of the bit array, and
+• n is the number of elements inserted.
+1) Explain why increasing the size of the bit array decreases the probability of false positives.
+2) Find the best number of hash functions when the acceptable false positive rate is p=O.01
+3) find the false negative rate
+
+AR OCR
+The false positive rate in Bloom Filter Can be approximated using the following :formula
+:where
+kis• the number of hash ,tunctions
+m• is the size Of the bit ,array and
+n• is the number of elements .inserted
+(1 Explain why increasing the size of the bit array decreases the probability of false .positives
+(2 Find the best number of hash functions when the acceptable false positive rate is p=O.O1
+(3 find the false negative rate

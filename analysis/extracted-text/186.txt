@@ -1,0 +1,35 @@
+﻿EN OCR
+left,
+-Which of the following 'iS ot c (rect with respect too
+•tDStreamii in Spark/
+Select bne:
+C) DStream represents continuous stream of däta.
+DStream operations are ecutedjnæ >ätdh-wise
+fashion.
+O Each DStream-object Co sists of9ne resilient+
+distributed dataset .(RDD) object jp Spark. 'Ill'
+O Various sources like Kafka Or HDFS qan'be
+considered producers that 'lead to generate,
+"DStream" when Spark streaming application is
+employed.
+Clear my choice
+A large number of tweets are arriving to your system
+(8000 tweets/sec) and ou need to store them reliablv
+
+AR OCR
+tinie, ieft 5Ö:i49Ö
+Which of the following iS otc rect wifh respect tO
+DStreamii' in åspark
+Select •:bne
+O DStream represents continuous streaP1 fö .däta
+DStream operations are ecuted in a >ätch-wise
+.ashion.
+O Each -DStream object Co sists of pne resjlientl
+distributed dataset (RDD). objeCt ip pafk.ii\i.
+O Various sources like Kafka rö YDFS qan beih
+considered producers that lead to égenerat
+"DStream" when Spark streaming application is
+.mployed.
+Clear my choice
+A large number of tweets are arriving tO your system
+8000) (tweets/sec and OLi need to storethem reliablv

@@ -1,0 +1,33 @@
+﻿EN OCR
+Assume having a csv file tdata.csv) that contains the tonowing information:
+572255
+Answer the following questions:
+93
+1) write a mon900B statement to insert the above 3 records into the collection (items)
+2)Assume that this file is read and sttyed as a Spark SOL OataFrame (dfltems). return and print average fsqft) where
+"open• is •true"
+storeid'. •1100746394•, open: true. openOate: -Utah-. dros•on: 43161. numberOtErnpk»yes:
+61.cus10merSat•sfactron: 71.1
+storeld: •94457225S•. oc*n: true. openDate Virginaa•. divvsion: 18132. numberOfErneloyees
+96.cust0merSatistact10n: 43.40 J.
+Stoteld: •925425628'. ooen. 'a's,e, OpenDate: •West V.qtginia•. division: '9520, numberOtEmployeeS:
+aS.customerSattsfaction: 36.93 II);
+val dfttems spark.read.optiontheader-. •true") csvCdata.csv-)
+-true-I
+
+AR OCR
+Assume having a CSV file tdata (csv. that contains the tonowing :information
+96ü_E22ssyestvifF'fiii
+موله ,pgyye 5مأعوv
+Answer the f0Nowing •.questions
+Wtfte a mon90OB Stateme:nt tO insert the aOOve 3 teCO•rdS intO the COHeCtion (items،
+Assume(2 that this fiie read and sttyed aS Spatk SOL OataFrame (dfltems) return. and pnnt *ti avetage fsqft(where
+Ob-1 items. ins•t. .'tMan•y)l{storeid •1OO746394ü :open, *tn :openOate .-Utah- dr.•tS•On .43t61 :numberOtErnpk«yes
+:cus1omerSat•sfactron.61 .(71.1
+•.storeld{ .•94457225S• :oc*•n true.openDate.•"West •Virginaa :divvsion. .18132 nurnbefOfErneloyees
+.(43.4d:cust0merSatistact1on.96
+:stoteld) .•925425628• O-C*n 0penDate:•West,ta'se. .•Wtgini.a :division ,g52O': :numberOtEmployeeS
+:aS.customerSatisfaction 93.€3 ١
+:va dfftems .xspark .read optiont-he (-t-header-.•true (-_csvCdata.csv
+ولا يو Q!I=. (•where)S•open-z•z-true. m)avg)S•sqft•j.
+صعدة

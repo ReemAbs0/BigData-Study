@@ -1,0 +1,9 @@
+﻿EN OCR
+To split teq into words using Spark
+Seirt one:
+Tokenizer
+PerceptronModel
+p. one of tlwfo[lowiiig carit* used:
+
+AR OCR
+ال البيانات هندسة

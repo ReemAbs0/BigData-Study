@@ -1,0 +1,504 @@
+BIG DATA ENGINEERING
+
+Introduction to Hadoop
+
+                                                                                                                                                                        master
+
+Distributed storage and processing on commodity clusters
+
+HDFS · YARN · MapReduce · worked examples
+Outline
+
+01 Definition, motivation, a short history What is Hadoop, and why?
+
+02 Master and worker nodes, daemons, HDFS, YARN Architecture
+
+03 Word count and max-temperature, traced step by step The MapReduce model
+
+04  Characteristics
+
+    Fault tolerance, reliability, availability, scalability, data locality
+
+05 Use cases, limitations, exercises Practice
+
+Big Data Engineering · Introduction to Hadoop                               2
+DEFINITION
+
+What is Hadoop?
+
+An open-source framework for the distributed processing of large data sets
+across a cluster of commodity hardware.
+
+Open source                                    Distributed processing              Cluster                                Commodity hardware
+
+Source code is freely available                Data is processed in parallel on    A set of machines (nodes)              Inexpensive, standard servers
+and may be modified and                        many machines; each node            connected over a LAN and               rather than specialised high-end
+redistributed (Apache License                  works on its own portion            managed as one system.                 machines. Failures are expected.
+2.0).                                          independently.
+
+e.g. anyone can download Apache                e.g. 100 nodes each scan 10 GB      e.g. 40 servers in 2 racks, linked by  e.g. standard 2-socket servers with
+Hadoop and read how HDFS places                instead of one node scanning 1 TB.  top-of-rack switches.                  local disks, no shared SAN.
+replicas.
+
+Big Data Engineering · Introduction to Hadoop                                                                                                                  3
+MOTIVATION
+
+Why distribute? The disk-throughput argument
+
+• Disk capacity has grown far faster than disk read speed.
+• Worked example: read 1 TB at 100 MB/s.
+
+   • One disk: 10⁶ MB ÷ 100 MB/s = 10,000 s ≈ 2.8 hours
+   • 100 disks in parallel, 10 GB each: 100 s ≈ 1.7 minutes
+
+• Parallelism brings two new problems:
+
+   • More hardware → more failures (solved by replication)
+   • Results must be combined from many nodes (solved by
+
+      MapReduce)
+
+Big Data Engineering · Introduction to Hadoop                4
+ORIGINS
+
+A brief history
+
+Doug Cutting and Mike Cafarella        Google publishes the   New York Times converts 4 TB of     Cutting joins Cloudera;     Hadoop 3.0: erasure coding,
+     start Apache Nutch, an      MapReduce paper; Nutch adds  scanned archives using 100 EC2    ecosystem grows (Hive, Pig,   multiple standby NameNodes
+
+    open-source web crawler           NDFS and MapReduce                   instances                        HBase)
+
+      2003                                           2006                                 2008                                2013
+
+2002                                           2004                                 2007                                2009        2017
+
+      Google publishes the Google                    Hadoop is split out of Nutch;        Hadoop becomes an Apache      Hadoop 2 GA introduces YARN,
+         File System (GFS) paper                          Cutting joins Yahoo!             top-level project; wins the         separating resource
+                                                                                            terabyte sort benchmark
+                                                                                                                        management from MapReduce
+
+Big Data Engineering · Introduction to Hadoop                                                                                                              5
+ARCHITECTURE                                   HDFS — storage
+
+Core components                                Splits files into large blocks (default 128 MB) and stores several copies of
+                                               each block on different machines.
+  Applications
+                                               YARN — resources
+   MapReduce jobs, Hive, Pig, Spark, …
+                                               Decides which application gets how much CPU and memory, and on which
+  YARN                                         node its tasks run.
+
+   Resource management and job scheduling      MapReduce — processing
+
+  HDFS                                         A programming model: the user writes map() and reduce(); the framework
+                                               parallelises them over the cluster.
+   Distributed, replicated file storage
+                                                                                                                                                                                                  6
+  Hadoop Common
+
+   Shared libraries and utilities
+
+Big Data Engineering · Introduction to Hadoop
+ARCHITECTURE                                                        W1
+
+Master and worker nodes                                         W8          W2
+
+Master node                                                 W7      Master      W3
+
+• Coordinates the cluster; stores metadata, not data            W6          W4
+• Knows which blocks make up each file and where they live
+• Few in number (1–3), usually better-provisioned machines                                  W5
+                                                                    dashed lines = heartbeats (every 3 s by default)
+Worker (slave) nodes
+                                                                                                                                                                        7
+• Store the data blocks and run the computation
+• Tens to thousands of commodity machines
+• Report to the master with periodic heartbeats
+
+Big Data Engineering · Introduction to Hadoop
+ARCHITECTURE
+
+Hadoop daemons
+
+A daemon is a long-running background process. Each layer has one master daemon and one worker daemon.
+
+Layer  Runs on master                          Runs on every worker  Responsibility
+HDFS   NameNode                                DataNode
+YARN   ResourceManager                         NodeManager           NameNode holds the namespace and block locations;
+                                                                     DataNodes store and serve blocks
+
+                                                                     ResourceManager allocates cluster resources; NodeManagers
+                                                                     launch and monitor containers
+
+Big Data Engineering · Introduction to Hadoop                                                                                   8
+STORAGE
+
+HDFS: blocks and replication
+
+• Files are split into fixed-size blocks (default 128 MB)  FILE logs.txt (400 MB)         B2             B3                    B4
+
+• Each block is replicated (default factor 3) on                      B1                128 MB         128 MB                 16 MB
+  different DataNodes
+                                                                       128 MB
+• The NameNode stores only the mapping file →
+  blocks → DataNodes                                       DATANODES (each block stored 3 times)
+
+• Write once, read many: files are appended, not
+  edited in place
+
+                                                           DN1                     DN2            DN3          DN4                   DN5
+
+                                                           B1                      B1             B2           B1                    B3
+
+                                                           B3                      B2             B3           B2                    B4
+
+                                                                                   B4             B4
+
+If DN2 fails, B1, B2 and B4 are still readable from other nodes; the NameNode re-replicates them to restore the factor of 3.
+
+Big Data Engineering · Introduction to Hadoop                                                                                             9
+STORAGE
+
+Worked example: storing a file in HDFS
+
+Given: block size 128 MB, replication factor 3.
+
+File size       Number of blocks                 Last block         Block replicas  Raw disk used
+1 GB (1024 MB)  ⌈1024 / 128⌉ = 8                 128 MB             8 × 3 = 24      3 GB
+300 MB          ⌈300 / 128⌉ = 3                  300 − 256 = 44 MB  3 × 3 = 9       900 MB
+10 MB           1                                10 MB              1 × 3 = 3       30 MB
+1 TB            ⌈1,048,576 / 128⌉ = 8,192        128 MB             24,576          3 TB
+
+General rule                                     raw storage = size × replication
+
+blocks = ⌈ size / blocksize ⌉
+
+A block smaller than 128 MB only uses its actual size on disk. The replication factor, not the block size, drives the storage overhead.
+
+Big Data Engineering · Introduction to Hadoop                                                                                            10
+STORAGE
+
+Example: working with HDFS from the shell
+
+# create a home directory and upload data                    What to notice
+hdfs dfs -mkdir -p /user/student/books
+hdfs dfs -put war_and_peace.txt /user/student/books/         • Commands mirror Unix: ls, cat, mkdir, rm
+                                                             • Paths live in the HDFS namespace, not on the
+# list and read
+hdfs dfs -ls /user/student/books                                local disk
+hdfs dfs -cat /user/student/books/war_and_peace.txt | head   • fsck shows the block IDs and which DataNodes
+
+# inspect blocks and replica locations                          hold each replica
+hdfs fsck /user/student/books -files -blocks -locations      • Replication can be set per file
+                                                             • dfsadmin -report lists live and dead DataNodes
+# change replication factor of one file to 2
+hdfs dfs -setrep -w 2 /user/student/books/war_and_peace.txt
+
+# cluster-wide capacity report
+hdfs dfsadmin -report
+
+Big Data Engineering · Introduction to Hadoop                11
+ARCHITECTURE
+
+How a job runs on the cluster
+
+                                                       task  task                    task  Steps
+
+                                                       task  task                    task  • The user submits one job to the master
+                                                                                           • The master splits it into many small tasks,
+                     job                       Master
+User                                                                                          one per input block
+                                                                                           • Tasks run in parallel on the workers that
+                                                       task  task                    task
+                                                                                              hold the data
+                                                       task  task                    task  • Partial results are merged into the final
+
+                                                       ⋮ up to thousands of workers           output
+
+Big Data Engineering · Introduction to Hadoop                                              Example: counting errors in 1 TB of logs → 8,192
+                                                                                           blocks → 8,192 map tasks spread over the
+                                                                                           cluster.
+
+                                                                                                                                                                           12
+PROCESSING
+
+The MapReduce programming model
+
+Input splits                                      Map            Shuffle & sort       Reduce            Output
+
+  one per block                                runs in parallel       group by key  aggregate per key  written to HDFS
+
+Type signatures                                                                     Everyday analogy
+
+map : (k1, v1)                                 → list(k2, v2)                       Counting votes in a national election:
+
+reduce : (k2, list(v2)) → list(k3, v3)                                              • Map: each polling station counts its own ballots →
+                                                                                       (candidate, count)
+• The programmer writes only map and reduce
+• The framework handles splitting, scheduling, shuffling, retries                   • Shuffle: results are grouped by candidate
+• All values with the same key reach the same reducer                               • Reduce: the central office sums the counts per candidate
+
+Big Data Engineering · Introduction to Hadoop                                                                           13
+PROCESSING
+
+Example 1: word count, traced
+
+Input (3 lines)  Map output    Shuffle & sort                                                                Reduce output
+
+line 1:          (deer, 1)     bear → [1, 1]                                                                 bear 2
+                 (bear, 1)     car → [1, 1, 1]                                                               car 3
+deer bear river  (river, 1)    deer → [1, 1]                                                                 deer 2
+                               river → [1, 1]                                                                river 2
+line 2:          (car, 1)
+                 (car, 1)                                                                                                                                    14
+car car river    (river, 1)
+
+line 3:          (deer, 1)
+                 (car, 1)
+deer car bear    (bear, 1)
+
+Three mappers run at the same time, one per line (split). Keys arrive at the reducer sorted alphabetically.
+
+Big Data Engineering · Introduction to Hadoop
+PROCESSING
+
+Example 2: maximum temperature per year
+
+Weather stations produce millions of records (year, temperature °C). Find the maximum for each year.
+
+Input records                                  Map: parse, emit (year, temp)  Shuffle & sort       Reduce: max(values)
+
+1950, 0                                        (1950,  0)                     1949 → [31, 28]      1949 31
+1950, 22                                       (1950,  22)                    1950 → [0, 22, −11]  1950 22
+1950, −11                                      (1950,  −11)
+1949, 31                                       (1949,  31)
+1949, 28                                       (1949,  28)
+
+Same pattern, different questions
+
+Average sales per store: map → (store, amount); reduce → mean
+Page views per URL: map → (url, 1); reduce → sum
+Inverted index: map → (word, docId); reduce → sorted list of docIds
+
+Big Data Engineering · Introduction to Hadoop                                                                           16
+CHARACTERISTICS                                               6 Scalability
+
+Characteristics of Hadoop                                              Add nodes to add capacity, almost linearly
+
+1 Open source                                                 7 Economy
+
+         Free to use, inspect and modify                               No licence fees, commodity servers
+
+2 Distributed processing                                      8 Ease of use
+
+         Work runs in parallel near the data                           Framework hides distribution details
+
+3 Fault tolerance                                             9 Data locality
+
+         Failed tasks are re-executed automatically                    Move code to the data, not data to the code
+
+4 Reliability
+
+         Replicated blocks survive machine failures
+
+5 High availability
+
+         Standby master takes over when the active one fails
+
+Big Data Engineering · Introduction to Hadoop                                                                       18
+CHARACTERISTICS                                           Example: an ecosystem grew around the core
+
+Open source                                               Project        Purpose
+                                                          Hive           SQL queries over data in HDFS
+• Source code is freely available under the Apache        HBase          Column-oriented NoSQL store on HDFS
+  License 2.0                                             Pig            Data-flow scripting (Pig Latin)
+                                                          Sqoop / Flume  Import from databases / ingest log streams
+• Can be redistributed and modified                       Spark          In-memory engine that runs on YARN
+• Developed by a global community under the Apache        ZooKeeper      Coordination service used for HA
+
+  Software Foundation
+• Consequences: no licence cost, transparency, no vendor
+
+  lock-in, interoperability
+
+Big Data Engineering · Introduction to Hadoop                                                                        19
+CHARACTERISTICS
+
+Distributed processing
+
+CENTRALISED                                    DISTRIBUTED                        • Data is processed on many nodes at once
+
+                                                                                  • Each node works independently on its local
+                                                                                     portion
+
+                                                                                  • Throughput grows with the number of nodes
+
+             1 server
+
+all data queued at one machine                 each node processes its own share
+
+Worked example: 500 GB of web logs at 100 MB/s per node
+
+1 node:                                        500,000 MB ÷ 100 MB/s = 5,000 s ≈ 83 min
+50 nodes (10 GB each):                         10,000 MB ÷ 100 MB/s = 100 s (+ coordination overhead)
+
+Big Data Engineering · Introduction to Hadoop                                                                                   20
+CHARACTERISTICS                                           Scenario: a job with four map tasks
+
+Fault tolerance                                                                                ✕
+
+• Hardware failure is treated as normal, not exceptional  Node 1      Node 2                   Node 3  Node 4
+• Workers send heartbeats; silence means the node is
+                                                          M1 ✓        M2 ✓                     M3      M4 ✓
+   presumed dead
+• Failed tasks are rescheduled on another node (up to 4                                                M3 ✓
+
+   attempts by default)                                   t = 0       M1–M4 start on nodes 1–4
+                                                          t = 40 s    Node 3 loses power; M3 is lost
+Big Data Engineering · Introduction to Hadoop             t ≈ 10 min  Node 3 is declared dead (missed heartbeats)
+                                                          then        M3 re-runs on Node 4 from another replica; the job succeeds
+
+                                                                                                               21
+CHARACTERISTICS                                                                      RACK A                          RACK B
+                                                                                        B1                             B1
+Reliability through replication
+                                                                                                                       B1
+• Data is stored reliably despite machine failures
+• Failure of a node does not cause data loss
+• Rack-aware placement (factor 3):
+
+   • replica 1 on the writer's node
+   • replica 2 on a node in a different rack
+   • replica 3 on another node in that second rack
+
+                                                                                             Losing a whole rack still leaves a copy
+
+Worked example: why three copies?                                                    3 copies → P(loss) = p³ = 10⁻⁶
+If each node independently fails with probability p = 0.01: 1 copy → P(loss) = 10⁻²
+
+Big Data Engineering · Introduction to Hadoop                                                                                         22
+CHARACTERISTICS                                                            failover
+
+High availability                                              Active                                    Standby
+                                                            NameNode                                   NameNode
+• Data remains accessible despite hardware failure
+• In Hadoop 1 the NameNode was a single point of failure
+• Hadoop 2+ runs an Active and a Standby NameNode
+• Both share the edit log through a quorum of JournalNodes
+
+                                                            writes                                     reads
+
+                                                                       JN  JN        JN
+
+                                                                       JournalNodes (shared edit log)
+
+Big Data Engineering · Introduction to Hadoop                                                                     23
+CHARACTERISTICS
+
+Scalability
+
+Vertical scaling (scale up)
+
+Add CPU, RAM or disks to existing nodes. Limited by the largest
+machine you can buy; cost rises steeply at the high end.
+
+Horizontal scaling (scale out)
+
+Add more nodes, on the fly. Hadoop is designed for this: new
+DataNodes register with the NameNode, and the balancer
+spreads blocks onto them.
+
+Worked example: capacity as the cluster grows (12 TB per node,
+replication 3)
+
+Nodes  Raw capacity                            Usable capacity
+10     120 TB                                  40 TB
+20     240 TB                                  80 TB
+50     600 TB                                  200 TB
+
+Big Data Engineering · Introduction to Hadoop                    24
+CHARACTERISTICS                                                 Easy to use
+
+Economy and ease of use                                         The framework handles the hard parts of distributed computing:
+
+Economic                                                        Handled by Hadoop            Written by you
+                                                                Splitting input into blocks  map()
+Open source + commodity hardware = low cost                     Scheduling tasks on nodes    reduce()
+                                                                Moving and sorting data      job configuration
+• No licence fees for the software                              Retrying failed tasks
+• No need for specialised, high-end servers or shared storage   Network communication
+• Reliability comes from software (replication), not expensive
+
+   hardware
+• Example: to double capacity, buy more of the same servers
+
+   instead of replacing one large machine
+
+Big Data Engineering · Introduction to Hadoop                   The word-count program on slide 15 is about 20 lines and runs
+                                                                unchanged on 1 node or 1,000.
+
+                                                                                                                                                                                         25
+CHARACTERISTICS
+
+Data locality
+
+Move computation to the data, not data to the computation.
+
+TRADITIONAL: STORAGE AND COMPUTE SEPARATED       HADOOP: CODE SHIPPED TO DATA NODES
+
+data                                        app                                                                                                          data  algo
+
+             large data transfer over the network                                                                                                        data  algo
+data app algo
+
+                                                                                                                              (JAR)
+
+data                                        app                                                                                                          data  algo
+
+                                                                                                                                     small program sent
+
+Worked example                                                                                                                       Scheduler preference
+
+Moving 1 TB over a 1 Gbps link: 8 × 10¹² bits ÷ 10⁹ bit/s = 8,000 s ≈ 2.2 h. Shipping a 20 KB                                        node-local → rack-local → off-rack
+program: well under a second.
+                                                                                                                                                                                                                            26
+Big Data Engineering · Introduction to Hadoop
+PRACTICE
+
+Where Hadoop has been used
+
+Domain                                         Typical job                                                 Why Hadoop fits
+Web search (Yahoo!)                            Building the web graph and search index from crawled pages  Petabytes of pages; embarrassingly parallel
+Social media (Facebook)                        Data warehouse queried through Hive                         SQL-like access to very large logs
+Publishing (New York Times)                    Converting scanned archive images to PDF                    One-off batch job on rented cloud nodes
+E-commerce                                     Clickstream analysis, recommendation features               Joins large logs with catalogue data
+Telecom / banking                              Call-detail records, fraud feature extraction               Long retention of raw data at low cost
+Science                                        Genome read alignment, log and sensor analysis              Data-parallel computation over many files
+
+Common thread: large volumes, batch processing, and the ability to split the work into independent pieces.
+
+Big Data Engineering · Introduction to Hadoop                                                                                                           27
+PRACTICE                                       MapReduce jobs take minutes to hours; interactive and streaming workloads need other engines
+                                               (Spark, Flink, Impala).
+Limitations
+                                               Each MapReduce stage writes to disk. A 20-iteration machine-learning job reads and writes HDFS
+Batch, not real-time                           20 times; Spark keeps data in memory.
+
+Iterative algorithms are slow                  Every file, directory and block costs ≈150 bytes of NameNode heap. Example: 10 million 1 MB files
+                                               → ≈20 M objects → ≈3 GB of heap; the same 10 TB in ~1,000 large files (≈80,000 blocks) needs
+Small-files problem                            only ≈12 MB.
+
+Big Data Engineering · Introduction to Hadoop  28
+Summary                                        an open-source framework for storing and processing very large data sets on clusters of commodity
+                                               machines
+Hadoop                                         splits files into 128 MB blocks and replicates each block (×3) across nodes and racks
+HDFS
+YARN                                           allocates cluster resources; an ApplicationMaster drives each application
+MapReduce                                      map → shuffle & sort → reduce; you write two functions, the framework does the rest
+Key properties
+Limits                                         fault tolerance, reliability, high availability, horizontal scalability, low cost, data locality
+
+                                               batch-oriented, disk-bound iterations, small-files pressure on the NameNode
+
+Big Data Engineering · Introduction to Hadoop                                                                                                     29
+

@@ -1,0 +1,52 @@
+﻿EN OCR
+2. Calculate the probability of false positives in this case,
+-
+Q4) (3 points] Given the following documents inserted in MongoDB collection "posts";
+db. posts . insertMany (
+body: ' Body of post two' ,
+likes: 3,
+'userl',
+user:
+date: Date ( )
+body :
+likes :
+user:
+date :
+body :
+Body of post three' ,
+4,
+'user?
+Date ( )
+Body of post three'
+likes: 10,
+'userl' ,
+user :
+date: Date ( )
+'rite a mongoDB query (not scala code) that calculates the total sum of likes for user
+Ro sss
+
+AR OCR
+.2 CaIcuIate the probability of false positives in this ,case
+(Q4 t3 pointsl Given the following documents inserted in MongoDB collection •"%post"
+))db.posts.insertMany
+:body Body' of post ,'two
+,3:1ikes
+"userl'
+:user
+:date ()Date
+body :
+:likes
+:user
+:date
+body :
+tBody of post ,'three
+,'user2.
+()Date
+Body' of post ,'three
+:likes ,10
+,'userl'
+:user
+:date ()Date
+Write a mongoDB query not) scala (code that calcul:test th,et totals suTO ofl ikesfo foruse "T ."rl
+٣٥٢٢، 9و»
+6- 4:

@@ -1,0 +1,37 @@
+﻿EN OCR
+4. Find and print the standard deviation of ages using spark. Do not
+Use spark SQL and dataframes to implement Point 3 in this question
+Q3) [3 points] Assume having a bloom filter with an array of 1000000 entries (bits).
+I. What is the maximum number of elements that you are allowed to insert in order to
+have a bloom filter system with the minimum false positive rate, knowing that the
+number of used hash functions is 3.
+1000
+3
+
+AR OCR
+4. llind a;d prsinj lhxe landald evialion: :f: l:ll ages using Spark vDO. not use any existing
+٣١ )١-. ».( 1-) ر)٨.f.(( )ءو.
+ي)،-ي)ي»٦..؟ (
+١».. (ما--) إ، (٣٧
+5.١٢١. ("٠١١
+ن "٣-ي.
+Use Spark SQL and dataframes tO implement POint 3 in this question
+رنو) - ده.ع4 ) "٢٠٢٦" ( و.
+O Å.Ae حe٢رل ددبا. (»١)
+٣٣م١»لـ : ٧مT) t»------ ) (٠
+٥،٣)
+C.
+. ١») ) 3ـ٦6..يم
+١٠»-6؟ ٢١. اعه) و» د٤١(و.)
+1» (/ع
+بمهن بد، ع د)
+3)) ]3 pointsJ Assume having a bloom filter with an array of IOOOOOO entries .(bits.
+What is the maximum number of elements that you are allowed tO insert in order tO
+1.
+have a bloom filter system with the minimum false positive ,rate knowing that the
+number of used hash functions is 3.
+1' ١٥٥ ٥٥
+ا -
+-of
+(2)١٠ء مه
+3

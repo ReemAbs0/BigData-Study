@@ -1,0 +1,11 @@
+﻿EN OCR
+One aspect considered as a big advantage of using Spark is that it supports Stream processing but had00p does not.
+Select one:
+O True
+@ False
+
+AR OCR
+One aspect considered a big advantage of LJSing Spark iS lhat it supports Stream processing bul hado0p does nOt_
+Select :one
+OTrue
+@False

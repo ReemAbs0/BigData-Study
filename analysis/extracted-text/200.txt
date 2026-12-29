@@ -1,0 +1,15 @@
+﻿EN OCR
+Which of the foliowing is valid Willi respectln topics in Kafka framework:
+Select one:
+O
+One producer Write data directly to acenain consumer process
+One producer cap wi'ite to multiple topics but a certain topic can be
+Each topic might consist ot multiple partitions
+A message in topic is stored in at most one replica
+
+AR OCR
+البيابا هندسة
+One prOducer Ci@O WTite data directly a PfOCeSS
+One producer (ca_l wiite tO mulTipIe tOP1CS but a certain topic ean be gcmsuned g?y
+Each topic might consist 0t muitiple partitions
+A me;Ss9ge in tOpie iS stored in at rnost one teplica

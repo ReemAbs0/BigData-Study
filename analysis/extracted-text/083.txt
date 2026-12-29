@@ -1,0 +1,18 @@
+﻿EN OCR
+200
+time o:39Ä9
+4
+Assume • is receiving Orge number 0' messages at rate esceaing consumer processing capacity. This
+wa to an delay unta processed. Yout answ•t should on what you have *atned from yout
+pt*ct. Also. try to mentøn components ana the rote Of each component.
+1 • ptoaucer.send tng in the •t Sena too the
+the from the 91000cet ana sena thim to the •ansume_l. management mgt' toaa d
+consumer
+message that come from ne can not up wizh• rnas•ø
+
+AR OCR
+•Assume "p•e rece'ving a brge numeer '0 messa•g•s •t• rate e.ceaing cmsume'f ptocessing eap•city.This
+WÜIieaa anirxreas.ng delay unta meSS&*SYO ptOCOSSea.YOut anSW*f sh0Od oe oasea on what have atned* ftom
+.pt*ct .Aiso try tO mentøn pipelhe ana the 0f each .component
+مهس
+C0nsunw•3 message ttvat COme ftom —Qtaut . ٩ *t øk• he C.•n notk••g •ui:h ه

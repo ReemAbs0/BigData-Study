@@ -1,0 +1,46 @@
+﻿EN OCR
+Question 9
+Not yet
+answered
+Merked out of
+1.00
+Flag
+question
+Question I O
+Not yet
+answered
+Marked out of
+1.00
+Flag
+question
+Time left
+Does this MongoDB query retrieve all documents from collection "items- where the
+"status" field is set to -active- and the "quantity" field is greater than 100?
+db.items.hlter({ status: "active", quantity: { $gt: 100 } })
+Select one:
+@ True
+C) False
+Which of the following is invalid with respect to topics in Kafka framework?
+Select one:
+The messages Of each topic might be distributed among multiple partitions
+One producer can write data directly to a certain consumer process
+A message in a topic is stored in multiple replica within the cluster
+One producer can write to multiple topics and a certain topic can be consumed using multiple consumers
+Clear my choice
+
+AR OCR
+Question9
+Merked out of
+Question1O
+Time left O:OO:)Y
+Does this MongoDB query retrieve all documents from collection -items" where the
+"status" field is set tO -active- and the "quantity" field is greater than IOO?
+{)db.items.hlter :status ,"active" :quantity :gt${ IOO
+:Selectone
+WhiCh of the following is invalid with respect to topics in Kafka framework?
+Select :one
+The messages of each topic might be distributed among multiple partitions
+One producer Can write data directly t0 a certain consumer prOCeSS
+A meSSage in a topic is stored in multiple replica within the cluster
+One producer Can write tO multiple topics and a certain topic Can be consumed using multiple consumers
+Clear my choice

@@ -1,0 +1,32 @@
+﻿EN OCR
+Assume having a csv file (data.csv) that contains the following information:
+omerSatisfact
+Answer the following questions:
+1) write a mongoDB statement to insert the above 3 records into the collection (items)
+2)Assume that this file is read and stored as a Spark SQL DataFrame (dfltems), return and print the average (sqft) where
+"Open" is "true"
+I-db.items.insertMany([{ storeld: "1100746394", open: true, openDate: "Utah", division: 43161, numberOfEmployees:
+61,customerSatisfaction: 71.1
+{ storeld: "944572255", open: true, openDate: "West Virginia", division: 18132. numberOfEmployees:
+96,customerSatisfaction: 43.461,
+{ storeld: "925495628", open: false, OpenDate: "West Virginia", division: 79520, numberOfEmployees:
+45,customerSatisfaction: 36.93 M);
+2-
+val dfltems spark.read.option("header",
+val ugs gfltems .where($"open" "true")
+
+AR OCR
+Assume having a CSV file (data.csv) that contains the following :information
+Answer the following :questions
+(1 write a mongoDB statement tO insert the above 3 records into the collection (items)
+Assume(2 that thiS file iS read and stored aS a Spark SQL DataFrame ,(dfltems) return and print the average (sqft) where
+"Open" iS "true"
+{db.items.insertMany)]-1 :storeld ,"1100746394" :open ,true :openDate ,"Utah" :division ,43161 :numberOfEmployees
+:customerSatisfaction,61 ,(71.1
+:storeld{ ,"944572255" :open ,true :openDate WeSt" ,"Virginia :division .18132 :numberOfEmployees
+:customerSatisfactiOn,96 ,}43.46
+:storeld{ ,"925495628" :open ,false :penDate. West" ,"Virginia :division ,79520 :numberOfEmployees
+:customerSatisfaction,45 36.93
+Val dfltems ,"spark.read.option)"header ("true"(.csv)"data.csv"
+إولا : gfltems -"where)$"open. - - ("true" (("avg)S"sqft"(.alias)"ueæ*afj)æ.
+(وىsوay

@@ -1,0 +1,25 @@
+﻿EN OCR
+Describe in your own words why splitting a minhash signature into a number
+of bands reduces the adverse impact (anhJJl Jl_iMl) of false negatives. Begin
+your answer by defining what false negatives in the context of locality
+sensitive hashing are and then show the role of bands in this case.
+1
+splitting the minhash signature into ranges reduces the impact of false negatives in Incation cen«itive hashing by creating
+multiple opp6ftffff3s to match similar elements in at least one range if some bands have
+due to noise or
+other bands can still pick up their similarity, reducing the chances of missing similar Items.
+IS multi-scale
+approach increases the power of similarity detectionl
+00
+
+AR OCR
+Describe in your oWn words why splitting a minhash signature into a number
+of bands reduces the adverse impact السلبية) الاثار of false .egatives. Begin
+your anSWer by defining what false negatives in the context of locality
+sensitive hashing are and then show the role of bands in this .Case
+splitting the minhash signature into ranges reduces the impact of false negatives in location_se.nsitlve • hashing by creating
+multiple opp6ftfftY3s tO match similar elements in at least one range ua i٤ SOme bands have
+due tO noise or
+gu*coe other bands Can still pick up their ,similarity reducing the chances of missing similar .tems.
+IS multi-scale
+approach increases the power of similarity detectionl

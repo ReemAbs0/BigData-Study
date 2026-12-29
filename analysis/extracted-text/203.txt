@@ -1,0 +1,69 @@
+﻿EN OCR
+2) [1 pointl we need to calculate the total revenue generated from all "Delivered" or
+"Shipped" orders. The total revenue should be the sum of the product (quantity * price)
+for each order. Which of the following queries accomplishes this need.
+db.orders.aggregate((
+{ $match: { status: ("Delivered", "Shipped"] ) l,
+{ $group: { _id: null, total_revenue: { $sum: "$priceil } )
+db.orders.aggregate([
+$match: { status: { $in: ["Delivered", "Shipped"] } l,
+{ $proje : { revenue: "$price" } b
+{ $group {_id: null, total_revenue: { $sum: "$revenue" ) } }
+b.ord rs.aggregate([
+match: { status: { $in: ["Delivered", "Shipped"] } } },
+{ $project: { revenue: { $multiply: ["$quantity", "$price"l } }
+{ $group: { _id: null, total_revenue: { $sum: "$revenue" } } )
+.orders.aggregate([
+{ $group: { _id: "$status", total _ revenue: { $sum: { $multiply: ["$quantity", t'$price"] } } }
+Q5) [5 points] Answer the following True/False questions
+1.
+Y-2.
+3.
+5.
+e variable, while "var" defines an immutable one.
+In Scala, "val" defin mu
+nsformations such as "map" and "filter" are not executed
+In Apache S rk
+immediately upon calling them.
+MongoDB uses a relational mod , requiring all fields to be defined in advance, similar to
+SQL databases.
+In MongoDB, indexe e automatically created for the _id field in a collection.
+Using Lasy Evaluation in Spark, actions operationsa sometimes executed before
+transformation operations
+6
+
+AR OCR
+(2 ]1 pointl We need tO calculate the total revenue generated from all "Delivered" or
+"Shipped" .rders. The total revenue should be the sum of the product quantity) (price*
+for each .rder. Which of the following queries accomplishes this .eed.
+))db.orders.aggregate
+:match$ :status ,'Deliveredt") Shipped"l"
+:group$ :_id ,null :total_revenue :sum${ priceil$"
+(1
+db.orders.aggregate)]
+« :match$ :status :in$ ,"]"Delivered Shipped"[" (
+proje${ :revenue{: "price$"
+group${ :_id{ ,null :total_revenue :sum${ "revenue$"
+b.ord rs.aggregate)]
+:match :status :in$ ,"]"Delivered Shipped"l"
+:project$ :revenue{ :multiply$ ,"]"$quantity price"l$"
+:group$ :_id ,null :total_revenue :sum${ "revenue$"
+orders.aggregate)].
+:group$ :_id ,"status$" :total_revenue :sum$ :multiply$ ,"]"$quantity t'$price"[
+(Q5 ]5 pointsl Answer the following True/False questions
+1.
+.2-Y
+3.
+.4'Y
+.5
+e ,variable while "var" defines an immutable .ne.
+ln ,Scala "val" defin mu
+nsformations such as "map" and "filter" are not executed
+ln ApacheS rk
+immediately upon calling .hem.
+MongoDB uses a relational mod requiring, all fields tO be defined in ,advance similar tO
+SQL .atabases.
+ln ,MongoDB indexe eautomatically created for the _id field in a .ollection.
+Using Lasy Evaluation in ,Spark actions operationsa sometimes executed before
+transformation operations
+6

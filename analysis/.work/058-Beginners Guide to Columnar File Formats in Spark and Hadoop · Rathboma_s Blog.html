@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)https://www.rathboma.com/2019/11/21/guide-to-columnar-file-formats -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="File formats can be confusing, so lets delve into Columnar file formats (like Parquet) and explain why they're different to regular formats (like CSV, JSON, or Avro)">
+  <meta name="tags" content="spark, hadoop, file formats, programming, scala">
+  <meta name="author" content="Matthew Rathbone">
+
+  <meta property="og:site_name" content="Rathboma's Blog">
+  
+    <link rel="canonical" href="https://www.rathboma.com/2019/11/21/guide-to-columnar-file-formats.html">
+    <meta property="og:type" content="article">
+<meta property="og:title" content="Beginners Guide to Columnar File Formats in Spark and Hadoop">
+<meta property="og:url" content="https://www.rathboma.com/2019/11/21/guide-to-columnar-file-formats.html">
+<meta property="og:image" content="https://www.rathboma.com/img/blog/columnar-file-formats.jpg">
+<meta property="og:description" content="File formats can be confusing, so lets delve into Columnar file formats (like Parquet) and explain why they're different to regular formats (like CSV, JSON, or Avro)">
+
+<meta property="og:article:published_time" content="2019-11-21 00:00:00 +0000">
+
+
+
+
+  <meta property="og:article:tag" content="spark">
+
+  <meta property="og:article:tag" content="hadoop">
+
+  <meta property="og:article:tag" content="file formats">
+
+  <meta property="og:article:tag" content="programming">
+
+  <meta property="og:article:tag" content="scala">
+
+
+<meta property="og:article:author" content="https://www.rathboma.com/about.html">
+  
+
+  
+
+  
+
+  
+
+  <!-- Bootstrap 5 — grid & layout base -->
+  <link href="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/bootstrap-grid.min.css" rel="stylesheet" crossorigin="anonymous">
+
+  <!-- Editorial type system -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/css2" rel="stylesheet">
+
+  <link rel="stylesheet" href="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/app.css">
+
+  <link rel="icon" type="image/svg+xml" href="https://www.rathboma.com/img/favicon.svg">
+  <link rel="alternate icon" href="https://www.rathboma.com/favicon.ico">
+  <link rel="apple-touch-icon" href="https://www.rathboma.com/img/favicon.svg">
+
+  <title>Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog</title>
+
+  <link href="https://www.rathboma.com/feed.xml" rel="alternate" type="application/rss+xml" title="Blog RSS Feed">
+
+    <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@rathboma">
+  <meta name="twitter:title" content="Beginners Guide to Columnar File Formats in Spark and Hadoop">
+  <meta name="twitter:description" content="File formats can be confusing, so lets delve into Columnar file formats (like Parquet) and explain why they're different to regular formats (like CSV, JSON, or Avro)">
+  
+    <meta name="twitter:image" content="https://www.rathboma.com/img/blog/columnar-file-formats.jpg">
+  
+
+  
+
+<!-- Fathom - beautiful, simple website analytics -->
+<script type="text/javascript" async="" src="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/js"></script><script async="" src="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/analytics.js.تنزيل"></script><script src="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/script.js.تنزيل" data-site="YTHYQJZR" defer=""></script>
+<!-- / Fathom -->
+</head>
+<body>
+
+  
+  
+  
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="https://www.rathboma.com/" class="brand">
+        <span class="brand__name">Rathboma's Blog</span>
+        <span class="brand__tag">Open source business, coding, and dev tools.</span>
+      </a>
+      <nav class="site-nav">
+        <a href="https://www.rathboma.com/" class="is-active">Home</a>
+        <a href="https://www.rathboma.com/about.html" class="">About</a>
+        <a href="https://www.rathboma.com/archive" class="">Archive</a>
+        <a href="https://beekeeperstudio.io/" target="_blank" rel="noopener">Beekeeper Studio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    
+<article>
+
+  <header class="article-head">
+    <span class="article-head__topic">Hadoop</span>
+    <h1>Beginners Guide to Columnar File Formats in Spark and Hadoop</h1>
+    <p class="article-head__dek">File formats can be confusing, so lets delve into Columnar file formats (like Parquet) and explain why they're different to regular formats (like CSV, JSON, or Avro)</p>
+
+    <div class="byline">
+      <div class="byline__who">
+        <img class="byline__avatar" src="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/matthew-75.png" alt="Matthew Rathbone">
+        <div>
+          <div class="byline__name">Matthew Rathbone</div>
+          <div class="byline__meta">Nov 21, 2019 · 7 min read</div>
+          
+        </div>
+      </div>
+      <div class="share-links">
+        <a href="https://twitter.com/intent/tweet?text=Beginners%20Guide%20to%20Columnar%20File%20Formats%20in%20Spark%20and%20Hadoop&amp;url=https://www.rathboma.com/2019/11/21/guide-to-columnar-file-formats.html&amp;via=rathboma" target="_blank" rel="noopener" title="Share on X">X</a>
+        <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.rathboma.com/2019/11/21/guide-to-columnar-file-formats.html&amp;title=Beginners%20Guide%20to%20Columnar%20File%20Formats%20in%20Spark%20and%20Hadoop" target="_blank" rel="noopener" title="Share on LinkedIn">in</a>
+        <a href="https://www.rathboma.com/2019/11/21/guide-to-columnar-file-formats#" class="js-copy-link" data-url="https://www.rathboma.com/2019/11/21/guide-to-columnar-file-formats.html" title="Copy link">↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="article-body markdown-content">
+    <p><em>This article is a follow-up to my <a href="https://blog.matthewrathbone.com/2016/09/01/a-beginners-guide-to-hadoop-storage-formats.html">guide to Spark and Hadoop file formats</a>, which is a good place to start if you don’t know anything about big data file formats yet.</em></p>
+
+<h2 id="what-does-columnar-file-format-actually-mean">What does ‘columnar file format’ actually mean?</h2>
+
+<p>People throw this term around a lot, but I don’t think it is always clear exactly what this means in practice.</p>
+
+<p>The textbook definition is that columnar file formats store data by column, not by row. CSV, TSV, JSON, and Avro, are traditional row-based file formats. Parquet, and ORC file are columnar file formats.</p>
+
+<p>Let’s illustrate the differences between these two concepts using some example data and a simple illustrative columnar file format that I just invented.</p>
+
+<p>Here’s a data schema for a ‘people’ dataset, it’s pretty straight forward:</p>
+
+<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">javascript</span><button type="button" class="code-block__copy" aria-label="Copy code">Copy</button></div><div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="nl">id</span><span class="p">:</span> <span class="nx">Integer</span><span class="p">,</span>
+  <span class="nx">first_name</span><span class="p">:</span> <span class="nb">String</span><span class="p">,</span>
+  <span class="nx">last_name</span><span class="p">:</span> <span class="nb">String</span><span class="p">,</span>
+  <span class="nx">age</span><span class="p">:</span> <span class="nx">Integer</span><span class="p">,</span>
+  <span class="nx">cool</span><span class="p">:</span> <span class="nb">Boolean</span><span class="p">,</span>
+  <span class="nx">favorite_fruit</span><span class="p">:</span> <span class="nb">Array</span><span class="p">[</span><span class="nb">String</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div></div></div>
+
+<h2 id="data-in-row-format">Data in Row Format</h2>
+
+<p>We could represent this dataset in several formats, for example here is a JSON flat file:</p>
+
+<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">json</span><button type="button" class="code-block__copy" aria-label="Copy code">Copy</button></div><div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nl">"first_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Matthew"</span><span class="p">,</span><span class="w"> </span><span class="nl">"last_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Rathbone"</span><span class="p">,</span><span class="w"> </span><span class="nl">"age"</span><span class="p">:</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="nl">"cool"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nl">"favorite_fruit"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"bananas"</span><span class="p">,</span><span class="w"> </span><span class="s2">"apples"</span><span class="p">]}</span><span class="w">
+</span><span class="p">{</span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"first_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Joe"</span><span class="p">,</span><span class="w"> </span><span class="nl">"last_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bloggs"</span><span class="p">,</span><span class="w"> </span><span class="nl">"age"</span><span class="p">:</span><span class="w"> </span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="nl">"cool"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nl">"favorite_fruit"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div></div>
+
+<p>Here’s the same data in everyone’s favorite format, CSV</p>
+<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">csv</span><button type="button" class="code-block__copy" aria-label="Copy code">Copy</button></div><pre><code class="language-csv">1, Matthew, Rathbone, 19, True, ['bananas', 'apples']
+2, Joe, Bloggs, 102, True,
+</code></pre></div>
+
+<p>In both of these formats, each line of the file contains a full row of data. This is how humans like to think about data, neat rows lined up, easy to scan, easy to edit in Excel, easy to read in a terminal or text editor.</p>
+
+<h2 id="data-in-columnar-format">Data in Columnar Format</h2>
+
+<p>I’m going to introduce a (fake) columnar file-format for illustrative purposes, let’s call it CCSV (Columnar CSV).</p>
+
+<p>Each line of our CCSV file has the following content:</p>
+
+<div class="code-block"><div class="code-block__bar"><button type="button" class="code-block__copy" aria-label="Copy code">Copy</button></div><div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Field Name/Field Type/Number of Characters:[data in csv format]
+</code></pre></div></div></div>
+
+<p>Here’s the same data in CCSV:</p>
+
+<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">csv</span><button type="button" class="code-block__copy" aria-label="Copy code">Copy</button></div><pre><code class="language-csv">    ID/INT/3:1,2
+    FIRST_NAME/STRING/11:Matthew,Joe
+    LAST_NAME/STRING/15:Rathbone,Bloggs
+    AGE/INT/6:19,102
+    COOL/BOOL/3:1,1
+    FAVORITE_FRUIT/ARRAY[STRING]/19:[bananas,apples],[]
+</code></pre></div>
+
+<p>Notice that all the names, ages, and fruits are stored next to each other, not alongside other data from the same record. To stop each column section getting too big, CCSV will repeat this pattern every 1000 records. So a 10,000 record file will contain 10 sections of grouped column data.</p>
+
+<p>Can humans easily read CCSV files? Sort of, but you’d be hard pressed to assemble a coherent view of the data if you opened it in Excel. However CCSV has a couple of useful properties that make it better for computers, and I’ll talk about those now.</p>
+
+<h2 id="benefits-of-columnar-formats">Benefits of Columnar Formats</h2>
+
+<h3 id="read-optimization">Read-Optimization</h3>
+
+<p>Let me pretend I want to run a SQL query against this data, for example:</p>
+
+<div class="code-block"><div class="code-block__bar"><span class="code-block__lang">sql</span><button type="button" class="code-block__copy" aria-label="Copy code">Copy</button></div><div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="k">from</span> <span class="n">people</span> <span class="k">where</span> <span class="n">last_name</span> <span class="o">=</span> <span class="nv">"Rathbone"</span>
+</code></pre></div></div></div>
+
+<p>With a regular CSV a SQL engine would have to scan every row, parse each column, extract the <code class="language-plaintext highlighter-rouge">last_name</code> value, then count all <code class="language-plaintext highlighter-rouge">Rathbone</code> values that it sees.</p>
+
+<p>In CCSV, the SQL engine can skip past the first two fields and simply scan line 3, which contains all the last name values available.</p>
+
+<p>Why is that good? Well now the SQL engine is only processing around 1/6 of the data, so CCSV just delivered a (theoretical and totally unsubstantiated) <strong>600% performance improvement vs regular CSV files</strong>.</p>
+
+<p>Imagine the same gains against a petabyte-scale dataset. It is not hard to imagine columnar file format optimizations saving a tonne of processing power (and money) compared to regular JSON datasets. This is the core value of columnar file formats.</p>
+
+<p>Of course, in reality there is more work that CCSV would need to do to be a viable file format, but that is getting a little into the weeds, so I will not cover those topics here.</p>
+
+<h3 id="compression-improvements">Compression Improvements</h3>
+
+<p>Storing like-data together also has advantages for compression codecs. Many compression codecs (including GZIP and Snappy) have a higher compression-ratio when compressing sequences of similar data. By storing records column-by-column, in many cases each section of column data will contain similar values — that makes it ripe for compression. In fact, each column could be compressed independently of the others to optimize this further.</p>
+
+<h2 id="negatives-of-columnar-formats">Negatives of Columnar Formats</h2>
+
+<p>The biggest negative of columnar formats is that re-constructing a complete record is slower and requires reading segments from each row, one-by-one. It is for this reason that columnar-file-formats initially hit their groove for analytics-style workflows, rather than Map/Reduce style workflows — which by default operate on whole rows of data at a time.</p>
+
+<p>For real columnar file formats (like <a href="http://parquet.apache.org/">Parquet</a>), this downside is minimized by some clever tricks like breaking the file up into ‘row groups’ and building extensive metadata, although for particularly wide datasets (like 200+ columns), the speed impact can be fairly significant.</p>
+
+<p>The other downside, is that they are more CPU and ram intensive to write, as the file writer needs to collect a whole bunch of metadata, and reorganize the rows before it can write the file.</p>
+
+<p>As an aside - I still almost always recommend still using a columnar file format, it’s just so useful to be able to quickly peek into a file and gather some simple metrics.</p>
+
+<h2 id="real-columnar-file-formats">Real Columnar File Formats</h2>
+
+<p>Now you know what to expect, let’s quickly look at a real file format, Parquet. There are much more comprehensive guides to parquet, I recommend reading <a href="https://parquet.apache.org/documentation/latest/">the official parquet docs</a> in particular to get a sense of how the whole thing works.</p>
+
+<p>Here’s a diagram from the Parquet docs showing Parquet file layout. It’s a little overwhelming to look at, but I think a key takeaway is the importance of data organization and metadata. I’m only showing an overview diagram here, but the docs are comprehensive while also being accessible-enough if you sort of know what is going on (and you probably do by this point!).</p>
+
+<p><img src="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/parquet-diagram.gif" alt="Parquet File Layout Diagram"></p>
+
+<h2 id="columnar-format-takeaways">Columnar Format Takeaways</h2>
+
+<p>For Spark, Spark SQL, Hive, Impala, and other similar technologies, Columnar-storage of data can yield a 100x, and sometimes a 1000x performance improvement, especially for sparse queries on very wide datasets. While complex, the files are optimized for computers, and while this makes them hard to read as a human, they really do feel like a big leap forwards when compared with formats like JSON or Avro.</p>
+
+<h2 id="wow-you-made-it-all-the-way-here">Wow, you made it all the way here?</h2>
+
+<p>Thanks for reading to the very bottom! I guess you’re deep into some big data work if you made it all this way. If you ever need to bounce ideas off of someone or get some advice on something you are working on, send me an email - matthew (at) rathbonelabs (dot com). I love talking about big data with smart folks</p>
+
+<p>For more reading on file formats check out some of my other articles:</p>
+
+<p>PS, I’m <a href="https://rathbonelabs.com/">available to hire</a> to build your big data analytics pipelines, deliver your cloud migrations, and design your dev-ops systems.</p>
+
+  </div>
+
+  <div class="author-bio">
+    <div class="author-bio__inner">
+      <img src="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/matthew-75.png" alt="Matthew Rathbone">
+      <div>
+        <div class="author-bio__name">Matthew Rathbone</div>
+        <p>Owner of <a href="https://beekeeperstudio.io/">Beekeeper Studio</a> and <a href="https://tabulator.info/">Tabulator</a>, proud dad and husband, and drinker of tea.</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <nav class="post-nav">
+    
+      <a class="post-nav--prev" href="https://www.rathboma.com/2017/03/28/scala-concurrency-options.html">
+        <div class="post-nav__label">← Previous</div>
+        <div class="post-nav__title">A Quick Guide to Concurrency in Scala</div>
+      </a>
+    
+    
+      <a class="post-nav--next" href="https://www.rathboma.com/2019/12/20/parquet-or-bust.html">
+        <div class="post-nav__label">Next →</div>
+        <div class="post-nav__title">Should you use Parquet?</div>
+      </a>
+    
+  </nav>
+  
+
+  
+  
+  <section class="related">
+    <h2>Related reading</h2>
+    <div class="related__list">
+      
+      
+        
+          <a href="https://www.rathboma.com/2019/12/20/parquet-or-bust.html">
+            <span class="related__title">Should you use Parquet?</span>
+            <span class="related__topic">Hadoop</span>
+          </a>
+          
+        
+      
+        
+      
+        
+          <a href="https://www.rathboma.com/2016/09/01/a-beginners-guide-to-hadoop-storage-formats.html">
+            <span class="related__title">An Introduction to Hadoop and Spark Storage Formats (or File Formats)</span>
+            <span class="related__topic">Hadoop</span>
+          </a>
+          
+        
+      
+        
+          <a href="https://www.rathboma.com/2016/06/29/mapreduce-or-map-reduce.html">
+            <span class="related__title">Is it 'MapReduce' or 'Map Reduce'?</span>
+            <span class="related__topic">Hadoop</span>
+          </a>
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  </section>
+  
+</article>
+
+<script src="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/post.js.تنزيل"></script>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__cols row gx-4">
+      <div class="col-12 col-md-6 mb-4 mb-md-0">
+        <div class="footer__brand">Rathboma's Blog</div>
+        <p class="footer__blurb">Ramblings of an indie open source business owner.</p>
+        <a href="https://rathboma.com/" target="_blank" rel="noopener" class="footer__site">rathboma.com ↗</a>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="footer__heading">Links</div>
+        <div class="footer__links">
+          <a href="https://twitter.com/rathboma" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://github.com/rathboma" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://beekeeperstudio.io/" target="_blank" rel="noopener">Beekeeper Studio</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="footer__heading">Resources</div>
+        <div class="footer__links">
+          <a href="https://www.rathboma.com/pages/hdfs-cheatsheet.html">Hadoop HDFS Cheatsheet</a>
+          <a href="https://www.rathboma.com/archive">Article Archive</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <div class="footer__legal-inner">
+        <span>© Matthew Rathbone 2026. All rights reserved.</span>
+        <span class="footer__legal-mono">rathboma.com</span>
+      </div>
+    </div>
+  </footer>
+
+<script type="text/javascript">
+  
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+    ga('create', 'UA-712293-13', 'auto');
+    ga('send', 'pageview');
+  
+</script>
+<script type="module" src="./Beginners Guide to Columnar File Formats in Spark and Hadoop · Rathboma's Blog_files/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;1c81ee9ddcdd4d73ac3d68f151fb0e5e&quot;,&quot;r&quot;:1,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+</body></html>

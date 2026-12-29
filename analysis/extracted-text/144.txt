@@ -1,0 +1,21 @@
+﻿EN OCR
+Increasing the capabilities of resources (e.g., upgrade the RAM) of a single node in a computing cluster to cope with the constant increase
+in the needed amount of data and computation is called:
+Select one:
+O
+O
+O
+O
+parallelization
+Vertical scaling
+Horizontal scaling
+cluster partitioning
+
+AR OCR
+lncreasing the capabilities of resources .e.g upgrade the (RAM of a single node in a computing cluster tO cope with the constant increase
+in the needed amount of data and computation is :called
+SeIect :one
+parallelization
+VerticaI scaling
+Horizontal scaling
+cluster partitioning

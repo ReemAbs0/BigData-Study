@@ -1,0 +1,20 @@
+﻿EN OCR
+AddLng comrnodity nodes to a cornputJng to COPE With the increase the Of data and computation
+Select one:
+o
+O
+o
+parallelization
+cluster partitioning
+Horizontal scaling
+Vertical scaling
+Clear my choice
+
+AR OCR
+3edarnount»AddmgnewcomTE'ditynt%feStoaCOfi1PLJtJnGC'ugtertOCC•peWiththetMutantincrøaSti"thene OI data andcornputation
+Select :one
+parallelization
+cluster partitioning
+Horizontal scaling
+VerticaI scaling
+Clear my choice

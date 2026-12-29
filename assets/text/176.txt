@@ -1,0 +1,169 @@
+An-Najah National University  ·  Faculty of Engineering & Information Technology
+Big Data Engineering
+Course syllabus
+Course code
+10672333
+Term
+Fall 2026
+Sep 13 – Dec 31, 2026
+Programme
+Computer Science
+Apprenticeship track
+Instructor
+Dr. Hamed Abdelhaq
+hamed@najah.edu
+Course description
+This course familiarises students with recent technological advances in manipulating, storing and analysing big data. The emphasis is on practising the different components of Spark 3.0, the most widely used big data framework. Students gain hands-on experience through repeated practice with Spark SQL, the Spark ML (machine learning) API and Spark Streaming. They are also introduced to NoSQL storage solutions — exemplified by MongoDB — for their speed of reads and writes and their ability to scale to immense volumes. Finally, the course covers the analysis of large volumes of textual content using Spark NLP technology.
+Course objectives
+By the end of the semester students should be able to:
+Explain the Apache Spark architecture and how it works.
+Describe RDDs, Spark’s primary data abstraction for distributed computation.
+Apply the two main operations on RDDs: transformations and actions.
+Program in Scala at the level required for Spark development.
+Formulate large-scale computations that process big data in batch mode.
+Use the Spark ML API to carry out routine machine learning tasks at Spark speed.
+Process large volumes of data in near real time using Apache Kafka and Spark Streaming.
+Store, index and query semi-structured data in MongoDB, including geospatial data.
+Prerequisites
+Core programming and algorithm skills.
+Introduction to Artificial Intelligence.
+Assessment
+Component
+Weight
+Notes
+Assignments & class activities
+20 %
+Five graded assignments and in-class activities spread across the semester
+Second (mid-term) exam
+30 %
+Covers material from weeks 1 – 9
+Course project
+20 %
+Team project, developed and reviewed during the scheduled lab sessions
+Final exam
+30 %
+Comprehensive, held in week 16
+The mid-term exam and the activities together account for 50 % of the course mark; the final exam and the project make up the remaining 50 %.
+Grading scale
+Score
+Grade
+Score
+Grade
+90 – 100
+A
+70 – 71
+C
+88 – 89
+A-
+65 – 69
+C-
+85 – 87
+B+
+63 – 64
+D+
+80 – 84
+B
+60 – 62
+D
+76 – 79
+B-
+45 – 59
+D-
+72 – 75
+C+
+0 – 44
+E
+Weekly schedule
+Sixteen teaching weeks, Sunday to Thursday. Lab sessions run alongside the lecture topics and are also where project milestones are reviewed.
+Week
+Dates
+Topics
+Labs, demos & project
+1
+Sep 13 – 17
+– Big data: definition, properties and applications
+– Introduction to Hadoop
+– Spark as part of the Hadoop ecosystem
+—
+2
+Sep 20 – 24
+– Spark APIs, architecture and components
+– Setting up a Spark development environment
+– Lab: Set up Spark development environment using Scala
+3
+Sep 27 – Oct 1
+– Basics of Scala programming
+– Unified types, traits, classes and tuples
+– Class composition with mixins
+– for-comprehensions
+—
+4
+Oct 4 – 8
+– Spark-shell and the Scala APIs
+– Demo: Word Count example
+– Demo: Handling a retail dataset with Spark
+5
+Oct 11 – 15
+– Introduction to Spark SQL
+– RDDs, DataFrames and Datasets
+– Columnar file formats
+—
+6
+Oct 18 – 22
+– Basic Spark SQL operations: groupBy, filtering DataFrames, sorting
+—
+7
+Oct 25 – 29
+– Spark SQL in practice
+– Query planning and optimisation basics
+– Demo: Manipulating Wikipedia data using Spark SQL
+8
+Nov 1 – 5
+– Introduction to NoSQL: what it is, NoSQL vs. SQL
+– Applications and use cases
+– MongoDB
+– Project: teams and topics confirmed
+9
+Nov 8 – 12
+– Probabilistic data structures
+– Bloom filters
+– Project: follow-up on implementation
+10
+Nov 15 – 19
+– Locality-sensitive hashing: applications and theory
+– Demo: LSH on a real dataset
+11
+Nov 22 – 26
+– Machine learning with Apache Spark
+– Transformers, estimators and pipelines
+– Demo: Regression on the Boston Housing dataset
+– Demo: Classification — who survived the Titanic?
+12
+Nov 29 – Dec 3
+– Recommender systems
+– Personalised movie recommendation
+– Lab: Manipulating and indexing geospatial data in MongoDB
+13
+Dec 6 – 10
+– Streaming in Apache Spark
+– Counting words in Spark Streaming
+– Structured Streaming
+– Project: follow-up on implementation
+14
+Dec 13 – 17
+– Apache Kafka
+– Demo: Producer / consumer under Kafka
+– Project: follow-up on implementation
+15
+Dec 20 – 24
+– NLP and Spark
+– TensorFlow and Keras for NLP applications
+– Project presentations
+16
+Dec 27 – 31
+– Final examination
+—
+Course project
+Students work in teams on a project that applies the tools covered in the course to a dataset of their own choosing. Teams and topics are confirmed in week 8, implementation is reviewed during the lab sessions in weeks 9, 13 and 14, and the work is presented in week 15. The project is worth 20 % of the course mark.
+Contact
+Dr. Hamed Abdelhaq — hamed@najah.edu. Questions about assignments and the project are best raised during the lab sessions or by email.

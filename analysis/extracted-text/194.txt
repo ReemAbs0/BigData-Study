@@ -1,0 +1,23 @@
+﻿EN OCR
+2. Starting from the ROD processedRDO . create a new ROD
+the records reformatted as:
+NAME (ID whose age is lives in CITY and has a salary of SALARY.
+For example, one record in this RDD can be:
+e employee Ahmed Abdelhaq (2466257) whose age is 19 lives in Nablus and has a Salary of
+2000
+3. print the name of the cities where the number of persons is less than 10
+, CeJuce )
+3
+
+AR OCR
+Starting from theg ROD (proce±eugpt createa. new RDD -reformattedRDD") ) thatc-ont•ins•t
+the records reformatted :as
+NAME ID) whose age is lives in CITY and has a satarv 0f .SALARY
+For ,example one record in this RDD Can :be
+e employee Ahmed Abdelhaq (2466257) whose age is 19 lives in Nablus and has a Saiary 0f
+ما
+2000
+print.3 the name of the cities where the number of persons is less thanj IO,
+. ٢ K٢لاا ،
+(6)،)،،/.
+.

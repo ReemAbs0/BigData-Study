@@ -1,0 +1,594 @@
+--- ppt/slides/slide1.xml ---
+Structured Streaming
+The programming model, and the APIs on streaming DataFrames and Datasets, with Scala examples
+Source: Apache Spark Structured Streaming Programming Guide (Getting Started; APIs on DataFrames and Datasets)
+An-Najah National University
+Dr. Hamed Abdelhaq
+
+--- ppt/slides/slide2.xml ---
+A data stream is treated as a table that keeps growing
+Input table at t = 1
+value
+apache spark
+Input table at t = 2
+value
+apache spark
+apache hadoop
+Input table at t = 3
+value
+apache spark
+apache hadoop
+spark streaming
+processing time
+Input table. Every new data item is a new row appended to an unbounded table.
+Query. You write an ordinary batch-like query on this table; Spark runs it incrementally on the new rows.
+Result table. At every trigger, the query result is updated, and the changed result rows are written to an external sink.
+Same query as in batch: the query on the streaming lines DataFrame is exactly the same as it would be on a static DataFrame. When started, Spark checks for new data and runs it incrementally.
+2
+
+--- ppt/slides/slide3.xml ---
+At each trigger, the query updates the result table
+Input table
+Query
+Result table
+Trigger 1
+value
+apache spark
+groupBy("value").count()
+value
+count
+apache
+1
+spark
+1
+Trigger 2
+value
+apache spark
+apache hadoop
+groupBy("value").count()
+value
+count
+apache
+2
+spark
+1
+hadoop
+1
+Trigger 3
+value
+apache spark
+apache hadoop
+spark streaming
+groupBy("value").count()
+value
+count
+apache
+2
+spark
+2
+hadoop
+1
+streaming
+1
+Output (complete mode): after each trigger the entire result table is written to the sink.
+3
+
+--- ppt/slides/slide4.xml ---
+Quick example: a running word count over a TCP socket
+import org.apache.spark.sql.functions._
+import org.apache.spark.sql.SparkSession
+ 
+val spark = SparkSession.builder
+  .appName("StructuredNetworkWordCount")
+  .getOrCreate()
+import spark.implicits._
+ 
+// Stream of input lines from localhost:9999
+val lines = spark.readStream
+  .format("socket")
+  .option("host", "localhost")
+  .option("port", 9999)
+  .load()
+ 
+// Split the lines into words
+val words = lines.as[String].flatMap(_.split(" "))
+ 
+// Generate running word count
+val wordCounts = words.groupBy("value").count()
+lines is an unbounded table with one string column named value. Each line of text that arrives becomes a new row.
+Running this code receives nothing yet. It only defines the source and the transformations.
+.as[String] turns the DataFrame into a Dataset[String], so flatMap can split each line into words.
+wordCounts is again a streaming DataFrame: the running count for every distinct word.
+The batch version differs in one word: spark.read instead of spark.readStream.
+4
+
+--- ppt/slides/slide5.xml ---
+Starting the query and watching the counts change
+// Print the running counts to the console
+val query = wordCounts.writeStream
+  .outputMode("complete")
+  .format("console")
+  .start()
+ 
+query.awaitTermination()
+# terminal 1: a simple text server
+$ nc -lk 9999
+apache spark
+apache hadoop
+start() runs the query in the background and returns a StreamingQuery handle.
+awaitTermination() keeps the driver alive while the query runs.
+Batch: 0
++------+-----+
+| value|count|
++------+-----+
+|apache|    1|
+| spark|    1|
++------+-----+
+Batch: 1
++------+-----+
+| value|count|
++------+-----+
+|apache|    2|
+| spark|    1|
+|hadoop|    1|
++------+-----+
+After typing apache spark, Batch 0 shows two words. After apache hadoop, Batch 1 shows apache with count 2.
+With outputMode("complete") the whole result table is printed every time, so the unchanged spark row appears again.
+5
+
+--- ppt/slides/slide6.xml ---
+Spark keeps only the state, not the whole input table
+Structured Streaming does not materialize the entire table. It reads the latest data from the source, updates the result incrementally, and discards the source data.
+It keeps only the minimal intermediate state needed to update the result. For word count, the state is the current count of each word. At trigger 3, only the new line is read:
+state before
+apache
+2
+spark
+1
+hadoop
+1
++
+new rows
+spark
+1
+streaming
+1
+=
+state after
+apache
+2
+spark
+2
+hadoop
+1
+streaming
+1
+The line spark streaming is processed, used to update the state, and discarded.
+Spark is responsible for updating the result table when new data arrives, so users do not have to maintain running aggregations or reason about fault tolerance and data consistency themselves.
+6
+
+--- ppt/slides/slide7.xml ---
+Output modes decide which result rows reach the sink
+Complete: the entire updated result table is written at every trigger.
+Update: only rows that changed since the last trigger are written (since Spark 2.1.1).
+Append: only rows newly appended to the result table are written. It applies only to queries where existing result rows are not expected to change.
+Rows written after trigger 3 of the word count (new line: spark streaming)
+outputMode("complete")
+value
+count
+apache
+2
+spark
+2
+hadoop
+1
+streaming
+1
+outputMode("update")
+value
+count
+spark
+2
+streaming
+1
+outputMode("append")
+Does not fit this query: an existing count can still change at a later trigger.
+Without aggregations, update mode is equivalent to append mode.
+7
+
+--- ppt/slides/slide8.xml ---
+Event time is when data was created, not when it arrived
+Event time
+Arrival at Spark
+12:00
+12:00
+12:05
+12:05
+12:10
+12:10
+12:15
+12:15
+12:07, id2
+sensorId
+eventTime (in the record)
+arrival time
+id1
+12:02
+12:03
+id1
+12:11
+12:12
+id2
+12:07
+12:13
+late, out of order
+Counting readings per 5 minutes by arrival would put the id2 reading in 12:10–12:15. By event time it belongs to 12:05–12:10.
+Event time is just a column, so a time window is a grouping on a computed column. The same query works on static data.
+8
+
+--- ppt/slides/slide9.xml ---
+Exactly-once results need three cooperating parts
+Replayable source
+tracks the read position with offsets, like Kafka offsets or Kinesis sequence numbers
+Engine
+records the offset range processed in each trigger, using checkpointing and write-ahead logs
+Idempotent sink
+writing the same data again after reprocessing gives the same result
+Goal: end-to-end exactly-once semantics, a key design goal of Structured Streaming.
+Sources, sinks and the execution engine all track the exact progress of processing, so that any failure can be handled by restarting and/or reprocessing.
+Replayable sources plus idempotent sinks give exactly-once results under any failure.
+A source that cannot replay data from checkpointed offsets, such as the socket source, gives no end-to-end fault tolerance. Use it only for testing.
+9
+
+--- ppt/slides/slide10.xml ---
+APIs on streaming DataFrames and Datasets
+Creating streams from sources, basic operations, SQL, event-time windows, late data and watermarks
+10
+
+--- ppt/slides/slide11.xml ---
+Streaming DataFrames are created with spark.readStream
+Source
+format(...)
+Fault-tolerant
+Files in a directory
+text, csv, json, orc, parquet
+yes
+Kafka (brokers 0.10+)
+kafka
+yes
+Socket (testing)
+socket
+no
+Rate (testing)
+rate
+yes
+Rate per micro-batch (testing)
+rate-micro-batch
+yes
+The file source reads files in order of modification time.
+A source is fault-tolerant only if it can replay data from checkpointed offsets. 
+11
+
+--- ppt/slides/slide12.xml ---
+Example: a socket stream and a directory of CSV files
+import org.apache.spark.sql.types._
+ 
+// Read text from a socket
+val socketDF = spark.readStream
+  .format("socket")
+  .option("host", "localhost")
+  .option("port", 9999)
+  .load()
+ 
+socketDF.isStreaming   // true
+socketDF.printSchema()
+ 
+// Read all CSV files written atomically into a directory
+val userSchema = new StructType()
+  .add("name", "string")
+  .add("age", "integer")
+ 
+val csvDF = spark.readStream
+  .option("sep", ";")
+  .schema(userSchema)          // required for file sources
+  .csv("/path/to/directory")   // = format("csv").load(...)
+root
+ |-- value: string (nullable = true)
+The socket source always produces one string column, value.
+These DataFrames are untyped: column names and types are checked when the query is submitted, not at compile time.
+Typed operations such as map and flatMap need a Dataset, e.g. socketDF.as[String].
+12
+
+--- ppt/slides/slide13.xml ---
+More sources: file options and the rate generators
+import org.apache.spark.sql.types._
+ 
+val logSchema = new StructType()
+  .add("level", "string")
+  .add("msg", "string")
+ 
+// File source with streaming options
+val logs = spark.readStream
+  .schema(logSchema)
+  .option("maxFilesPerTrigger", 10)
+  .option("latestFirst", "true")
+  .option("cleanSource", "archive")
+  .option("sourceArchiveDir", "/data/archive")
+  .json("/data/incoming")
+// Rows (timestamp, value) per second
+val rateDF = spark.readStream
+  .format("rate")
+  .option("rowsPerSecond", 10)
+  .load()
+ 
+// Fixed number of rows per micro-batch
+val batchDF = spark.readStream
+  .format("rate-micro-batch")
+  .option("rowsPerBatch", 100)
+  .load()
+maxFilesPerTrigger limits new files per trigger; latestFirst takes the newest files first.
+cleanSource: archive, delete or off (default). Archiving needs sourceArchiveDir.
+Rate sources need no external system, so they are handy for testing queries in class. Kafka is covered in the separate Kafka Integration Guide.
+13
+
+--- ppt/slides/slide14.xml ---
+Selection, projection and aggregation work as in batch
+import java.sql.Timestamp
+case class DeviceData(device: String, deviceType: String,
+                      signal: Double, time: Timestamp)
+ 
+val df: DataFrame = ...   // streaming IoT data
+val ds: Dataset[DeviceData] = df.as[DeviceData]
+ 
+// Devices with signal > 10
+df.select("device").where("signal > 10")      // untyped
+ds.filter(_.signal > 10).map(_.device)         // typed
+ 
+// Running count of updates per device type
+df.groupBy("deviceType").count()
+ 
+// Running average signal per device type
+df.groupBy("deviceType").agg(avg("signal"))    // untyped
+ds.groupByKey(_.deviceType)
+  .agg(avg($"signal").as[Double])              // typed
+Untyped (SQL-like) operations name columns as strings. Mistakes are found when the query is analysed.
+Typed (RDD-like) operations use Scala lambdas on DeviceData objects. Mistakes are found by the compiler.
+filter/map are stateless. The two groupBy queries keep a running result per device type, so they are stateful.
+14
+
+--- ppt/slides/slide15.xml ---
+Streaming DataFrames can be queried with SQL
+df.createOrReplaceTempView("updates")
+ 
+val perType = spark.sql("""
+  SELECT deviceType,
+         count(*)    AS updates,
+         avg(signal) AS avgSignal
+  FROM updates
+  GROUP BY deviceType""")
+ 
+perType.isStreaming     // true: still a stream
+perType.explain()       // shows the stateful aggregation
+ 
+perType.writeStream
+  .outputMode("update")
+  .format("console")
+  .start()
+15
+
+--- ppt/slides/slide16.xml ---
+Window aggregation groups rows by an event-time interval
+11:55
+12:00
+12:05
+12:10
+12:15
+12:20
+12:25
+11:55–12:05
+12:00–12:10
+12:05–12:15
+12:10–12:20
+word at 12:07
+import spark.implicits._
+val words = ... // columns: timestamp, word
+ 
+// 10-minute windows, sliding every 5 minutes
+val windowedCounts = words.groupBy(
+    window($"timestamp", "10 minutes", "5 minutes"),
+    $"word").count()
+window(col, length, slide) computes the window(s) of each row. It is used as a grouping column in groupBy.
+The aggregation state is keyed by (window, word).
+With a 10-minute window sliding every 5 minutes, every row belongs to two windows. The word at 12:07 increments both 12:00–12:10 and 12:05–12:15.
+Without the slide argument the windows are tumbling: window($"timestamp", "5 minutes").
+16
+
+--- ppt/slides/slide17.xml ---
+Worked example: 5-minute window counts per trigger
+words.groupBy(window($"timestamp", "5 minutes"), $"word")
+     .count()
+Trigger at 12:05
+arrived: 12:02 cat, 12:03 dog, 12:03 dog
+window
+word
+count
+12:00–12:05
+cat
+1
+12:00–12:05
+dog
+2
+Trigger at 12:10
+arrived: 12:07 owl, 12:08 cat
+window
+word
+count
+12:00–12:05
+cat
+1
+12:00–12:05
+dog
+2
+12:05–12:10
+owl
+1
+12:05–12:10
+cat
+1
+Trigger at 12:15
+arrived: 12:11 dog, 12:13 owl, 12:04 dog (late)
+window
+word
+count
+12:00–12:05
+cat
+1
+12:00–12:05
+dog
+3
+12:05–12:10
+owl
+1
+12:05–12:10
+cat
+1
+12:10–12:15
+dog
+1
+12:10–12:15
+owl
+1
+Bold rows changed in that trigger: these are what update mode writes. The late dog at 12:04 updates an old window.
+17
+
+--- ppt/slides/slide18.xml ---
+A watermark tells Spark how long to wait for late data
+Late events update the state of older windows. Without a limit, that state grows forever.
+withWatermark(column, delay) sets a threshold for late data so the engine can clean up old state:
+watermark = max event time − delay
+A window ending at T keeps its state while the watermark ≤ T. Once the watermark > T, the window is final and its state is removed. Data later than the threshold may be dropped.
+Example: max event time 12:14, delay 10 minutes → threshold 12:04. Window 12:00–12:10 still accepts a late row at 12:09.
+import spark.implicits._
+val words = ... // columns: timestamp, word
+ 
+val windowedCounts = words
+  .withWatermark("timestamp", "10 minutes")
+  .groupBy(
+    window($"timestamp", "10 minutes",
+           "5 minutes"),
+    $"word")
+  .count()
+Update mode: window counts are written as they change, until the window falls behind the watermark.
+Append mode: only the final count of a window is written, once the watermark passes its end.
+On a non-streaming Dataset, withWatermark is a no-op.
+18
+
+--- ppt/slides/slide19.xml ---
+Worked example: watermark 10 minutes, 10-minute windows, 5-minute sliding
+words.withWatermark("timestamp", "10 minutes", ”5 minutes")
+     .groupBy(window($"timestamp", "5 minutes"), $"word").count()
+19
+
+--- ppt/slides/slide20.xml ---
+Update mode writes early results; append waits for final ones
+20
+
+--- ppt/slides/slide21.xml ---
+Tumbling, sliding and session windows
+12:00
+12:05
+12:10
+12:15
+12:20
+Tumbling
+Sliding
+Session
+gap = 5 min
+Tumbling: fixed length, no overlap. Each row is in exactly one window.
+Sliding: fixed length; windows overlap when the slide is shorter than the length.
+Session: variable length. Starts with an event and grows while the next event arrives within the gap.
+window($"ts", "5 minutes")                 // tumbling
+window($"ts", "10 minutes", "5 minutes")   // sliding
+session_window($"ts", "5 minutes")         // session
+21
+
+--- ppt/slides/slide22.xml ---
+Session windows group bursts of activity per user
+import spark.implicits._
+val events = ... // { timestamp: Timestamp, userId: String }
+ 
+// Fixed gap: a session ends after 5 minutes of inactivity
+val sessionizedCounts = events
+  .withWatermark("timestamp", "10 minutes")
+  .groupBy(session_window($"timestamp", "5 minutes"), $"userId")
+  .count()
+ 
+// Gap computed per row
+val gap = when($"userId" === "user1", "5 seconds")
+  .when($"userId" === "user2", "20 seconds")
+  .otherwise("5 minutes")
+ 
+val sessionizedDynamic = events
+  .withWatermark("timestamp", "10 minutes")
+  .groupBy(session_window($"timestamp", gap), $"userId")
+  .count()
+The gap can be a constant or an expression per row. Rows with a zero or negative gap are ignored.
+Restrictions in streaming queries:
+update output mode is not supported;
+the grouping needs at least one more column besides session_window, e.g. userId.
+22
+
+--- ppt/slides/slide23.xml ---
+Windows can be chained: from 10-minute counts to hourly
+import spark.implicits._
+val words = ... // { timestamp: Timestamp, word: String }
+ 
+// Step 1: 10-minute windows sliding every 5 minutes
+val windowedCounts = words.groupBy(
+  window($"timestamp", "10 minutes", "5 minutes"),
+  $"word"
+).count()
+ 
+// Step 2: roll up into 1-hour windows
+val anotherWindowedCounts = windowedCounts.groupBy(
+  window(window_time($"window"), "1 hour"),
+  $"word"
+).count()
+ 
+// Equivalent: pass the window column directly
+windowedCounts.groupBy(window($"window", "1 hour"), $"word").count()
+After the first aggregation, time is stored in a window column of type struct {start, end}.
+window_time($"window") turns it back into a timestamp: the window end minus 1 microsecond, so it stays inside the window.
+The second groupBy can then place each 10-minute result into a 1-hour window.
+23
+
+--- ppt/slides/slide24.xml ---
+Summary: the streaming API in one table
+Concept
+Scala API
+Remember
+Create a stream
+spark.readStream.format(...).load()
+nothing runs until start()
+Transform
+same DataFrame / Dataset operations, or SQL on a temp view
+same query as in batch
+Write and start
+df.writeStream.format(...).start()
+returns a StreamingQuery
+Output mode
+outputMode("append" | "update" | "complete")
+must suit the query
+Exactly-once
+replayable source + checkpoint + idempotent sink
+socket source: testing only
+Event-time window
+groupBy(window($"ts", "10 minutes", "5 minutes"))
+a row may be in several windows
+Late data
+withWatermark("ts", "10 minutes")
+before groupBy, same column
+Sessions
+session_window($"ts", "5 minutes")
+no update mode
+24

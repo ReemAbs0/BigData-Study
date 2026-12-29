@@ -1,0 +1,23 @@
+﻿EN OCR
+023-2024
+Time left
+Does this MongoDB query retrieve ati documents frorn collection •items- where the
+•status- field is set to -actit.• and tie -quantity • field is greater than 100?
+status quantity: '00 ) l)
+Select one:
+O True
+@ False
+Which of the following is valid with respect to topics in
+Kafka framework:
+Select one:
+
+AR OCR
+023-2024
+Time left 0:07:06
+Does this MongoOB query retrieve ati documents frorn cdiection -items• v&re the
+statu<fieldissetto-activebndthe-quant,tffiekiisgreaterthan• IO)(?
+Select .•one
+O True
+@ False
+Which of the fotlowing is vaiid with respect tO topics in
+Kafka :framework

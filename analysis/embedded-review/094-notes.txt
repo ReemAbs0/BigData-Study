@@ -1,0 +1,6 @@
+--- word/footnotes.xml ---
+
+
+
+--- word/endnotes.xml ---
+

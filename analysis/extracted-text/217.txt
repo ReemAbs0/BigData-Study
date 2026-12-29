@@ -1,0 +1,32 @@
+﻿EN OCR
+2
+Systetn
+Aggr egated
+Insights
+6
+5
+Time left
+Messages
+Largo, Scalo
+4
+above figure displays a data processing pipeline that is Of main components. You to have deep
+understanding of these components and their interactions with each other.
+Then you have to come up with a prgect idea where the above pipeline can applied Seamlessly. Your answer should consist
+ot the following parts:
+a project Ot no more than 200 You specify goal the project, example Ot gagging
+the pipeline and now users can benefit frum the aggregated insights that ate going to stored into Storagg_
+Note: should bring an idea different than the project idea you wotked on.
+2) each Of the components, need to give an and in the pipeline.
+smart cily whole sensors the city collect data
+public transport usage
+improve the Of City by reducing addles-Sjog risks and improving the bus
+and train system
+sensors send data to central system this data is processed to understand Skh as peak hours
+Car' system Io
+or adjusting r Cute to me-gt is Stored City it more
+efficient and
+producing data: senscrs in the city, send data About treffic weathe_
+queuing system:systet'l like apache kalka coBeet data from ailsensor and manages flow without losing any
+messages consumer-lake the data from the gueu system and puass_1hLm
+
+AR OCR

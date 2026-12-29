@@ -1,0 +1,44 @@
+﻿EN OCR
+Clear my choice
+Time left
+esticn 2
+yet
+lswered
+larked out of
+i.50
+question
+A large number of tweets are arriving to your system
+(8000 tweets/sec) and you need to store them reliably
+•and efficiently for later use, which of the following
+frameworkslcomponents are you going to use?
+Select one:
+O Spark Streaming
+@ Kafka
+O Spark MLtib
+O Spark NLP
+Clear my choice
+To spot text into words using Spark NLP. one of the
+following classes can be used:
+Select one:
+C) PerceptronM0<jeI
+.11.
+
+AR OCR
+Clear my choice
+Time left 0:46:12
+esticn2
+larked out of
+50..
+question
+A large number of tweets are arriving tO your system
+8000) (tweets/sec and you need tO store them reliably
+and efficientty for later ,use which of the following
+frameworkslcomponents are you going tO use?
+Select :one
+Spark Streaming
+Kafka
+O Spark MLtib
+Spark NLP
+Clear my choice
+TO spiit text intO words using Spark .NLP one of the
+fonowing ciasses can be :used

@@ -1,0 +1,6 @@
+Characteristics of Columnar Files:
+1. Column-Based Storage: In columnar files, each column of the dataset is stored separately. For example, all values from the "Age" column are stored together, followed by all values from the "Name" column, and so on.
+2. Compression Efficiency: Data in columns often has similar or repeating values, making it highly compressible. Columnar storage allows for effective compression techniques, reducing storage requirements.
+3. Optimized for Analytical Queries: Columnar storage is particularly suited for analytical queries that involve aggregations, filtering, and operations on specific columns. These operations can be performed more efficiently on columnar data, as only the relevant columns need to be read from storage.
+4. Schema Evolution: Columnar formats often support schema evolution, allowing new columns to be added without changing the existing structure, making them flexible for evolving data requirements.
+5. Performance Benefits: Analytical queries often read only a subset of columns from a dataset. Columnar storage enables these queries to read fewer data from disk, leading to significant performance improvements for analytical workloads.

@@ -1,0 +1,21 @@
+﻿EN OCR
+The •OStream• data Structure Span streamhg consists Of a number Of•.
+O DataFtames
+@ ROOS
+O Datasets
+A number Of tweets Stored •n system and vou need to process them retiably •nd effOntiy to extract useful
+insOhts. whkh 0' the frameworks/components are you to use?
+O MongoDB
+@ sparv
+O "Stream
+O Kafka
+TO extract named entit•s from text using Spark NLP, Of the following classes can be used:
+Select
+@ NerCrfMoae1
+O Tokenizer
+
+AR OCR
+Z8OS:
+The •OStream• data StruCture &Spa streamhg consists 0f a »numb .•0f
+وووا number 0f tw•etS ، StOteO in SVStem and VOu need tO OtO••QS,S them retiably nd• effOntiy tO exttOCt الموي
+Toextr•ct named entit•s from text using Spark NLP,one 0f the fobowing ciasses c•n be :used
